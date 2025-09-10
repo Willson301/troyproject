@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1:1 문의 처리 - Troy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin-dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- 사이드바 -->
+        <div class="sidebar">
+            <div class="logo-section">
+                <div class="logo" onclick="goToHome()" style="cursor: pointer">TROY</div>
+                <div class="company-name">트로이 인터내셔널</div>
+            </div>
+
+            <div class="user-info">
+                <div class="user-name">애드피플님</div>
+                <div class="user-role">관리자</div>
+            </div>
+
+            <div class="mini-deposit">
+                <div class="mini-deposit-amount">10</div>
+                <div class="mini-deposit-label">예치금잔액</div>
+                <button class="mini-deposit-btn">충전</button>
+            </div>
+
+            <button class="new-campaign-btn" onclick="window.location.href='campaign-create.html'">
+                새로운 캠페인 등록
+            </button>
+
+            <div class="menu-section">
+                <div class="menu-item" onclick="window.location.href='admin-notice-board.html'">공지사항 관리</div>
+                <div class="menu-item" onclick="showServiceInfo()">서비스 소개</div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-title">관리자 옵션</div>
+                <div class="menu-item" onclick="window.location.href='admin-partner-management.html'">파트너사 관리</div>
+                <div class="menu-item" onclick="window.location.href='admin-agency-management.html'">대행사 관리</div>
+                <div class="menu-item" onclick="window.location.href='admin-dashboard.html'">고객사 관리</div>
+                <div class="menu-item" onclick="window.location.href='admin-schedule-management.html'">스케줄 관리</div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-title">고객지원</div>
+                <div class="menu-item active">1:1 문의 처리</div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-title">정산 관리</div>
+                <div class="menu-item" onclick="window.location.href='admin-partner-settlement.html'">파트너사 정산</div>
+                <div class="menu-item" onclick="window.location.href='admin-revenue.html'">매출 내역</div>
+            </div>
+
+            <div class="logout">로그아웃</div>
+        </div>
+
+        <!-- 메인 콘텐츠 -->
+        <div class="main-content">
+            <div class="header">
+                <h1 class="page-title">1:1 문의 처리</h1>
+                <p class="page-subtitle">모든 사용자의 문의사항을 관리하고 답변하세요</p>
+            </div>
+
+            <!-- 문의 통계 -->
+            <div class="stats-grid">
+                <div class="stat-card" data-status="all">
+                    <div class="stat-number" id="total-count">28</div>
+                    <div class="stat-label">전체 문의</div>
+                </div>
+                <div class="stat-card" data-status="new">
+                    <div class="stat-number" id="new-count">7</div>
+                    <div class="stat-label">신규</div>
+                </div>
+                <div class="stat-card" data-status="in-progress">
+                    <div class="stat-number" id="progress-count">5</div>
+                    <div class="stat-label">처리중</div>
+                </div>
+                <div class="stat-card" data-status="completed">
+                    <div class="stat-number" id="completed-count">16</div>
+                    <div class="stat-label">완료</div>
+                </div>
+            </div>
+
+            <!-- 필터 및 검색 -->
+            <div style="display: flex; gap: 16px; margin: 32px 0; align-items: center;">
+                <select id="statusFilter" style="padding: 12px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 14px;">
+                    <option value="all">전체 상태</option>
+                    <option value="new">신규</option>
+                    <option value="in-progress">처리중</option>
+                    <option value="completed">완료</option>
+                </select>
+                <select id="typeFilter" style="padding: 12px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 14px;">
+                    <option value="all">전체 사용자</option>
+                    <option value="customer">고객사</option>
+                    <option value="agency">대행사</option>
+                    <option value="partner">파트너사</option>
+                </select>
+                <input type="text" placeholder="제목 또는 내용 검색" style="flex: 1; padding: 12px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 14px;">
+                <button style="padding: 12px 24px; background: linear-gradient(135deg, #255ffe 0%, #1d4ed8 100%); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;">검색</button>
+            </div>
+
+            <!-- 문의 리스트 -->
+            <div class="inquiry-list">
+                
+                <!-- 신규 문의 1 -->
+                <div class="inquiry-item" data-status="new" onclick="openInquiry(1)">
+                    <div class="inquiry-header">
+                        <div class="inquiry-meta">
+                            <span class="inquiry-badge new">신규</span>
+                            <span class="user-type customer">고객사</span>
+                            <span class="inquiry-date">2024-09-10 14:30</span>
+                        </div>
+                        <div class="inquiry-actions" onclick="event.stopPropagation()">
+                            <button class="assign-btn" onclick="assignInquiry(1)">담당자 지정</button>
+                        </div>
+                    </div>
+                    <div class="inquiry-info">
+                        <div class="user-info">
+                            <strong>ABC 마케팅 (김대표)</strong>
+                            <span class="user-id">CUST2024001</span>
+                        </div>
+                        <h3 class="inquiry-title">캠페인 결제 관련 문의</h3>
+                        <p class="inquiry-preview">결제 진행 중 오류가 발생했습니다. 카드 결제가 완료되었는데 캠페인 상태가 대기중으로...</p>
+                    </div>
+                </div>
+
+                <!-- 처리중 문의 2 -->
+                <div class="inquiry-item" data-status="in-progress" onclick="openInquiry(2)">
+                    <div class="inquiry-header">
+                        <div class="inquiry-meta">
+                            <span class="inquiry-badge in-progress">처리중</span>
+                            <span class="user-type partner">파트너사</span>
+                            <span class="inquiry-date">2024-09-10 11:15</span>
+                        </div>
+                        <div class="inquiry-actions" onclick="event.stopPropagation()">
+                            <div class="assigned-admin">담당: 김관리자</div>
+                        </div>
+                    </div>
+                    <div class="inquiry-info">
+                        <div class="user-info">
+                            <strong>Alpha Partners (김파트너)</strong>
+                            <span class="user-id">PART2024001</span>
+                        </div>
+                        <h3 class="inquiry-title">클라이언트 정산 문의</h3>
+                        <p class="inquiry-preview">8월 정산 금액에 대해 문의드립니다. 예상 금액과 차이가 있어서 확인 부탁드립니다...</p>
+                    </div>
+                </div>
+
+                <!-- 신규 문의 3 -->
+                <div class="inquiry-item" data-status="new" onclick="openInquiry(3)">
+                    <div class="inquiry-header">
+                        <div class="inquiry-meta">
+                            <span class="inquiry-badge new">신규</span>
+                            <span class="user-type agency">대행사</span>
+                            <span class="inquiry-date">2024-09-10 09:45</span>
+                        </div>
+                        <div class="inquiry-actions" onclick="event.stopPropagation()">
+                            <button class="assign-btn" onclick="assignInquiry(3)">담당자 지정</button>
+                        </div>
+                    </div>
+                    <div class="inquiry-info">
+                        <div class="user-info">
+                            <strong>미라클 에이전시 (김대행)</strong>
+                            <span class="user-id">AGEN2024001</span>
+                        </div>
+                        <h3 class="inquiry-title">캠페인 승인 지연 문의</h3>
+                        <p class="inquiry-preview">제출한 캠페인이 3일째 승인 대기 상태입니다. 언제쯤 승인될 예정인지 확인 부탁드립니다...</p>
+                    </div>
+                </div>
+
+                <!-- 완료된 문의 4 -->
+                <div class="inquiry-item" data-status="completed" onclick="openInquiry(4)">
+                    <div class="inquiry-header">
+                        <div class="inquiry-meta">
+                            <span class="inquiry-badge completed">완료</span>
+                            <span class="user-type customer">고객사</span>
+                            <span class="inquiry-date">2024-09-09 16:20</span>
+                        </div>
+                        <div class="inquiry-actions" onclick="event.stopPropagation()">
+                            <div class="completed-admin">처리: 이관리자</div>
+                        </div>
+                    </div>
+                    <div class="inquiry-info">
+                        <div class="user-info">
+                            <strong>디지털 플러스 (이대표)</strong>
+                            <span class="user-id">CUST2024002</span>
+                        </div>
+                        <h3 class="inquiry-title">회원 가입 승인 요청</h3>
+                        <p class="inquiry-preview">회원가입 후 승인 대기 중입니다. 빠른 승인 처리 부탁드립니다...</p>
+                    </div>
+                </div>
+
+                <!-- 처리중 문의 5 -->
+                <div class="inquiry-item" data-status="in-progress" onclick="openInquiry(5)">
+                    <div class="inquiry-header">
+                        <div class="inquiry-meta">
+                            <span class="inquiry-badge in-progress">처리중</span>
+                            <span class="user-type partner">파트너사</span>
+                            <span class="inquiry-date">2024-09-09 14:10</span>
+                        </div>
+                        <div class="inquiry-actions" onclick="event.stopPropagation()">
+                            <div class="assigned-admin">담당: 박관리자</div>
+                        </div>
+                    </div>
+                    <div class="inquiry-info">
+                        <div class="user-info">
+                            <strong>Gamma Networks (박파트너)</strong>
+                            <span class="user-id">PART2024003</span>
+                        </div>
+                        <h3 class="inquiry-title">초대코드 발급 오류</h3>
+                        <p class="inquiry-preview">클라이언트 초대코드 발급 시 오류가 발생합니다. 시스템 점검 부탁드립니다...</p>
+                    </div>
+                </div>
+
+                <!-- 신규 문의 6 -->
+                <div class="inquiry-item" data-status="new" onclick="openInquiry(6)">
+                    <div class="inquiry-header">
+                        <div class="inquiry-meta">
+                            <span class="inquiry-badge new">신규</span>
+                            <span class="user-type agency">대행사</span>
+                            <span class="inquiry-date">2024-09-09 10:30</span>
+                        </div>
+                        <div class="inquiry-actions" onclick="event.stopPropagation()">
+                            <button class="assign-btn" onclick="assignInquiry(6)">담당자 지정</button>
+                        </div>
+                    </div>
+                    <div class="inquiry-info">
+                        <div class="user-info">
+                            <strong>크리에이티브 플러스 (이대행)</strong>
+                            <span class="user-id">AGEN2024002</span>
+                        </div>
+                        <h3 class="inquiry-title">수수료 정책 변경 문의</h3>
+                        <p class="inquiry-preview">최근 수수료 정책이 변경되었다고 들었는데, 자세한 내용을 확인하고 싶습니다...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 문의 상세 모달 -->
+    <div id="inquiryModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h3 id="modalTitle">문의 상세보기</h3>
+                <button class="close-btn" onclick="closeInquiryModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- 문의 정보 -->
+                <div class="inquiry-detail">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
+                        <div>
+                            <label style="font-weight: 600; color: #374151; margin-bottom: 8px; display: block;">문의자</label>
+                            <div id="inquirerInfo" style="padding: 12px; background: #f8fafc; border-radius: 8px;">
+                                ABC 마케팅 (김대표)<br>
+                                <span style="color: #64748b;">CUST2024001</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label style="font-weight: 600; color: #374151; margin-bottom: 8px; display: block;">문의 일시</label>
+                            <div id="inquiryDate" style="padding: 12px; background: #f8fafc; border-radius: 8px;">
+                                2024-09-10 14:30
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 24px;">
+                        <label style="font-weight: 600; color: #374151; margin-bottom: 8px; display: block;">제목</label>
+                        <div id="inquiryTitle" style="padding: 12px; background: #f8fafc; border-radius: 8px;">
+                            캠페인 결제 관련 문의
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 24px;">
+                        <label style="font-weight: 600; color: #374151; margin-bottom: 8px; display: block;">문의 내용</label>
+                        <div id="inquiryContent" style="padding: 16px; background: #f8fafc; border-radius: 8px; min-height: 120px; line-height: 1.6;">
+                            안녕하세요. 캠페인 결제 진행 중 문제가 발생했습니다.<br><br>
+                            결제는 정상적으로 완료되었는데, 캠페인 상태가 여전히 '대기중'으로 표시되고 있습니다.<br>
+                            결제 완료 후 1시간이 지났는데도 상태가 변경되지 않아 문의드립니다.<br><br>
+                            결제 정보:<br>
+                            - 결제 금액: 500,000원<br>
+                            - 결제 방법: 신용카드<br>
+                            - 결제 시간: 2024-09-10 14:00<br><br>
+                            빠른 확인 부탁드립니다.
+                        </div>
+                    </div>
+
+                    <!-- 상태 변경 -->
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
+                        <div>
+                            <label style="font-weight: 600; color: #374151; margin-bottom: 8px; display: block;">처리 상태</label>
+                            <select id="statusSelect" style="width: 100%; padding: 12px 16px; border: 2px solid #e2e8f0; border-radius: 8px;">
+                                <option value="new">신규</option>
+                                <option value="in-progress">처리중</option>
+                                <option value="completed">완료</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="font-weight: 600; color: #374151; margin-bottom: 8px; display: block;">담당자</label>
+                            <select id="assignSelect" style="width: 100%; padding: 12px 16px; border: 2px solid #e2e8f0; border-radius: 8px;">
+                                <option value="">담당자 선택</option>
+                                <option value="김관리자">김관리자</option>
+                                <option value="이관리자">이관리자</option>
+                                <option value="박관리자">박관리자</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 답변 작성 -->
+                    <div style="margin-bottom: 24px;">
+                        <label style="font-weight: 600; color: #374151; margin-bottom: 8px; display: block;">답변</label>
+                        <textarea id="replyContent" rows="6" style="width: 100%; padding: 12px 16px; border: 2px solid #e2e8f0; border-radius: 8px; resize: vertical; box-sizing: border-box;" placeholder="답변을 입력하세요..."></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer" style="display: flex; gap: 12px; justify-content: flex-end; padding: 20px 24px; border-top: 1px solid #e2e8f0;">
+                <button class="cancel-btn" onclick="closeInquiryModal()">취소</button>
+                <button class="save-btn" onclick="saveInquiry()">저장</button>
+                <button class="reply-btn" onclick="sendReply()">답변 전송</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function goToHome() {
+            window.location.href = 'admin-dashboard.html';
+        }
+
+        function showServiceInfo() {
+            alert('서비스 소개 기능은 준비 중입니다.');
+        }
+
+        function assignInquiry(id) {
+            const admin = prompt('담당자를 입력하세요:');
+            if (admin) {
+                alert(`문의 ${id}번이 ${admin}에게 배정되었습니다.`);
+                // 여기에 실제 배정 로직 추가
+            }
+        }
+
+        function openInquiry(id) {
+            document.getElementById('inquiryModal').style.display = 'flex';
+            // 여기에 해당 문의의 상세 정보를 로드하는 로직 추가
+        }
+
+        function closeInquiryModal() {
+            document.getElementById('inquiryModal').style.display = 'none';
+        }
+
+        function saveInquiry() {
+            alert('문의 정보가 저장되었습니다.');
+            closeInquiryModal();
+        }
+
+        function sendReply() {
+            const replyContent = document.getElementById('replyContent').value;
+            if (!replyContent) {
+                alert('답변 내용을 입력해주세요.');
+                return;
+            }
+            alert('답변이 전송되었습니다.');
+            closeInquiryModal();
+        }
+
+        // 모달 외부 클릭 시 닫기
+        document.addEventListener('click', function(e) {
+            const modal = document.getElementById('inquiryModal');
+            if (e.target === modal) {
+                closeInquiryModal();
+            }
+        });
+    </script>
+
+    <style>
+        .inquiry-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .inquiry-item {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            border: 2px solid #f1f5f9;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .inquiry-item:hover {
+            border-color: #255ffe;
+            transform: translateY(-2px);
+        }
+
+        .inquiry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .inquiry-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .inquiry-badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .inquiry-badge.new {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .inquiry-badge.in-progress {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .inquiry-badge.completed {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .user-type {
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .user-type.customer {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .user-type.agency {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .user-type.partner {
+            background: #f3e8ff;
+            color: #7c3aed;
+        }
+
+        .inquiry-date {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .assign-btn {
+            padding: 6px 12px;
+            background: #255ffe;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .assigned-admin, .completed-admin {
+            font-size: 12px;
+            color: #64748b;
+            padding: 4px 8px;
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+
+        .inquiry-info {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .user-id {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .inquiry-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0;
+        }
+
+        .inquiry-preview {
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 24px 0;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 24px;
+        }
+
+        .modal-header h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1e293b;
+            margin: 0;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #64748b;
+            padding: 4px;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .close-btn:hover {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .modal-body {
+            padding: 0 24px;
+        }
+
+        .cancel-btn, .save-btn, .reply-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cancel-btn {
+            background: #f1f5f9;
+            color: #64748b;
+            border: 2px solid #e2e8f0;
+        }
+
+        .save-btn {
+            background: linear-gradient(135deg, #255ffe 0%, #1d4ed8 100%);
+            color: white;
+        }
+
+        .reply-btn {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>공지사항 관리 - Troy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin-dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- 사이드바 -->
+        <div class="sidebar">
+            <div class="logo-section">
+                <div class="logo" onclick="goToHome()" style="cursor: pointer">TROY</div>
+                <div class="company-name">트로이 인터내셔널</div>
+            </div>
+
+            <div class="user-info">
+                <div class="user-name">애드피플님</div>
+                <div class="user-role">관리자</div>
+            </div>
+
+            <div class="mini-deposit">
+                <div class="mini-deposit-amount">10</div>
+                <div class="mini-deposit-label">예치금잔액</div>
+                <button class="mini-deposit-btn">충전</button>
+            </div>
+
+            <button class="new-campaign-btn" onclick="window.location.href='campaign-create.html'">
+                새로운 캠페인 등록
+            </button>
+
+            <div class="menu-section">
+                <div class="menu-item active">공지사항 관리</div>
+                <div class="menu-item" onclick="showServiceInfo()">서비스 소개</div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-title">관리자 옵션</div>
+                <div class="menu-item" onclick="window.location.href='admin-partner-management.html'">파트너사 관리</div>
+                <div class="menu-item" onclick="window.location.href='admin-agency-management.html'">대행사 관리</div>
+                <div class="menu-item" onclick="window.location.href='admin-dashboard.html'">고객사 관리</div>
+                <div class="menu-item" onclick="window.location.href='admin-schedule-management.html'">스케줄 관리</div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-title">고객지원</div>
+                <div class="menu-item" onclick="window.location.href='admin-support-board.html'">1:1 문의 처리</div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-title">정산 관리</div>
+                <div class="menu-item" onclick="window.location.href='admin-partner-settlement.html'">파트너사 정산</div>
+                <div class="menu-item" onclick="window.location.href='admin-revenue.html'">매출 내역</div>
+            </div>
+
+            <div class="logout">로그아웃</div>
+        </div>
+
+        <!-- 메인 콘텐츠 -->
+        <div class="main-content">
+            <div class="header">
+                <h1 class="page-title">공지사항 관리</h1>
+                <p class="page-subtitle">모든 사용자에게 전달될 공지사항을 작성하고 관리하세요</p>
+            </div>
+
+            <!-- 글쓰기 버튼 -->
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 24px;">
+                <button class="write-notice-btn" onclick="showWriteForm()">+ 새 공지사항 작성</button>
+            </div>
+
+            <!-- 글쓰기 폼 (숨김) -->
+            <div id="writeForm" class="write-form" style="display: none;">
+                <div class="form-header">
+                    <h3>새 공지사항 작성</h3>
+                    <button class="close-btn" onclick="hideWriteForm()">×</button>
+                </div>
+                <div class="form-body">
+                    <div class="form-group">
+                        <label for="noticeTitle">제목</label>
+                        <input type="text" id="noticeTitle" placeholder="공지사항 제목을 입력하세요">
+                    </div>
+                    <div class="form-group">
+                        <label for="noticeType">분류</label>
+                        <select id="noticeType">
+                            <option value="공지">공지</option>
+                            <option value="업데이트">업데이트</option>
+                            <option value="이벤트">이벤트</option>
+                            <option value="점검">점검</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="noticeContent">내용</label>
+                        <textarea id="noticeContent" rows="8" placeholder="공지사항 내용을 입력하세요"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button class="cancel-btn" onclick="hideWriteForm()">취소</button>
+                        <button class="save-btn" onclick="saveNotice()">등록</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 공지사항 리스트 -->
+            <div class="notice-list">
+                <div class="notice-item">
+                    <div class="notice-header">
+                        <div class="notice-meta">
+                            <span class="notice-badge notice">공지</span>
+                            <span class="notice-date">2024-09-10</span>
+                        </div>
+                        <div class="notice-actions">
+                            <button class="edit-btn" onclick="editNotice(1)">수정</button>
+                            <button class="delete-btn" onclick="deleteNotice(1)">삭제</button>
+                        </div>
+                    </div>
+                    <h3 class="notice-title">Troy 플랫폼 신규 기능 업데이트 안내</h3>
+                    <p class="notice-preview">안녕하세요, Troy를 이용해주시는 모든 분들께 감사드립니다. 이번에 새로운 기능들이 추가되었습니다...</p>
+                </div>
+
+                <div class="notice-item">
+                    <div class="notice-header">
+                        <div class="notice-meta">
+                            <span class="notice-badge update">업데이트</span>
+                            <span class="notice-date">2024-09-08</span>
+                        </div>
+                        <div class="notice-actions">
+                            <button class="edit-btn" onclick="editNotice(2)">수정</button>
+                            <button class="delete-btn" onclick="deleteNotice(2)">삭제</button>
+                        </div>
+                    </div>
+                    <h3 class="notice-title">파트너 대시보드 개선사항 안내</h3>
+                    <p class="notice-preview">파트너 대시보드의 사용성 개선을 위해 다음과 같은 업데이트가 진행되었습니다...</p>
+                </div>
+
+                <div class="notice-item">
+                    <div class="notice-header">
+                        <div class="notice-meta">
+                            <span class="notice-badge event">이벤트</span>
+                            <span class="notice-date">2024-09-05</span>
+                        </div>
+                        <div class="notice-actions">
+                            <button class="edit-btn" onclick="editNotice(3)">수정</button>
+                            <button class="delete-btn" onclick="deleteNotice(3)">삭제</button>
+                        </div>
+                    </div>
+                    <h3 class="notice-title">9월 신규 가입 이벤트</h3>
+                    <p class="notice-preview">9월 한 달간 신규 가입하시는 모든 분들께 특별 혜택을 제공합니다...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function goToHome() {
+            window.location.href = 'admin-dashboard.html';
+        }
+
+        function showServiceInfo() {
+            alert('서비스 소개 기능은 준비 중입니다.');
+        }
+
+        function showWriteForm() {
+            document.getElementById('writeForm').style.display = 'block';
+        }
+
+        function hideWriteForm() {
+            document.getElementById('writeForm').style.display = 'none';
+            // 폼 초기화
+            document.getElementById('noticeTitle').value = '';
+            document.getElementById('noticeType').value = '공지';
+            document.getElementById('noticeContent').value = '';
+        }
+
+        function saveNotice() {
+            const title = document.getElementById('noticeTitle').value;
+            const type = document.getElementById('noticeType').value;
+            const content = document.getElementById('noticeContent').value;
+
+            if (!title || !content) {
+                alert('제목과 내용을 모두 입력해주세요.');
+                return;
+            }
+
+            alert('공지사항이 등록되었습니다.');
+            hideWriteForm();
+        }
+
+        function editNotice(id) {
+            alert(`공지사항 ${id}번 수정 기능은 준비 중입니다.`);
+        }
+
+        function deleteNotice(id) {
+            if (confirm(`공지사항 ${id}번을 삭제하시겠습니까?`)) {
+                alert('공지사항이 삭제되었습니다.');
+            }
+        }
+    </script>
+
+    <style>
+        .write-notice-btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #255ffe 0%, #1d4ed8 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .write-notice-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(37, 95, 254, 0.3);
+        }
+
+        .write-form {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 32px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            border: 2px solid #e2e8f0;
+        }
+
+        .form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .form-header h3 {
+            color: #255ffe;
+            font-weight: 700;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #64748b;
+            padding: 4px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 24px;
+        }
+
+        .cancel-btn, .save-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cancel-btn {
+            background: #f1f5f9;
+            color: #64748b;
+            border: 2px solid #e2e8f0;
+        }
+
+        .save-btn {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+
+        .notice-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .notice-item {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            border: 2px solid #f1f5f9;
+            transition: all 0.3s ease;
+        }
+
+        .notice-item:hover {
+            border-color: #255ffe;
+            transform: translateY(-2px);
+        }
+
+        .notice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .notice-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .notice-badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .notice-badge.notice {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .notice-badge.update {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .notice-badge.event {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .notice-badge.maintenance {
+            background: #f3e8ff;
+            color: #7c3aed;
+        }
+
+        .notice-date {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .notice-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .edit-btn, .delete-btn {
+            padding: 6px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .edit-btn {
+            background: white;
+            color: #255ffe;
+            border-color: #255ffe;
+        }
+
+        .edit-btn:hover {
+            background: #255ffe;
+            color: white;
+        }
+
+        .delete-btn {
+            background: white;
+            color: #ef4444;
+            border-color: #ef4444;
+        }
+
+        .delete-btn:hover {
+            background: #ef4444;
+            color: white;
+        }
+
+        .notice-title {
+            color: #1e293b;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .notice-preview {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "@brightdata/mcp": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "puppeteer": "^24.18.0"
+  }
+}

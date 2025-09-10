@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>매출 내역 - Troy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin-dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- 사이드바 -->
+        <div class="sidebar">
+            <div class="logo-section">
+                <div class="logo" onclick="goToHome()" style="cursor: pointer">TROY</div>
+                <div class="company-name">트로이 인터내셔널</div>
+            </div>
+
+            <div class="user-info">
+                <div class="user-name">애드피플님</div>
+                <div class="user-role">관리자</div>
+            </div>
+
+            <div class="mini-deposit">
+                <div class="mini-deposit-amount">10</div>
+                <div class="mini-deposit-label">예치금잔액</div>
+                <button class="mini-deposit-btn">충전</button>
+            </div>
+
+            <button class="new-campaign-btn" onclick="window.location.href='campaign-create.html'">
+                새로운 캠페인 등록
+            </button>
+
+            <div class="menu-section">
+                <div class="menu-item" onclick="window.location.href='admin-notice-board.html'">공지사항 관리</div>
+                <div class="menu-item" onclick="showServiceInfo()">서비스 소개</div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-title">관리자 옵션</div>
+                <div class="menu-item" onclick="window.location.href='admin-partner-management.html'">파트너사 관리</div>
+                <div class="menu-item" onclick="window.location.href='admin-agency-management.html'">대행사 관리</div>
+                <div class="menu-item" onclick="window.location.href='admin-dashboard.html'">고객사 관리</div>
+                <div class="menu-item" onclick="window.location.href='admin-schedule-management.html'">스케줄 관리</div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-title">고객지원</div>
+                <div class="menu-item" onclick="window.location.href='admin-support-board.html'">1:1 문의 처리</div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-title">정산 관리</div>
+                <div class="menu-item" onclick="window.location.href='admin-partner-settlement.html'">파트너사 정산</div>
+                <div class="menu-item active">매출 내역</div>
+            </div>
+
+            <div class="logout">로그아웃</div>
+        </div>
+
+        <!-- 메인 콘텐츠 -->
+        <div class="main-content">
+            <div class="header">
+                <h1 class="page-title">매출 내역</h1>
+                <p class="page-subtitle">플랫폼 전체 매출 현황과 수익 구조를 분석하세요</p>
+            </div>
+
+            <!-- 매출 통계 -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">₩45,680,000</div>
+                    <div class="stat-label">이번 달 총 매출</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">₩12,450,000</div>
+                    <div class="stat-label">파트너사 수수료</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">₩8,750,000</div>
+                    <div class="stat-label">대행사 수수료</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">₩24,480,000</div>
+                    <div class="stat-label">순 매출</div>
+                </div>
+            </div>
+
+            <!-- 기간 및 필터 -->
+            <div style="display: flex; gap: 16px; margin: 32px 0; align-items: center; flex-wrap: wrap;">
+                <label style="font-weight: 600; color: #374151;">조회 기간:</label>
+                <select id="periodType" style="padding: 12px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 14px;" onchange="changePeriodType()">
+                    <option value="daily">일별</option>
+                    <option value="weekly">주별</option>
+                    <option value="monthly" selected>월별</option>
+                    <option value="quarterly">분기별</option>
+                    <option value="yearly">연별</option>
+                </select>
+                
+                <div id="dateRange" style="display: flex; gap: 8px; align-items: center;">
+                    <input type="date" id="startDate" value="2024-09-01" style="padding: 12px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 14px;">
+                    <span style="color: #64748b;">~</span>
+                    <input type="date" id="endDate" value="2024-09-30" style="padding: 12px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 14px;">
+                </div>
+                
+                <select id="revenueType" style="padding: 12px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 14px;">
+                    <option value="all">전체 매출</option>
+                    <option value="customer">고객사</option>
+                    <option value="agency">대행사</option>
+                    <option value="partner">파트너사</option>
+                </select>
+                <button style="padding: 12px 24px; background: linear-gradient(135deg, #255ffe 0%, #1d4ed8 100%); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;" onclick="searchRevenue()">조회</button>
+                <button style="padding: 12px 24px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;" onclick="exportRevenue()">엑셀 다운로드</button>
+            </div>
+
+            <!-- 빠른 기간 선택 버튼들 -->
+            <div style="display: flex; gap: 12px; margin-bottom: 24px;">
+                <button class="quick-period-btn" onclick="setQuickPeriod('today')">오늘</button>
+                <button class="quick-period-btn" onclick="setQuickPeriod('week')">이번 주</button>
+                <button class="quick-period-btn" onclick="setQuickPeriod('month')">이번 달</button>
+                <button class="quick-period-btn" onclick="setQuickPeriod('quarter')">이번 분기</button>
+                <button class="quick-period-btn" onclick="setQuickPeriod('year')">올해</button>
+                <button class="quick-period-btn" onclick="setQuickPeriod('last-month')">지난 달</button>
+                <button class="quick-period-btn" onclick="setQuickPeriod('last-quarter')">지난 분기</button>
+            </div>
+
+            <!-- 매출 차트 영역 -->
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 32px; margin-bottom: 32px;">
+                
+                <!-- 매출 추이 차트 -->
+                <div style="background: white; border-radius: 16px; padding: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.08);">
+                    <h3 style="font-size: 18px; font-weight: 700; color: #1e293b; margin-bottom: 20px;">월별 매출 추이</h3>
+                    <div style="height: 300px; display: flex; align-items: end; gap: 16px; padding: 20px 0;">
+                        <!-- 차트 바들 -->
+                        <div style="display: flex; flex-direction: column; align-items: center; flex: 1;">
+                            <div style="width: 100%; height: 180px; background: linear-gradient(180deg, #255ffe 0%, #1d4ed8 100%); border-radius: 4px 4px 0 0; margin-bottom: 8px;"></div>
+                            <span style="font-size: 12px; color: #64748b;">6월</span>
+                            <span style="font-size: 14px; font-weight: 600; color: #1e293b;">₩38M</span>
+                        </div>
+                        <div style="display: flex; flex-direction: column; align-items: center; flex: 1;">
+                            <div style="width: 100%; height: 220px; background: linear-gradient(180deg, #255ffe 0%, #1d4ed8 100%); border-radius: 4px 4px 0 0; margin-bottom: 8px;"></div>
+                            <span style="font-size: 12px; color: #64748b;">7월</span>
+                            <span style="font-size: 14px; font-weight: 600; color: #1e293b;">₩42M</span>
+                        </div>
+                        <div style="display: flex; flex-direction: column; align-items: center; flex: 1;">
+                            <div style="width: 100%; height: 200px; background: linear-gradient(180deg, #255ffe 0%, #1d4ed8 100%); border-radius: 4px 4px 0 0; margin-bottom: 8px;"></div>
+                            <span style="font-size: 12px; color: #64748b;">8월</span>
+                            <span style="font-size: 14px; font-weight: 600; color: #1e293b;">₩41M</span>
+                        </div>
+                        <div style="display: flex; flex-direction: column; align-items: center; flex: 1;">
+                            <div style="width: 100%; height: 260px; background: linear-gradient(180deg, #10b981 0%, #059669 100%); border-radius: 4px 4px 0 0; margin-bottom: 8px; border: 2px solid #10b981;"></div>
+                            <span style="font-size: 12px; color: #64748b;">9월</span>
+                            <span style="font-size: 14px; font-weight: 600; color: #10b981;">₩46M</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 수익 구조 -->
+                <div style="background: white; border-radius: 16px; padding: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.08);">
+                    <h3 style="font-size: 18px; font-weight: 700; color: #1e293b; margin-bottom: 20px;">수익 구조 (9월)</h3>
+                    
+                    <!-- 파이 차트 대신 간단한 막대 -->
+                    <div style="display: flex; flex-direction: column; gap: 16px;">
+                        <div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                <span style="font-size: 14px; font-weight: 600; color: #374151;">순 매출</span>
+                                <span style="font-size: 14px; font-weight: 700; color: #10b981;">53.6%</span>
+                            </div>
+                            <div style="background: #f1f5f9; height: 12px; border-radius: 6px; overflow: hidden;">
+                                <div style="background: linear-gradient(90deg, #10b981 0%, #059669 100%); height: 100%; width: 53.6%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                <span style="font-size: 14px; font-weight: 600; color: #374151;">파트너사 수수료</span>
+                                <span style="font-size: 14px; font-weight: 700; color: #8b5cf6;">27.3%</span>
+                            </div>
+                            <div style="background: #f1f5f9; height: 12px; border-radius: 6px; overflow: hidden;">
+                                <div style="background: linear-gradient(90deg, #8b5cf6 0%, #7c3aed 100%); height: 100%; width: 27.3%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                <span style="font-size: 14px; font-weight: 600; color: #374151;">대행사 수수료</span>
+                                <span style="font-size: 14px; font-weight: 700; color: #f59e0b;">19.1%</span>
+                            </div>
+                            <div style="background: #f1f5f9; height: 12px; border-radius: 6px; overflow: hidden;">
+                                <div style="background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%); height: 100%; width: 19.1%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 총 매출 표시 -->
+                    <div style="text-align: center; margin-top: 24px; padding: 16px; background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); border-radius: 12px;">
+                        <div style="font-size: 24px; font-weight: 700; color: #255ffe;">₩45,680,000</div>
+                        <div style="font-size: 14px; color: #64748b;">총 매출</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 상세 매출 리스트 -->
+            <div style="background: white; border-radius: 16px; padding: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.08);">
+                <h3 style="font-size: 18px; font-weight: 700; color: #1e293b; margin-bottom: 20px;">상세 매출 내역</h3>
+                
+                <!-- 매출 구분 탭 -->
+                <div class="filter-tabs">
+                    <button class="filter-tab active" onclick="filterRevenueType('all')">전체</button>
+                    <button class="filter-tab" onclick="filterRevenueType('customer')">고객사</button>
+                    <button class="filter-tab" onclick="filterRevenueType('partner')">파트너사</button>
+                    <button class="filter-tab" onclick="filterRevenueType('agency')">대행사</button>
+                </div>
+                
+                <div class="revenue-table">
+                    <!-- 테이블 헤더 -->
+                    <div class="table-header">
+                        <div class="table-cell">날짜</div>
+                        <div class="table-cell">구분</div>
+                        <div class="table-cell">업체명</div>
+                        <div class="table-cell">거래 내용</div>
+                        <div class="table-cell">매출액</div>
+                        <div class="table-cell">수수료</div>
+                        <div class="table-cell">순매출</div>
+                    </div>
+                    
+                    <!-- 테이블 데이터 -->
+                    <div class="table-row" data-type="customer">
+                        <div class="table-cell">2024-09-10</div>
+                        <div class="table-cell"><span class="type-badge customer">고객사</span></div>
+                        <div class="table-cell">ABC 마케팅</div>
+                        <div class="table-cell">캠페인 결제</div>
+                        <div class="table-cell">₩2,500,000</div>
+                        <div class="table-cell">₩0</div>
+                        <div class="table-cell revenue-amount">₩2,500,000</div>
+                    </div>
+                    
+                    <div class="table-row" data-type="partner">
+                        <div class="table-cell">2024-09-10</div>
+                        <div class="table-cell"><span class="type-badge partner">파트너사</span></div>
+                        <div class="table-cell">Alpha Partners</div>
+                        <div class="table-cell">클라이언트 출고 수수료</div>
+                        <div class="table-cell">₩850,000</div>
+                        <div class="table-cell">₩127,500</div>
+                        <div class="table-cell revenue-amount">₩722,500</div>
+                    </div>
+                    
+                    <div class="table-row" data-type="agency">
+                        <div class="table-cell">2024-09-09</div>
+                        <div class="table-cell"><span class="type-badge agency">대행사</span></div>
+                        <div class="table-cell">미라클 에이전시</div>
+                        <div class="table-cell">캠페인 관리 수수료</div>
+                        <div class="table-cell">₩1,200,000</div>
+                        <div class="table-cell">₩180,000</div>
+                        <div class="table-cell revenue-amount">₩1,020,000</div>
+                    </div>
+                    
+                    <div class="table-row" data-type="customer">
+                        <div class="table-cell">2024-09-09</div>
+                        <div class="table-cell"><span class="type-badge customer">고객사</span></div>
+                        <div class="table-cell">스마트솔루션</div>
+                        <div class="table-cell">광고비 결제</div>
+                        <div class="table-cell">₩3,200,000</div>
+                        <div class="table-cell">₩0</div>
+                        <div class="table-cell revenue-amount">₩3,200,000</div>
+                    </div>
+                    
+                    <div class="table-row" data-type="partner">
+                        <div class="table-cell">2024-09-08</div>
+                        <div class="table-cell"><span class="type-badge partner">파트너사</span></div>
+                        <div class="table-cell">Gamma Networks</div>
+                        <div class="table-cell">클라이언트 출고 수수료</div>
+                        <div class="table-cell">₩1,890,000</div>
+                        <div class="table-cell">₩378,000</div>
+                        <div class="table-cell revenue-amount">₩1,512,000</div>
+                    </div>
+                    
+                    <div class="table-row" data-type="agency">
+                        <div class="table-cell">2024-09-08</div>
+                        <div class="table-cell"><span class="type-badge agency">대행사</span></div>
+                        <div class="table-cell">크리에이티브 플러스</div>
+                        <div class="table-cell">성과 보너스</div>
+                        <div class="table-cell">₩800,000</div>
+                        <div class="table-cell">₩120,000</div>
+                        <div class="table-cell revenue-amount">₩680,000</div>
+                    </div>
+                    
+                    <div class="table-row" data-type="customer">
+                        <div class="table-cell">2024-09-07</div>
+                        <div class="table-cell"><span class="type-badge customer">고객사</span></div>
+                        <div class="table-cell">퓨처마케팅</div>
+                        <div class="table-cell">프리미엄 서비스</div>
+                        <div class="table-cell">₩1,500,000</div>
+                        <div class="table-cell">₩0</div>
+                        <div class="table-cell revenue-amount">₩1,500,000</div>
+                    </div>
+
+                    <!-- 추가 파트너사 매출 데이터 -->
+                    <div class="table-row" data-type="partner">
+                        <div class="table-cell">2024-09-07</div>
+                        <div class="table-cell"><span class="type-badge partner">파트너사</span></div>
+                        <div class="table-cell">Echo Partners</div>
+                        <div class="table-cell">클라이언트 출고 수수료</div>
+                        <div class="table-cell">₩730,000</div>
+                        <div class="table-cell">₩102,200</div>
+                        <div class="table-cell revenue-amount">₩627,800</div>
+                    </div>
+
+                    <!-- 추가 대행사 매출 데이터 -->
+                    <div class="table-row" data-type="agency">
+                        <div class="table-cell">2024-09-06</div>
+                        <div class="table-cell"><span class="type-badge agency">대행사</span></div>
+                        <div class="table-cell">브릴리언트 솔루션</div>
+                        <div class="table-cell">캠페인 운영 수수료</div>
+                        <div class="table-cell">₩1,800,000</div>
+                        <div class="table-cell">₩270,000</div>
+                        <div class="table-cell revenue-amount">₩1,530,000</div>
+                    </div>
+
+                    <!-- 추가 고객사 매출 데이터 -->
+                    <div class="table-row" data-type="customer">
+                        <div class="table-cell">2024-09-06</div>
+                        <div class="table-cell"><span class="type-badge customer">고객사</span></div>
+                        <div class="table-cell">디지털 플러스</div>
+                        <div class="table-cell">멤버십 업그레이드</div>
+                        <div class="table-cell">₩950,000</div>
+                        <div class="table-cell">₩0</div>
+                        <div class="table-cell revenue-amount">₩950,000</div>
+                    </div>
+                </div>
+
+                <!-- 페이지네이션 -->
+                <div style="display: flex; justify-content: center; gap: 8px; margin-top: 24px;">
+                    <button style="padding: 8px 12px; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 6px; cursor: pointer;">이전</button>
+                    <button style="padding: 8px 12px; background: #255ffe; color: white; border: none; border-radius: 6px; cursor: pointer;">1</button>
+                    <button style="padding: 8px 12px; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 6px; cursor: pointer;">2</button>
+                    <button style="padding: 8px 12px; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 6px; cursor: pointer;">3</button>
+                    <button style="padding: 8px 12px; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 6px; cursor: pointer;">다음</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function goToHome() {
+            window.location.href = 'admin-dashboard.html';
+        }
+
+        function showServiceInfo() {
+            alert('서비스 소개 기능은 준비 중입니다.');
+        }
+
+        function exportRevenue() {
+            alert('매출 내역이 엑셀 파일로 다운로드됩니다.');
+        }
+
+        function changePeriodType() {
+            const periodType = document.getElementById('periodType').value;
+            const today = new Date();
+            const startDate = document.getElementById('startDate');
+            const endDate = document.getElementById('endDate');
+
+            switch(periodType) {
+                case 'daily':
+                    // 오늘부터 일주일 전까지
+                    const weekAgo = new Date(today);
+                    weekAgo.setDate(today.getDate() - 7);
+                    startDate.value = weekAgo.toISOString().split('T')[0];
+                    endDate.value = today.toISOString().split('T')[0];
+                    break;
+                case 'weekly':
+                    // 이번 달
+                    const monthStart = new Date(today.getFullYear(), today.getMonth(), 1);
+                    startDate.value = monthStart.toISOString().split('T')[0];
+                    endDate.value = today.toISOString().split('T')[0];
+                    break;
+                case 'monthly':
+                    // 올해
+                    const yearStart = new Date(today.getFullYear(), 0, 1);
+                    startDate.value = yearStart.toISOString().split('T')[0];
+                    endDate.value = today.toISOString().split('T')[0];
+                    break;
+                case 'quarterly':
+                    // 이번 분기
+                    const quarter = Math.floor(today.getMonth() / 3);
+                    const quarterStart = new Date(today.getFullYear(), quarter * 3, 1);
+                    startDate.value = quarterStart.toISOString().split('T')[0];
+                    endDate.value = today.toISOString().split('T')[0];
+                    break;
+                case 'yearly':
+                    // 최근 3년
+                    const threeYearsAgo = new Date(today.getFullYear() - 3, 0, 1);
+                    startDate.value = threeYearsAgo.toISOString().split('T')[0];
+                    endDate.value = today.toISOString().split('T')[0];
+                    break;
+            }
+        }
+
+        function setQuickPeriod(period) {
+            const today = new Date();
+            const startDate = document.getElementById('startDate');
+            const endDate = document.getElementById('endDate');
+
+            switch(period) {
+                case 'today':
+                    startDate.value = today.toISOString().split('T')[0];
+                    endDate.value = today.toISOString().split('T')[0];
+                    break;
+                case 'week':
+                    const weekStart = new Date(today);
+                    weekStart.setDate(today.getDate() - today.getDay());
+                    startDate.value = weekStart.toISOString().split('T')[0];
+                    endDate.value = today.toISOString().split('T')[0];
+                    break;
+                case 'month':
+                    const monthStart = new Date(today.getFullYear(), today.getMonth(), 1);
+                    startDate.value = monthStart.toISOString().split('T')[0];
+                    endDate.value = today.toISOString().split('T')[0];
+                    break;
+                case 'quarter':
+                    const quarter = Math.floor(today.getMonth() / 3);
+                    const quarterStart = new Date(today.getFullYear(), quarter * 3, 1);
+                    startDate.value = quarterStart.toISOString().split('T')[0];
+                    endDate.value = today.toISOString().split('T')[0];
+                    break;
+                case 'year':
+                    const yearStart = new Date(today.getFullYear(), 0, 1);
+                    startDate.value = yearStart.toISOString().split('T')[0];
+                    endDate.value = today.toISOString().split('T')[0];
+                    break;
+                case 'last-month':
+                    const lastMonth = new Date(today.getFullYear(), today.getMonth() - 1, 1);
+                    const lastMonthEnd = new Date(today.getFullYear(), today.getMonth(), 0);
+                    startDate.value = lastMonth.toISOString().split('T')[0];
+                    endDate.value = lastMonthEnd.toISOString().split('T')[0];
+                    break;
+                case 'last-quarter':
+                    const lastQuarter = Math.floor(today.getMonth() / 3) - 1;
+                    const lastQuarterStart = new Date(today.getFullYear(), lastQuarter * 3, 1);
+                    const lastQuarterEnd = new Date(today.getFullYear(), (lastQuarter + 1) * 3, 0);
+                    startDate.value = lastQuarterStart.toISOString().split('T')[0];
+                    endDate.value = lastQuarterEnd.toISOString().split('T')[0];
+                    break;
+            }
+        }
+
+        function searchRevenue() {
+            const periodType = document.getElementById('periodType').value;
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+            const revenueType = document.getElementById('revenueType').value;
+            
+            alert(`조회 조건:\n기간 구분: ${periodType}\n시작일: ${startDate}\n종료일: ${endDate}\n매출 유형: ${revenueType}`);
+        }
+
+        function filterRevenueType(type) {
+            // 모든 탭의 active 클래스 제거
+            const tabs = document.querySelectorAll('.filter-tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // 클릭된 탭에 active 클래스 추가
+            event.target.classList.add('active');
+            
+            // 모든 테이블 행 표시
+            const rows = document.querySelectorAll('.table-row');
+            
+            if (type === 'all') {
+                rows.forEach(row => row.style.display = 'grid');
+            } else {
+                rows.forEach(row => {
+                    if (row.dataset.type === type) {
+                        row.style.display = 'grid';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            }
+        }
+    </script>
+
+    <style>
+        .revenue-table {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .table-header {
+            display: grid;
+            grid-template-columns: 100px 80px 150px 200px 120px 100px 120px;
+            background: #f8fafc;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .table-row {
+            display: grid;
+            grid-template-columns: 100px 80px 150px 200px 120px 100px 120px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .table-row:hover {
+            background: #f8fafc;
+        }
+
+        .table-cell {
+            padding: 12px 8px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            border-right: 1px solid #f1f5f9;
+        }
+
+        .table-header .table-cell {
+            font-weight: 600;
+            color: #374151;
+            background: #f8fafc;
+        }
+
+        .type-badge {
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .type-badge.customer {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .type-badge.agency {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .type-badge.partner {
+            background: #f3e8ff;
+            color: #7c3aed;
+        }
+
+        .revenue-amount {
+            font-weight: 700;
+            color: #10b981;
+        }
+
+        .quick-period-btn {
+            padding: 8px 16px;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #64748b;
+        }
+
+        .quick-period-btn:hover {
+            background: #255ffe;
+            border-color: #255ffe;
+            color: white;
+        }
+
+        .quick-period-btn.active {
+            background: #255ffe;
+            border-color: #255ffe;
+            color: white;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 16px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .filter-tab {
+            padding: 12px 20px;
+            background: none;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 8px 8px 0 0;
+            transition: all 0.3s ease;
+            color: #64748b;
+        }
+
+        .filter-tab.active {
+            background: white;
+            color: #255ffe;
+            border-bottom: 2px solid #255ffe;
+        }
+
+        .filter-tab:hover {
+            background: #f8fafc;
+            color: #255ffe;
+        }
+    </style>
+</body>
+</html>

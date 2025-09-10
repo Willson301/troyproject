@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>스케줄 관리 - Troy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin-dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- 사이드바 -->
+        <div class="sidebar">
+            <div class="logo-section">
+                <div class="logo" onclick="goToHome()" style="cursor: pointer">TROY</div>
+                <div class="company-name">트로이 인터내셔널</div>
+            </div>
+
+            <div class="user-info">
+                <div class="user-name">애드피플님</div>
+                <div class="user-role">관리자</div>
+            </div>
+
+            <div class="mini-deposit">
+                <div class="mini-deposit-amount">10</div>
+                <div class="mini-deposit-label">예치금잔액</div>
+                <button class="mini-deposit-btn">충전</button>
+            </div>
+
+            <button class="new-campaign-btn" onclick="window.location.href='campaign-create.html'">
+                새로운 캠페인 등록
+            </button>
+
+            <div class="menu-section">
+                <div class="menu-item" onclick="window.location.href='admin-notice-board.html'">공지사항 관리</div>
+                <div class="menu-item" onclick="showServiceInfo()">서비스 소개</div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-title">관리자 옵션</div>
+                <div class="menu-item" onclick="window.location.href='admin-partner-management.html'">파트너사 관리</div>
+                <div class="menu-item" onclick="window.location.href='admin-agency-management.html'">대행사 관리</div>
+                <div class="menu-item" onclick="window.location.href='admin-dashboard.html'">고객사 관리</div>
+                <div class="menu-item active">스케줄 관리</div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-title">고객지원</div>
+                <div class="menu-item" onclick="window.location.href='admin-support-board.html'">1:1 문의 처리</div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-title">정산 관리</div>
+                <div class="menu-item" onclick="window.location.href='admin-partner-settlement.html'">파트너사 정산</div>
+                <div class="menu-item" onclick="window.location.href='admin-revenue.html'">매출 내역</div>
+            </div>
+
+            <div class="logout">로그아웃</div>
+        </div>
+
+        <!-- 메인 콘텐츠 -->
+        <div class="main-content">
+            <div class="header">
+                <h1 class="page-title">스케줄 관리</h1>
+                <p class="page-subtitle">전체 플랫폼의 캠페인 스케줄을 통합 관리하세요</p>
+            </div>
+
+            <!-- 통계 카드 -->
+            <div class="stats-grid">
+                <div class="stat-card" data-status="all">
+                    <div class="stat-number" id="total-count">47</div>
+                    <div class="stat-label">전체 캠페인</div>
+                </div>
+                <div class="stat-card" data-status="today">
+                    <div class="stat-number" id="today-count">8</div>
+                    <div class="stat-label">오늘 시작</div>
+                </div>
+                <div class="stat-card" data-status="this-week">
+                    <div class="stat-number" id="week-count">15</div>
+                    <div class="stat-label">이번주</div>
+                </div>
+                <div class="stat-card" data-status="overdue">
+                    <div class="stat-number" id="overdue-count">3</div>
+                    <div class="stat-label">지연</div>
+                </div>
+            </div>
+
+            <!-- 달력 및 스케줄 섹션 -->
+            <div style="display: grid; grid-template-columns: 1fr 400px; gap: 32px; margin-top: 32px;">
+                
+                <!-- 달력 -->
+                <div style="background: white; border-radius: 16px; padding: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.08);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                        <h3 style="font-size: 20px; font-weight: 700; color: #1e293b;">2024년 9월</h3>
+                        <div style="display: flex; gap: 12px;">
+                            <button style="padding: 8px 12px; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 14px; cursor: pointer;">이전</button>
+                            <button style="padding: 8px 12px; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 14px; cursor: pointer;">다음</button>
+                        </div>
+                    </div>
+                    
+                    <!-- 달력 헤더 -->
+                    <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 8px;">
+                        <div style="text-align: center; padding: 8px; font-weight: 600; color: #ef4444;">일</div>
+                        <div style="text-align: center; padding: 8px; font-weight: 600; color: #64748b;">월</div>
+                        <div style="text-align: center; padding: 8px; font-weight: 600; color: #64748b;">화</div>
+                        <div style="text-align: center; padding: 8px; font-weight: 600; color: #64748b;">수</div>
+                        <div style="text-align: center; padding: 8px; font-weight: 600; color: #64748b;">목</div>
+                        <div style="text-align: center; padding: 8px; font-weight: 600; color: #64748b;">금</div>
+                        <div style="text-align: center; padding: 8px; font-weight: 600; color: #1e40af;">토</div>
+                    </div>
+                    
+                    <!-- 달력 본체 -->
+                    <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;">
+                        <!-- 1주차 -->
+                        <div style="text-align: center; padding: 8px 4px; color: #9ca3af;">1</div>
+                        <div style="text-align: center; padding: 8px 4px; color: #9ca3af;">2</div>
+                        <div style="text-align: center; padding: 8px 4px; color: #9ca3af;">3</div>
+                        <div style="text-align: center; padding: 8px 4px; color: #9ca3af;">4</div>
+                        <div style="text-align: center; padding: 8px 4px; color: #9ca3af;">5</div>
+                        <div style="text-align: center; padding: 8px 4px; color: #9ca3af;">6</div>
+                        <div style="text-align: center; padding: 8px 4px; color: #9ca3af;">7</div>
+                        
+                        <!-- 2주차 -->
+                        <div style="text-align: center; padding: 8px 4px;">8</div>
+                        <div style="text-align: center; padding: 8px 4px;">9</div>
+                        <div style="text-align: center; padding: 8px 4px; background: #fef3c7; border-radius: 8px; position: relative;">
+                            10
+                            <div style="position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; background: #f59e0b; border-radius: 50%;"></div>
+                        </div>
+                        <div style="text-align: center; padding: 8px 4px;">11</div>
+                        <div style="text-align: center; padding: 8px 4px; background: #dbeafe; border-radius: 8px; position: relative;">
+                            12
+                            <div style="position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; background: #255ffe; border-radius: 50%;"></div>
+                        </div>
+                        <div style="text-align: center; padding: 8px 4px;">13</div>
+                        <div style="text-align: center; padding: 8px 4px;">14</div>
+                        
+                        <!-- 3주차 -->
+                        <div style="text-align: center; padding: 8px 4px; background: #dcfce7; border-radius: 8px; position: relative;">
+                            15
+                            <div style="position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; background: #10b981; border-radius: 50%;"></div>
+                        </div>
+                        <div style="text-align: center; padding: 8px 4px;">16</div>
+                        <div style="text-align: center; padding: 8px 4px;">17</div>
+                        <div style="text-align: center; padding: 8px 4px; background: #fee2e2; border-radius: 8px; position: relative;">
+                            18
+                            <div style="position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; background: #ef4444; border-radius: 50%;"></div>
+                        </div>
+                        <div style="text-align: center; padding: 8px 4px;">19</div>
+                        <div style="text-align: center; padding: 8px 4px; background: #f3e8ff; border-radius: 8px; position: relative;">
+                            20
+                            <div style="position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; background: #8b5cf6; border-radius: 50%;"></div>
+                        </div>
+                        <div style="text-align: center; padding: 8px 4px;">21</div>
+                        
+                        <!-- 4주차 -->
+                        <div style="text-align: center; padding: 8px 4px;">22</div>
+                        <div style="text-align: center; padding: 8px 4px;">23</div>
+                        <div style="text-align: center; padding: 8px 4px;">24</div>
+                        <div style="text-align: center; padding: 8px 4px; background: #dbeafe; border-radius: 8px; position: relative;">
+                            25
+                            <div style="position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; background: #255ffe; border-radius: 50%;"></div>
+                        </div>
+                        <div style="text-align: center; padding: 8px 4px;">26</div>
+                        <div style="text-align: center; padding: 8px 4px;">27</div>
+                        <div style="text-align: center; padding: 8px 4px;">28</div>
+                        
+                        <!-- 5주차 -->
+                        <div style="text-align: center; padding: 8px 4px;">29</div>
+                        <div style="text-align: center; padding: 8px 4px;">30</div>
+                        <div style="text-align: center; padding: 8px 4px; color: #9ca3af;">1</div>
+                        <div style="text-align: center; padding: 8px 4px; color: #9ca3af;">2</div>
+                        <div style="text-align: center; padding: 8px 4px; color: #9ca3af;">3</div>
+                        <div style="text-align: center; padding: 8px 4px; color: #9ca3af;">4</div>
+                        <div style="text-align: center; padding: 8px 4px; color: #9ca3af;">5</div>
+                    </div>
+                    
+                    <!-- 범례 -->
+                    <div style="display: flex; gap: 16px; margin-top: 24px; flex-wrap: wrap;">
+                        <div style="display: flex; align-items: center; gap: 6px;">
+                            <div style="width: 12px; height: 12px; background: #255ffe; border-radius: 50%;"></div>
+                            <span style="font-size: 12px; color: #64748b;">고객사</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 6px;">
+                            <div style="width: 12px; height: 12px; background: #10b981; border-radius: 50%;"></div>
+                            <span style="font-size: 12px; color: #64748b;">대행사</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 6px;">
+                            <div style="width: 12px; height: 12px; background: #8b5cf6; border-radius: 50%;"></div>
+                            <span style="font-size: 12px; color: #64748b;">파트너사</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 6px;">
+                            <div style="width: 12px; height: 12px; background: #ef4444; border-radius: 50%;"></div>
+                            <span style="font-size: 12px; color: #64748b;">지연</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 오늘의 스케줄 -->
+                <div style="background: white; border-radius: 16px; padding: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.08);">
+                    <h3 style="font-size: 20px; font-weight: 700; color: #1e293b; margin-bottom: 20px;">오늘의 스케줄</h3>
+                    
+                    <!-- 스케줄 항목들 -->
+                    <div style="display: flex; flex-direction: column; gap: 16px;">
+                        
+                        <!-- 스케줄 1 -->
+                        <div style="padding: 16px; border-left: 4px solid #255ffe; background: #f8fafc; border-radius: 8px;">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+                                <div style="font-size: 14px; font-weight: 600; color: #1e293b;">ABC 마케팅 캠페인 시작</div>
+                                <div style="font-size: 12px; color: #64748b;">09:00</div>
+                            </div>
+                            <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">인플루언서 마케팅 캠페인 시작일</div>
+                            <div style="font-size: 10px; padding: 2px 8px; background: #dbeafe; color: #1e40af; border-radius: 4px; display: inline-block;">고객사</div>
+                        </div>
+                        
+                        <!-- 스케줄 2 -->
+                        <div style="padding: 16px; border-left: 4px solid #10b981; background: #f8fafc; border-radius: 8px;">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+                                <div style="font-size: 14px; font-weight: 600; color: #1e293b;">미라클 에이전시 보고서 제출</div>
+                                <div style="font-size: 12px; color: #64748b;">14:00</div>
+                            </div>
+                            <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">월간 성과 보고서 제출 마감일</div>
+                            <div style="font-size: 10px; padding: 2px 8px; background: #dcfce7; color: #166534; border-radius: 4px; display: inline-block;">대행사</div>
+                        </div>
+                        
+                        <!-- 스케줄 3 -->
+                        <div style="padding: 16px; border-left: 4px solid #ef4444; background: #f8fafc; border-radius: 8px;">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+                                <div style="font-size: 14px; font-weight: 600; color: #1e293b;">글로벌테크 정산 지연</div>
+                                <div style="font-size: 12px; color: #ef4444;">지연</div>
+                            </div>
+                            <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">정산 처리가 3일 지연되었습니다</div>
+                            <div style="font-size: 10px; padding: 2px 8px; background: #fee2e2; color: #dc2626; border-radius: 4px; display: inline-block;">고객사</div>
+                        </div>
+                        
+                        <!-- 스케줄 4 -->
+                        <div style="padding: 16px; border-left: 4px solid #8b5cf6; background: #f8fafc; border-radius: 8px;">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+                                <div style="font-size: 14px; font-weight: 600; color: #1e293b;">Alpha Partners 정산</div>
+                                <div style="font-size: 12px; color: #64748b;">16:00</div>
+                            </div>
+                            <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">월간 수수료 정산 처리</div>
+                            <div style="font-size: 10px; padding: 2px 8px; background: #f3e8ff; color: #7c3aed; border-radius: 4px; display: inline-block;">파트너사</div>
+                        </div>
+                        
+                        <!-- 스케줄 5 -->
+                        <div style="padding: 16px; border-left: 4px solid #f59e0b; background: #f8fafc; border-radius: 8px;">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+                                <div style="font-size: 14px; font-weight: 600; color: #1e293b;">시스템 점검</div>
+                                <div style="font-size: 12px; color: #64748b;">22:00</div>
+                            </div>
+                            <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">정기 시스템 점검 및 업데이트</div>
+                            <div style="font-size: 10px; padding: 2px 8px; background: #fef3c7; color: #92400e; border-radius: 4px; display: inline-block;">시스템</div>
+                        </div>
+                    </div>
+                    
+                    <!-- 더보기 버튼 -->
+                    <div style="text-align: center; margin-top: 20px;">
+                        <button style="padding: 8px 16px; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 8px; color: #64748b; font-size: 14px; cursor: pointer;">전체 스케줄 보기</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 빠른 액션 -->
+            <div style="margin-top: 32px;">
+                <h3 style="font-size: 18px; font-weight: 700; color: #1e293b; margin-bottom: 16px;">빠른 액션</h3>
+                <div style="display: flex; gap: 16px;">
+                    <button style="padding: 12px 24px; background: linear-gradient(135deg, #255ffe 0%, #1d4ed8 100%); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;">새 캠페인 등록</button>
+                    <button style="padding: 12px 24px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;">정산 처리</button>
+                    <button style="padding: 12px 24px; background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;">보고서 생성</button>
+                    <button style="padding: 12px 24px; background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;">지연 처리</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function goToHome() {
+            window.location.href = 'admin-dashboard.html';
+        }
+
+        function showServiceInfo() {
+            alert('서비스 소개 기능은 준비 중입니다.');
+        }
+    </script>
+</body>
+</html>
