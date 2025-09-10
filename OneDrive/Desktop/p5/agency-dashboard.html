@@ -17,7 +17,7 @@
       <!-- 사이드바 -->
       <div class="sidebar">
         <div class="logo-section">
-          <div class="logo" onclick="goToHome()" style="cursor: pointer">
+          <div class="logo" style="cursor: pointer">
             TROY
           </div>
           <div class="company-name">트로이 인터내셔널</div>
@@ -60,13 +60,14 @@
 
         <div class="menu-section">
           <div class="menu-title">계정관리</div>
-                <div class="menu-item" onclick="window.location.href='payment-history.html'">결제내역</div>
+          <div class="menu-item" onclick="window.location.href='payment-history.html'">결제내역</div>
+          <div class="menu-item" onclick="window.location.href='settlement.html'">정산</div>
           <div class="menu-item" onclick="window.location.href='my-info.html'">
             나의 정보
           </div>
         </div>
 
-        <div class="logout">로그아웃</div>
+        <a href="troy-login.html" class="logout" style="text-decoration: none; color: #ef4444;">로그아웃</a>
       </div>
 
       <!-- 메인 콘텐츠 -->

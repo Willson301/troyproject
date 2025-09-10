@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="agency-dashboard.css">
+    <link rel="stylesheet" href="customer-dashboard.css">
 </head>
 <body>
     <div class="dashboard-container">
@@ -19,30 +19,29 @@
             </div>
 
             <div class="user-info">
-                <div class="user-name">대행사님</div>
-                <div class="user-role">대행사</div>
+                <div class="user-name">고객님</div>
+                <div class="user-role">고객</div>
             </div>
 
             <div class="mini-deposit">
-                <div class="mini-deposit-amount">25</div>
+                <div class="mini-deposit-amount">32</div>
                 <div class="mini-deposit-label">예치금잔액</div>
                 <button class="mini-deposit-btn">충전</button>
             </div>
 
-            <button class="new-campaign-btn" onclick="showCampaignCreate()">
-                캠페인 생성
+            <button class="new-campaign-btn" onclick="window.location.href='campaign-create.html'">
+                새로운 캠페인 등록
             </button>
 
             <div class="menu-section">
-                <div class="menu-item" onclick="window.location.href='notice-board.html'">공지사항</div>
+                <div class="menu-item" onclick="window.location.href='customer-notice-board.html'">공지사항</div>
                 <div class="menu-item" onclick="showServiceInfo()">서비스 소개</div>
             </div>
 
             <div class="menu-section">
-                <div class="menu-title">대행사 관리</div>
-                <div class="menu-item" onclick="window.location.href='agency-dashboard.html'">캠페인 관리</div>
-                <div class="menu-item" onclick="window.location.href='client-management-integrated.html'">클라이언트 관리</div>
-                <div class="menu-item" onclick="window.location.href='schedule-management.html'">스케줄 관리</div>
+                <div class="menu-title">고객 관리</div>
+                <div class="menu-item" onclick="window.location.href='customer-dashboard.html'">캠페인 현황</div>
+                <div class="menu-item" onclick="window.location.href='customer-schedule-management.html'">스케줄 관리</div>
             </div>
 
             <div class="menu-section">
@@ -52,8 +51,8 @@
 
             <div class="menu-section">
                 <div class="menu-title">계정관리</div>
-                <div class="menu-item" onclick="window.location.href='payment-history.html'">결제내역</div>
-                <div class="menu-item" onclick="window.location.href='my-info.html'">나의 정보</div>
+                <div class="menu-item" onclick="window.location.href='customer-payment-history.html'">결제내역</div>
+                <div class="menu-item" onclick="window.location.href='customer-my-info.html'">나의 정보</div>
             </div>
 
             <div class="logout">로그아웃</div>
@@ -378,7 +377,7 @@
 
         // 기타 함수들
         function goToHome() {
-            window.location.href = 'index.html';
+            window.location.href = 'customer-dashboard.html';
         }
 
         function showCampaignCreate() {

@@ -42,27 +42,28 @@
         </button>
 
         <div class="menu-section">
-          <div class="menu-item" onclick="showNoticeBoard()">공지사항</div>
+          <div class="menu-item" onclick="window.location.href='partner-notice-board.html'">공지사항</div>
           <div class="menu-item" onclick="showServiceInfo()">서비스 소개</div>
         </div>
 
         <div class="menu-section">
           <div class="menu-title">파트너 관리</div>
+          <div class="menu-item" onclick="window.location.href='partner-campaign-management.html'">캠페인 관리</div>
+          <div class="menu-item" onclick="window.location.href='partner-client-management.html'">클라이언트 관리</div>
           <div class="menu-item active">파트너십 현황</div>
-          <div class="menu-item">수익 공유</div>
-          <div class="menu-item">성과 분석</div>
+          <div class="menu-item" onclick="window.location.href='partner-schedule-management.html'">스케줄 관리</div>
         </div>
 
         <div class="menu-section">
           <div class="menu-title">고객지원</div>
-          <div class="menu-item">1:1 문의</div>
+          <div class="menu-item" onclick="window.location.href='partner-support.html'">1:1 문의</div>
         </div>
 
         <div class="menu-section">
           <div class="menu-title">계정관리</div>
-          <div class="menu-item">결제내역</div>
-          <div class="menu-item">정산</div>
-          <div class="menu-item" onclick="window.location.href='my-info.html'">
+          <div class="menu-item" onclick="window.location.href='partner-payment-history.html'">결제내역</div>
+          <div class="menu-item" onclick="window.location.href='partner-settlement.html'">정산</div>
+          <div class="menu-item" onclick="window.location.href='partner-my-info.html'">
             나의 정보
           </div>
         </div>
@@ -73,28 +74,28 @@
       <!-- 메인 콘텐츠 -->
       <div class="main-content">
         <div class="header">
-          <h1 class="page-title">파트너 대시보드</h1>
+          <h1 class="page-title">파트너십 현황</h1>
           <p class="page-subtitle">
-            파트너십 현황을 확인하고 수익 공유 정보를 관리하세요
+            파트너십 클라이언트 현황을 한눈에 확인하고 효율적으로 관리하세요
           </p>
         </div>
 
         <!-- 통계 카드 -->
         <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-number total">22</div>
-            <div class="stat-label">전체 파트너십</div>
+          <div class="stat-card" data-status="all">
+            <div class="stat-number" id="total-count">4</div>
+            <div class="stat-label">거래처</div>
           </div>
-          <div class="stat-card">
-            <div class="stat-number scheduled">6</div>
-            <div class="stat-label">예정</div>
+          <div class="stat-card" data-status="scheduled">
+            <div class="stat-number" id="scheduled-count">60</div>
+            <div class="stat-label">총 캠페인</div>
           </div>
-          <div class="stat-card">
-            <div class="stat-number in-progress">11</div>
+          <div class="stat-card" data-status="progress">
+            <div class="stat-number" id="progress-count">12</div>
             <div class="stat-label">진행중</div>
           </div>
-          <div class="stat-card">
-            <div class="stat-number completed">5</div>
+          <div class="stat-card" data-status="completed">
+            <div class="stat-number" id="completed-count">48</div>
             <div class="stat-label">완료</div>
           </div>
         </div>
@@ -105,85 +106,152 @@
             <input
               type="text"
               class="search-input"
-              placeholder="파트너십 제목검색"
+              placeholder="클라이언트 검색"
             />
             <button class="search-btn">검색</button>
             <button class="reset-btn">초기화</button>
-            <input
-              type="text"
-              class="search-input"
-              placeholder="모든유형· 모든플랫폼"
-            />
+            <button class="bulk-campaign-btn" onclick="window.location.href='partner-client-management.html'">
+              초대코드 발급하기
+            </button>
           </div>
           <div class="notice-box">
-            파트너 계정으로 관리 중인 파트너십입니다. 수익 공유 및 성과를 확인할
-            수 있습니다.
+            파트너 계정으로 관리 중인 클라이언트입니다. 클라이언트 요청에 따라
+            수정이 가능합니다.
           </div>
         </div>
 
-        <!-- 캠페인 리스트 -->
-        <div class="campaign-list">
-          <div class="campaign-header">
-            <div>이미지</div>
-            <div>파트너십 정보</div>
-            <div>상태</div>
-            <div>현황</div>
-            <div>수익 공유</div>
-            <div>액션</div>
-          </div>
-
-          <div class="campaign-item">
-            <div class="campaign-image">이미지</div>
-            <div class="campaign-info">
-              <h3>[파트너] 쿠팡 구매평 파트너십</h3>
-              <div class="campaign-id">PT202406149371330A9310</div>
-              <div class="campaign-tags">
-                <span class="tag pick">파트너 추천</span>
-                <span class="tag feature">고수익</span>
+        <!-- 클라이언트 카드 그리드 -->
+        <div style="display: flex; gap: 12px; margin-top: 32px; justify-content: space-between; max-width: 100%;">
+          
+          <!-- 클라이언트 카드 1 -->
+          <div style="background: white; border: 2px solid #255ffe; border-radius: 12px; padding: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; flex: 1; min-height: 200px; display: flex; flex-direction: column;">
+            <div style="margin-bottom: 10px; flex: 1;">
+              <h3 style="font-size: 14px; font-weight: 700; color: #1e293b; margin: 0 0 4px 0;">1. ABC 파트너</h3>
+              <div style="font-size: 9px; color: #64748b; margin-bottom: 6px;">PARTNER2024...</div>
+              <div style="margin-bottom: 6px;">
+                <span style="font-size: 8px; padding: 2px 6px; border-radius: 4px; background: #fef3c7; color: #92400e;">VIP</span>
+              </div>
+              <div style="font-size: 11px; color: #475569; line-height: 1.3;">
+                <div>김파트너</div>
+                <div>010-1234-5678</div>
               </div>
             </div>
-            <div class="campaign-status">
-              <span class="status-badge blue">구매평</span>
+            
+            <!-- 진행률 바 -->
+            <div style="margin-bottom: 10px;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 3px;">
+                <span style="font-size: 10px; color: #64748b; font-weight: 600;">수익률</span>
+                <span style="font-size: 10px; color: #255ffe; font-weight: 700;">75%</span>
+              </div>
+              <div style="background: #f1f5f9; height: 5px; border-radius: 3px; overflow: hidden;">
+                <div style="background: linear-gradient(90deg, #255ffe 0%, #1d4ed8 100%); height: 100%; width: 75%;"></div>
+              </div>
+              <div style="font-size: 8px; color: #64748b; margin-top: 2px;">15/20 완료</div>
             </div>
-            <div class="campaign-status">160/200</div>
-            <div class="campaign-status">2025-8-03~ 2025-08-21</div>
-            <div class="campaign-actions">
-              <button class="action-btn">수익보기</button>
-              <button class="action-btn">성과분석</button>
-            </div>
-          </div>
-
-          <div class="campaign-item">
-            <div class="campaign-image">이미지</div>
-            <div class="campaign-info">
-              <h3>[파트너] 인스타그램 체험단</h3>
-              <div class="campaign-id">PT202402281155995A7017</div>
-            </div>
-            <div class="campaign-status">
-              <span class="status-badge orange">제공형</span>
-            </div>
-            <div class="campaign-status">47/50</div>
-            <div class="campaign-status">2025-08-17</div>
-            <div class="campaign-actions">
-              <button class="action-btn">수익보기</button>
-              <button class="action-btn">성과분석</button>
+            
+            <!-- 버튼 -->
+            <div style="display: flex; gap: 6px;">
+              <button style="flex: 1; padding: 6px 2px; background: #f8fafc; border: 1px solid #255ffe; border-radius: 6px; color: #255ffe; font-weight: 600; font-size: 9px; cursor: pointer;">수익 보기</button>
+              <button style="flex: 1; padding: 6px 2px; background: linear-gradient(135deg, #255ffe 0%, #1d4ed8 100%); border: none; border-radius: 6px; color: white; font-weight: 600; font-size: 9px; cursor: pointer;">파트너십</button>
             </div>
           </div>
 
-          <div class="campaign-item">
-            <div class="campaign-image">이미지</div>
-            <div class="campaign-info">
-              <h3>[파트너] 네이버 블로그 리뷰</h3>
-              <div class="campaign-id">PT2024022811552153A7024</div>
+          <!-- 클라이언트 카드 2 -->
+          <div style="background: white; border: 2px solid #255ffe; border-radius: 12px; padding: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; flex: 1; min-height: 200px; display: flex; flex-direction: column;">
+            <div style="margin-bottom: 10px; flex: 1;">
+              <h3 style="font-size: 14px; font-weight: 700; color: #1e293b; margin: 0 0 4px 0;">2. DEF 파트너</h3>
+              <div style="font-size: 9px; color: #64748b; margin-bottom: 6px;">PARTNER2024...</div>
+              <div style="margin-bottom: 6px;">
+                <span style="font-size: 8px; padding: 2px 6px; border-radius: 4px; background: #dbeafe; color: #1e40af;">신규</span>
+              </div>
+              <div style="font-size: 11px; color: #475569; line-height: 1.3;">
+                <div>이파트너</div>
+                <div>010-9876-5432</div>
+              </div>
             </div>
-            <div class="campaign-status">
-              <span class="status-badge orange">제공형</span>
+            
+            <!-- 진행률 바 -->
+            <div style="margin-bottom: 10px;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 3px;">
+                <span style="font-size: 10px; color: #64748b; font-weight: 600;">수익률</span>
+                <span style="font-size: 10px; color: #f59e0b; font-weight: 700;">80%</span>
+              </div>
+              <div style="background: #f1f5f9; height: 5px; border-radius: 3px; overflow: hidden;">
+                <div style="background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%); height: 100%; width: 80%;"></div>
+              </div>
+              <div style="font-size: 8px; color: #64748b; margin-top: 2px;">8/10 완료</div>
             </div>
-            <div class="campaign-status">30/30</div>
-            <div class="campaign-status">2025-08-11</div>
-            <div class="campaign-actions">
-              <button class="action-btn">수익보기</button>
-              <button class="action-btn">성과분석</button>
+            
+            <!-- 버튼 -->
+            <div style="display: flex; gap: 6px;">
+              <button style="flex: 1; padding: 6px 2px; background: #f8fafc; border: 1px solid #255ffe; border-radius: 6px; color: #255ffe; font-weight: 600; font-size: 9px; cursor: pointer;">수익 보기</button>
+              <button style="flex: 1; padding: 6px 2px; background: linear-gradient(135deg, #255ffe 0%, #1d4ed8 100%); border: none; border-radius: 6px; color: white; font-weight: 600; font-size: 9px; cursor: pointer;">파트너십</button>
+            </div>
+          </div>
+
+          <!-- 클라이언트 카드 3 -->
+          <div style="background: white; border: 2px solid #255ffe; border-radius: 12px; padding: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; flex: 1; min-height: 200px; display: flex; flex-direction: column;">
+            <div style="margin-bottom: 10px; flex: 1;">
+              <h3 style="font-size: 14px; font-weight: 700; color: #1e293b; margin: 0 0 4px 0;">3. GHI 파트너</h3>
+              <div style="font-size: 9px; color: #64748b; margin-bottom: 6px;">PARTNER2024...</div>
+              <div style="margin-bottom: 6px;">
+                <span style="font-size: 8px; padding: 2px 6px; border-radius: 4px; background: #dcfce7; color: #166534;">완료</span>
+              </div>
+              <div style="font-size: 11px; color: #475569; line-height: 1.3;">
+                <div>박파트너</div>
+                <div>010-5555-1234</div>
+              </div>
+            </div>
+            
+            <!-- 진행률 바 -->
+            <div style="margin-bottom: 10px;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 3px;">
+                <span style="font-size: 10px; color: #64748b; font-weight: 600;">수익률</span>
+                <span style="font-size: 10px; color: #10b981; font-weight: 700;">100%</span>
+              </div>
+              <div style="background: #f1f5f9; height: 5px; border-radius: 3px; overflow: hidden;">
+                <div style="background: linear-gradient(90deg, #10b981 0%, #059669 100%); height: 100%; width: 100%;"></div>
+              </div>
+              <div style="font-size: 8px; color: #64748b; margin-top: 2px;">5/5 완료</div>
+            </div>
+            
+            <!-- 버튼 -->
+            <div style="display: flex; gap: 6px;">
+              <button style="flex: 1; padding: 6px 2px; background: #f8fafc; border: 1px solid #255ffe; border-radius: 6px; color: #255ffe; font-weight: 600; font-size: 9px; cursor: pointer;">수익 보기</button>
+              <button style="flex: 1; padding: 6px 2px; background: linear-gradient(135deg, #255ffe 0%, #1d4ed8 100%); border: none; border-radius: 6px; color: white; font-weight: 600; font-size: 9px; cursor: pointer;">파트너십</button>
+            </div>
+          </div>
+
+          <!-- 클라이언트 카드 4 -->
+          <div style="background: white; border: 2px solid #255ffe; border-radius: 12px; padding: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; flex: 1; min-height: 200px; display: flex; flex-direction: column;">
+            <div style="margin-bottom: 10px; flex: 1;">
+              <h3 style="font-size: 14px; font-weight: 700; color: #1e293b; margin: 0 0 4px 0;">4. JKL 파트너</h3>
+              <div style="font-size: 9px; color: #64748b; margin-bottom: 6px;">PARTNER2024...</div>
+              <div style="margin-bottom: 6px;">
+                <span style="font-size: 8px; padding: 2px 6px; border-radius: 4px; background: #fee2e2; color: #dc2626;">보류</span>
+              </div>
+              <div style="font-size: 11px; color: #475569; line-height: 1.3;">
+                <div>최파트너</div>
+                <div>010-7777-8888</div>
+              </div>
+            </div>
+            
+            <!-- 진행률 바 -->
+            <div style="margin-bottom: 10px;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 3px;">
+                <span style="font-size: 10px; color: #64748b; font-weight: 600;">수익률</span>
+                <span style="font-size: 10px; color: #dc2626; font-weight: 700;">25%</span>
+              </div>
+              <div style="background: #f1f5f9; height: 5px; border-radius: 3px; overflow: hidden;">
+                <div style="background: linear-gradient(90deg, #dc2626 0%, #b91c1c 100%); height: 100%; width: 25%;"></div>
+              </div>
+              <div style="font-size: 8px; color: #64748b; margin-top: 2px;">2/8 완료</div>
+            </div>
+            
+            <!-- 버튼 -->
+            <div style="display: flex; gap: 6px;">
+              <button style="flex: 1; padding: 6px 2px; background: #f8fafc; border: 1px solid #255ffe; border-radius: 6px; color: #255ffe; font-weight: 600; font-size: 9px; cursor: pointer;">수익 보기</button>
+              <button style="flex: 1; padding: 6px 2px; background: linear-gradient(135deg, #255ffe 0%, #1d4ed8 100%); border: none; border-radius: 6px; color: white; font-weight: 600; font-size: 9px; cursor: pointer;">파트너십</button>
             </div>
           </div>
         </div>

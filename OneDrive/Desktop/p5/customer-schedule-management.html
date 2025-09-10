@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>스케줄 관리 - Troy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="customer-dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- 사이드바 -->
+        <div class="sidebar">
+            <div class="logo-section">
+                <div class="logo" onclick="goToHome()" style="cursor: pointer">TROY</div>
+                <div class="company-name">트로이 인터내셔널</div>
+            </div>
+
+            <div class="user-info">
+                <div class="user-name">고객님</div>
+                <div class="user-role">고객</div>
+            </div>
+
+            <div class="mini-deposit">
+                <div class="mini-deposit-amount">32</div>
+                <div class="mini-deposit-label">예치금잔액</div>
+                <button class="mini-deposit-btn">충전</button>
+            </div>
+
+            <button class="new-campaign-btn" onclick="window.location.href='campaign-create.html'">
+                새로운 캠페인 등록
+            </button>
+
+            <div class="menu-section">
+                <div class="menu-item" onclick="window.location.href='customer-notice-board.html'">공지사항</div>
+                <div class="menu-item" onclick="showServiceInfo()">서비스 소개</div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-title">고객 관리</div>
+                <div class="menu-item" onclick="window.location.href='customer-dashboard.html'">캠페인 현황</div>
+                <div class="menu-item active">스케줄 관리</div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-title">고객지원</div>
+                <div class="menu-item" onclick="window.location.href='customer-support.html'">1:1 문의</div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-title">계정관리</div>
+                <div class="menu-item" onclick="window.location.href='customer-payment-history.html'">결제내역</div>
+                <div class="menu-item" onclick="window.location.href='customer-my-info.html'">나의 정보</div>
+            </div>
+
+            <div class="logout">로그아웃</div>
+        </div>
+
+        <!-- 메인 콘텐츠 -->
+        <div class="main-content">
+            <div class="header">
+                <h1 class="page-title">스케줄 관리</h1>
+                <p class="page-subtitle">내 캠페인 일정을 한눈에 확인하고 관리하세요</p>
+            </div>
+
+            <!-- 검색 섹션 -->
+            <div class="search-section">
+                <div class="search-controls">
+                    <input type="text" class="search-input" placeholder="캠페인명 검색..." id="searchInput">
+                    <button class="search-btn" onclick="applyFilters()">검색</button>
+                    <button class="reset-btn" onclick="resetFilters()">초기화</button>
+                </div>
+                <div class="notice-box">
+                    등록된 캠페인의 스케줄을 확인하고 일정을 관리하세요.
+                </div>
+            </div>
+
+            <!-- 캘린더 뷰 -->
+            <div id="calendarView" class="view-content active">
+                <div class="campaign-list">
+                    <div class="search-section" style="margin-bottom: 0; border-bottom: none;">
+                        <div style="text-align: center; margin-bottom: 20px;">
+                            <h2 style="margin: 0 0 16px 0; color: #1e293b; font-size: 24px; font-weight: 700;">내 캠페인 일정</h2>
+                        </div>
+                        
+                        <div class="search-controls" style="justify-content: space-between; align-items: center;">
+                            <div style="display: flex; gap: 8px;">
+                                <button class="search-btn" onclick="switchView('calendar')" id="calendarBtn">📅 캘린더</button>
+                                <button class="reset-btn" onclick="switchView('table')" id="tableBtn">📋 목록</button>
+                            </div>
+                            
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <button class="search-btn" onclick="changeMonth(-1)">‹ 이전</button>
+                                <h2 style="margin: 0; color: #1e293b; font-size: 20px;" id="currentMonth">2025년 9월</h2>
+                                <button class="search-btn" onclick="changeMonth(1)">다음 ›</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="calendar-grid" id="calendarGrid" style="padding: 20px;">
+                        <!-- 캘린더 그리드가 여기에 동적으로 생성됩니다 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 테이블 뷰 -->
+            <div id="tableView" class="view-content">
+                <div class="campaign-list">
+                    <div class="campaign-header">
+                        <div>캠페인명</div>
+                        <div>유형</div>
+                        <div>상태</div>
+                        <div>시작일</div>
+                        <div>종료일</div>
+                        <div>진행률</div>
+                    </div>
+
+                    <div class="campaign-item">
+                        <div class="campaign-info">
+                            <h3>[고객] 쿠팡 구매평 캠페인</h3>
+                        </div>
+                        <div class="campaign-status">
+                            <span class="status-badge blue">구매평</span>
+                        </div>
+                        <div class="campaign-status">
+                            <span class="status-badge green">진행중</span>
+                        </div>
+                        <div class="campaign-status">2025-08-03</div>
+                        <div class="campaign-status">2025-08-21</div>
+                        <div class="campaign-status">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 90%"></div>
+                            </div>
+                            <span>180/200</span>
+                        </div>
+                    </div>
+
+                    <div class="campaign-item">
+                        <div class="campaign-info">
+                            <h3>[고객] 인스타그램 체험단</h3>
+                        </div>
+                        <div class="campaign-status">
+                            <span class="status-badge orange">체험단</span>
+                        </div>
+                        <div class="campaign-status">
+                            <span class="status-badge green">진행중</span>
+                        </div>
+                        <div class="campaign-status">2025-08-10</div>
+                        <div class="campaign-status">2025-08-25</div>
+                        <div class="campaign-status">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 96%"></div>
+                            </div>
+                            <span>48/50</span>
+                        </div>
+                    </div>
+
+                    <div class="campaign-item">
+                        <div class="campaign-info">
+                            <h3>[고객] 네이버 블로그 리뷰</h3>
+                        </div>
+                        <div class="campaign-status">
+                            <span class="status-badge purple">블로그</span>
+                        </div>
+                        <div class="campaign-status">
+                            <span class="status-badge gray">완료</span>
+                        </div>
+                        <div class="campaign-status">2025-07-15</div>
+                        <div class="campaign-status">2025-08-11</div>
+                        <div class="campaign-status">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 100%"></div>
+                            </div>
+                            <span>30/30</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 채팅 상담 버튼 -->
+    <div class="chat-button">
+        <div class="chat-icon">💬</div>
+        <div class="chat-text">채팅 상담</div>
+    </div>
+
+    <script>
+        let currentDate = new Date();
+        let currentView = 'calendar';
+
+        // 뷰 전환
+        function switchView(view) {
+            document.querySelectorAll('.view-content').forEach(v => v.classList.remove('active'));
+            document.getElementById(view + 'View').classList.add('active');
+            
+            document.querySelectorAll('#calendarBtn, #tableBtn').forEach(btn => btn.classList.remove('search-btn'));
+            document.querySelectorAll('#calendarBtn, #tableBtn').forEach(btn => btn.classList.add('reset-btn'));
+            
+            if (view === 'calendar') {
+                document.getElementById('calendarBtn').classList.remove('reset-btn');
+                document.getElementById('calendarBtn').classList.add('search-btn');
+            } else {
+                document.getElementById('tableBtn').classList.remove('reset-btn');
+                document.getElementById('tableBtn').classList.add('search-btn');
+            }
+            
+            currentView = view;
+            
+            if (view === 'calendar') {
+                generateCalendar();
+            }
+        }
+
+        // 월 변경
+        function changeMonth(delta) {
+            currentDate.setMonth(currentDate.getMonth() + delta);
+            updateCurrentMonth();
+            generateCalendar();
+        }
+
+        // 현재 월 업데이트
+        function updateCurrentMonth() {
+            const months = ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'];
+            document.getElementById('currentMonth').textContent = `${currentDate.getFullYear()}년 ${months[currentDate.getMonth()]}`;
+        }
+
+        // 캘린더 생성
+        function generateCalendar() {
+            const grid = document.getElementById('calendarGrid');
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+            const startingDayOfWeek = firstDay.getDay();
+            const daysInMonth = lastDay.getDate();
+            
+            let html = '<div class="calendar-header">';
+            const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
+            dayNames.forEach(day => {
+                html += `<div class="calendar-day-name">${day}</div>`;
+            });
+            html += '</div><div class="calendar-days">';
+            
+            // 빈 칸들
+            for (let i = 0; i < startingDayOfWeek; i++) {
+                html += '<div class="calendar-day empty"></div>';
+            }
+            
+            // 실제 날짜들
+            for (let day = 1; day <= daysInMonth; day++) {
+                const isToday = new Date().toDateString() === new Date(year, month, day).toDateString();
+                html += `<div class="calendar-day ${isToday ? 'today' : ''}">
+                    <span class="day-number">${day}</span>
+                    <div class="day-events">
+                        ${getEventsForDay(year, month, day)}
+                    </div>
+                </div>`;
+            }
+            
+            html += '</div>';
+            grid.innerHTML = html;
+        }
+
+        // 특정 날짜의 이벤트 가져오기
+        function getEventsForDay(year, month, day) {
+            const events = [];
+            
+            // 샘플 이벤트들
+            if (month === 7 && day === 3) { // 8월 3일
+                events.push('<div class="event blue">쿠팡 구매평 시작</div>');
+            }
+            if (month === 7 && day === 21) { // 8월 21일
+                events.push('<div class="event blue">쿠팡 구매평 종료</div>');
+            }
+            if (month === 7 && day === 10) { // 8월 10일
+                events.push('<div class="event orange">인스타 체험단 시작</div>');
+            }
+            if (month === 7 && day === 25) { // 8월 25일
+                events.push('<div class="event orange">인스타 체험단 종료</div>');
+            }
+            
+            return events.join('');
+        }
+
+        // 필터 함수들
+        function applyFilters() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            console.log('검색어:', searchTerm);
+        }
+
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+        }
+
+        function goToHome() {
+            window.location.href = 'customer-dashboard.html';
+        }
+
+        function showServiceInfo() {
+            alert('서비스 소개 기능은 준비 중입니다.');
+        }
+
+        // 페이지 로드 시 초기화
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCurrentMonth();
+            generateCalendar();
+        });
+    </script>
+
+    <style>
+        .view-content {
+            display: none;
+        }
+        
+        .view-content.active {
+            display: block;
+        }
+
+        .calendar-header {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1px;
+            background: #e2e8f0;
+            margin-bottom: 1px;
+        }
+
+        .calendar-day-name {
+            background: #f8fafc;
+            padding: 12px;
+            text-align: center;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1px;
+            background: #e2e8f0;
+        }
+
+        .calendar-day {
+            background: white;
+            min-height: 120px;
+            padding: 8px;
+            position: relative;
+        }
+
+        .calendar-day.empty {
+            background: #f8fafc;
+        }
+
+        .calendar-day.today {
+            background: #fef3c7;
+        }
+
+        .day-number {
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .day-events {
+            margin-top: 4px;
+        }
+
+        .event {
+            font-size: 10px;
+            padding: 2px 4px;
+            margin: 1px 0;
+            border-radius: 2px;
+            color: white;
+            text-overflow: ellipsis;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .event.blue { background: #3b82f6; }
+        .event.orange { background: #f59e0b; }
+        .event.green { background: #10b981; }
+        .event.purple { background: #8b5cf6; }
+
+        .progress-bar {
+            width: 60px;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+            display: inline-block;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #3b82f6;
+            transition: width 0.3s ease;
+        }
+
+        .status-badge.green { background: #10b981; color: white; }
+        .status-badge.gray { background: #6b7280; color: white; }
+        .status-badge.purple { background: #8b5cf6; color: white; }
+    </style>
+</body>
+</html>
