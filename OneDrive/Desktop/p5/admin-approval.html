@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회원사 가입승인 - Troy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin-dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- 사이드바 -->
+        <div class="sidebar">
+            <div class="logo-section">
+                <div class="logo" onclick="goToHome()" style="cursor: pointer">TROY</div>
+                <div class="company-name">트로이 인터내셔널</div>
+            </div>
+
+            <div class="user-info">
+                <div class="user-name">애드피플님</div>
+                <div class="user-role">관리자</div>
+            </div>
+
+            <div class="mini-deposit">
+                <div class="mini-deposit-amount">10</div>
+                <div class="mini-deposit-label">예치금잔액</div>
+                <button class="mini-deposit-btn">충전</button>
+            </div>
+
+            <button class="new-campaign-btn" onclick="window.location.href='campaign-create.html'">
+                새로운 캠페인 등록
+            </button>
+
+            <div class="menu-section">
+                <div class="menu-item" onclick="window.location.href='admin-notice-board.html'">공지사항 관리</div>
+                <div class="menu-item" onclick="showServiceInfo()">서비스 소개</div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-title">관리자 옵션</div>
+                <div class="menu-item active">회원사 가입승인</div>
+                <div class="menu-item" onclick="window.location.href='admin-partner-management.html'">파트너사 관리</div>
+                <div class="menu-item" onclick="window.location.href='admin-agency-management.html'">대행사 관리</div>
+                <div class="menu-item" onclick="window.location.href='admin-dashboard.html'">고객사 관리</div>
+                <div class="menu-item" onclick="window.location.href='admin-schedule-management.html'">스케줄 관리</div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-title">고객지원</div>
+                <div class="menu-item" onclick="window.location.href='admin-support-board.html'">1:1 문의 처리</div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-title">정산 관리</div>
+                <div class="menu-item" onclick="window.location.href='admin-partner-settlement.html'">파트너사 정산</div>
+                <div class="menu-item" onclick="window.location.href='admin-revenue.html'">매출 내역</div>
+            </div>
+
+            <div class="logout">로그아웃</div>
+        </div>
+
+        <!-- 메인 콘텐츠 -->
+        <div class="main-content">
+            <div class="header">
+                <h1 class="page-title">회원사 가입승인</h1>
+                <p class="page-subtitle">신규 회원사의 가입 신청을 검토하고 승인하세요</p>
+            </div>
+
+            <!-- 승인 통계 -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" style="color: #f59e0b;">12</div>
+                    <div class="stat-label">승인 대기</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" style="color: #10b981;">156</div>
+                    <div class="stat-label">승인 완료</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" style="color: #ef4444;">8</div>
+                    <div class="stat-label">승인 거절</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" style="color: #255ffe;">176</div>
+                    <div class="stat-label">총 신청</div>
+                </div>
+            </div>
+
+            <!-- 필터 -->
+            <div style="display: flex; gap: 16px; margin: 32px 0; align-items: center;">
+                <select id="memberTypeFilter" style="padding: 12px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 14px;">
+                    <option value="all">전체 회원사</option>
+                    <option value="customer">고객사</option>
+                    <option value="agency">대행사</option>
+                    <option value="partner">파트너사</option>
+                </select>
+                <select id="statusFilter" style="padding: 12px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 14px;">
+                    <option value="pending">승인 대기</option>
+                    <option value="approved">승인 완료</option>
+                    <option value="rejected">승인 거절</option>
+                    <option value="all">전체 상태</option>
+                </select>
+                <button style="padding: 12px 24px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;" onclick="bulkApproval()">일괄 승인</button>
+            </div>
+
+            <!-- 가입신청 리스트 -->
+            <div class="approval-list">
+                
+                <!-- 승인 대기 1 - 고객사 -->
+                <div class="approval-card pending" data-type="customer">
+                    <div class="approval-header">
+                        <div class="company-info">
+                            <h3>테크놀로지 솔루션</h3>
+                            <span class="company-type customer">고객사</span>
+                            <span class="approval-status pending">승인대기</span>
+                        </div>
+                        <div class="application-date">신청일: 2024-09-10</div>
+                    </div>
+                    
+                    <div class="approval-details">
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <span class="detail-label">사업자등록번호</span>
+                                <span class="detail-value">123-45-67890</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">대표자</span>
+                                <span class="detail-value">김기술</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">연락처</span>
+                                <span class="detail-value">010-1234-5678</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">이메일</span>
+                                <span class="detail-value">tech@techsol.co.kr</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">초대코드</span>
+                                <span class="detail-value">NONE</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">사업자등록증</span>
+                                <span class="detail-value"><a href="https://docs.example.com/techsol-license.pdf" target="_blank" style="color: #255ffe; text-decoration: underline;">서류 보기</a></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">판매 URL</span>
+                                <span class="detail-value"><a href="https://techsolution.co.kr" target="_blank" style="color: #255ffe; text-decoration: underline;">techsolution.co.kr</a></span>
+                            </div>
+                        </div>
+                        
+                        <div class="business-info">
+                            <p><strong>사업 내용:</strong> IT 솔루션 개발 및 컨설팅</p>
+                            <p><strong>신청 사유:</strong> 디지털 마케팅 캠페인을 통한 브랜드 인지도 향상을 위해 Troy 플랫폼을 활용하고자 합니다.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="approval-actions">
+                        <button class="view-docs-btn" onclick="viewDocuments('CUST2024007')">서류 보기</button>
+                        <button class="approve-btn" onclick="approveApplication('CUST2024007', 'customer')">승인</button>
+                        <button class="reject-btn" onclick="rejectApplication('CUST2024007')">거절</button>
+                    </div>
+                </div>
+
+                <!-- 승인 대기 2 - 파트너사 -->
+                <div class="approval-card pending" data-type="partner">
+                    <div class="approval-header">
+                        <div class="company-info">
+                            <h3>글로벌 파트너스</h3>
+                            <span class="company-type partner">파트너사</span>
+                            <span class="approval-status pending">승인대기</span>
+                        </div>
+                        <div class="application-date">신청일: 2024-09-09</div>
+                    </div>
+                    
+                    <div class="approval-details">
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <span class="detail-label">사업자등록번호</span>
+                                <span class="detail-value">987-65-43210</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">대표자</span>
+                                <span class="detail-value">박글로벌</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">연락처</span>
+                                <span class="detail-value">010-9876-5432</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">이메일</span>
+                                <span class="detail-value">global@partners.com</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">초대코드</span>
+                                <span class="detail-value">PART-INV-2024-001</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">사업자등록증</span>
+                                <span class="detail-value"><a href="https://docs.example.com/global-partners-license.pdf" target="_blank" style="color: #255ffe; text-decoration: underline;">서류 보기</a></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">판매 URL</span>
+                                <span class="detail-value"><a href="https://globalpartners.com" target="_blank" style="color: #255ffe; text-decoration: underline;">globalpartners.com</a></span>
+                            </div>
+                        </div>
+                        
+                        <div class="business-info">
+                            <p><strong>사업 내용:</strong> 마케팅 파트너십 및 클라이언트 관리</p>
+                            <p><strong>신청 사유:</strong> 다양한 클라이언트를 보유하고 있어 파트너사로 등록하여 Win-Win 관계를 구축하고자 합니다.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="approval-actions">
+                        <button class="view-docs-btn" onclick="viewDocuments('PART2024007')">서류 보기</button>
+                        <button class="approve-btn" onclick="approveApplication('PART2024007', 'partner')">승인</button>
+                        <button class="reject-btn" onclick="rejectApplication('PART2024007')">거절</button>
+                    </div>
+                </div>
+
+                <!-- 승인 대기 3 - 대행사 -->
+                <div class="approval-card pending" data-type="agency">
+                    <div class="approval-header">
+                        <div class="company-info">
+                            <h3>크리에이티브 에이전시</h3>
+                            <span class="company-type agency">대행사</span>
+                            <span class="approval-status pending">승인대기</span>
+                        </div>
+                        <div class="application-date">신청일: 2024-09-08</div>
+                    </div>
+                    
+                    <div class="approval-details">
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <span class="detail-label">사업자등록번호</span>
+                                <span class="detail-value">555-44-33221</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">대표자</span>
+                                <span class="detail-value">이크리에이티브</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">연락처</span>
+                                <span class="detail-value">010-5555-4444</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">이메일</span>
+                                <span class="detail-value">creative@agency.co.kr</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">초대코드</span>
+                                <span class="detail-value">NONE</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">사업자등록증</span>
+                                <span class="detail-value"><a href="https://docs.example.com/creative-agency-license.pdf" target="_blank" style="color: #255ffe; text-decoration: underline;">서류 보기</a></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">판매 URL</span>
+                                <span class="detail-value"><a href="https://creativeagency.co.kr" target="_blank" style="color: #255ffe; text-decoration: underline;">creativeagency.co.kr</a></span>
+                            </div>
+                        </div>
+                        
+                        <div class="business-info">
+                            <p><strong>사업 내용:</strong> 광고 대행 및 크리에이티브 제작</p>
+                            <p><strong>신청 사유:</strong> 5년간 광고업계에서 쌓은 노하우를 바탕으로 Troy 플랫폼에서 대행사 서비스를 제공하고자 합니다.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="approval-actions">
+                        <button class="view-docs-btn" onclick="viewDocuments('AGEN2024007')">서류 보기</button>
+                        <button class="approve-btn" onclick="approveApplication('AGEN2024007', 'agency')">승인</button>
+                        <button class="reject-btn" onclick="rejectApplication('AGEN2024007')">거절</button>
+                    </div>
+                </div>
+
+                <!-- 승인 완료 예시 -->
+                <div class="approval-card approved" data-type="customer">
+                    <div class="approval-header">
+                        <div class="company-info">
+                            <h3>스마트 비즈니스</h3>
+                            <span class="company-type customer">고객사</span>
+                            <span class="approval-status approved">승인완료</span>
+                        </div>
+                        <div class="application-date">승인일: 2024-09-07</div>
+                    </div>
+                    
+                    <div class="approval-details">
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <span class="detail-label">사업자등록번호</span>
+                                <span class="detail-value">777-88-99000</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">대표자</span>
+                                <span class="detail-value">최스마트</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">회원 ID</span>
+                                <span class="detail-value">CUST2024008</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">승인자</span>
+                                <span class="detail-value">김관리자</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="approval-actions">
+                        <button class="view-docs-btn" onclick="viewDocuments('CUST2024008')">서류 보기</button>
+                        <button class="manage-btn" onclick="manageCompany('CUST2024008', 'customer')">회원사 관리</button>
+                    </div>
+                </div>
+
+                <!-- 승인 거절 예시 -->
+                <div class="approval-card rejected" data-type="agency">
+                    <div class="approval-header">
+                        <div class="company-info">
+                            <h3>불완전 에이전시</h3>
+                            <span class="company-type agency">대행사</span>
+                            <span class="approval-status rejected">승인거절</span>
+                        </div>
+                        <div class="application-date">거절일: 2024-09-06</div>
+                    </div>
+                    
+                    <div class="approval-details">
+                        <div class="rejection-reason">
+                            <p><strong>거절 사유:</strong> 사업자등록증 및 관련 서류가 불완전하여 추가 서류 제출 후 재신청 바랍니다.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="approval-actions">
+                        <button class="view-docs-btn" onclick="viewDocuments('AGEN2024008')">서류 보기</button>
+                        <button class="reconsider-btn" onclick="reconsiderApplication('AGEN2024008')">재검토</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function goToHome() {
+            window.location.href = 'admin-dashboard.html';
+        }
+
+        function showServiceInfo() {
+            alert('서비스 소개 기능은 준비 중입니다.');
+        }
+
+        function viewDocuments(companyId) {
+            alert(`${companyId} 회사의 제출 서류를 확인합니다.`);
+        }
+
+        function approveApplication(companyId, type) {
+            if (confirm(`${companyId} ${type} 신청을 승인하시겠습니까?`)) {
+                alert('가입이 승인되었습니다. 해당 회원사에게 승인 알림이 전송됩니다.');
+                // 여기에 실제 승인 로직 추가
+            }
+        }
+
+        function rejectApplication(companyId) {
+            const reason = prompt('거절 사유를 입력해주세요:');
+            if (reason) {
+                alert(`${companyId} 신청이 거절되었습니다.`);
+                // 여기에 실제 거절 로직 추가
+            }
+        }
+
+        function bulkApproval() {
+            if (confirm('현재 표시된 모든 승인 대기 건들을 일괄 승인하시겠습니까?')) {
+                alert('일괄 승인이 완료되었습니다.');
+            }
+        }
+
+        function manageCompany(companyId, type) {
+            const pages = {
+                'customer': 'admin-dashboard.html',
+                'agency': 'admin-agency-management.html',
+                'partner': 'admin-partner-management.html'
+            };
+            window.location.href = pages[type];
+        }
+
+        function reconsiderApplication(companyId) {
+            if (confirm(`${companyId} 신청을 재검토하시겠습니까?`)) {
+                alert('재검토로 상태가 변경되었습니다.');
+            }
+        }
+    </script>
+
+    <style>
+        .approval-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .approval-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            border: 2px solid #f1f5f9;
+            transition: all 0.3s ease;
+        }
+
+        .approval-card.pending {
+            border-left: 4px solid #f59e0b;
+        }
+
+        .approval-card.approved {
+            border-left: 4px solid #10b981;
+        }
+
+        .approval-card.rejected {
+            border-left: 4px solid #ef4444;
+        }
+
+        .approval-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .company-info h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0 0 8px 0;
+        }
+
+        .company-type {
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 12px;
+        }
+
+        .company-type.customer {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .company-type.agency {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .company-type.partner {
+            background: #f3e8ff;
+            color: #7c3aed;
+        }
+
+        .approval-status {
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .approval-status.pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .approval-status.approved {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .approval-status.rejected {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .application-date {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .detail-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        .detail-value {
+            font-size: 14px;
+            color: #1e293b;
+        }
+
+        .business-info {
+            background: #f8fafc;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .business-info p {
+            margin: 0 0 8px 0;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .rejection-reason {
+            background: #fef2f2;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #fecaca;
+        }
+
+        .rejection-reason p {
+            margin: 0;
+            color: #dc2626;
+            font-size: 14px;
+        }
+
+        .approval-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .view-docs-btn, .approve-btn, .reject-btn, .manage-btn, .reconsider-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .view-docs-btn {
+            background: #f1f5f9;
+            color: #64748b;
+            border: 1px solid #e2e8f0;
+        }
+
+        .approve-btn {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+
+        .reject-btn {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+        }
+
+        .manage-btn {
+            background: linear-gradient(135deg, #255ffe 0%, #1d4ed8 100%);
+            color: white;
+        }
+
+        .reconsider-btn {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+        }
+    </style>
+</body>
+</html>

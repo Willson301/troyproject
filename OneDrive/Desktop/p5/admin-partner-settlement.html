@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>파트너사 정산 - Troy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin-dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- 사이드바 -->
+        <div class="sidebar">
+            <div class="logo-section">
+                <div class="logo" onclick="goToHome()" style="cursor: pointer">TROY</div>
+                <div class="company-name">트로이 인터내셔널</div>
+            </div>
+
+            <div class="user-info">
+                <div class="user-name">애드피플님</div>
+                <div class="user-role">관리자</div>
+            </div>
+
+            <div class="mini-deposit">
+                <div class="mini-deposit-amount">10</div>
+                <div class="mini-deposit-label">예치금잔액</div>
+                <button class="mini-deposit-btn">충전</button>
+            </div>
+
+            <button class="new-campaign-btn" onclick="window.location.href='campaign-create.html'">
+                새로운 캠페인 등록
+            </button>
+
+            <div class="menu-section">
+                <div class="menu-item" onclick="window.location.href='admin-notice-board.html'">공지사항 관리</div>
+                <div class="menu-item" onclick="showServiceInfo()">서비스 소개</div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-title">관리자 옵션</div>
+                <div class="menu-item" onclick="window.location.href='admin-partner-management.html'">파트너사 관리</div>
+                <div class="menu-item" onclick="window.location.href='admin-agency-management.html'">대행사 관리</div>
+                <div class="menu-item" onclick="window.location.href='admin-dashboard.html'">고객사 관리</div>
+                <div class="menu-item" onclick="window.location.href='admin-schedule-management.html'">스케줄 관리</div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-title">고객지원</div>
+                <div class="menu-item" onclick="window.location.href='admin-support-board.html'">1:1 문의 처리</div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-title">정산 관리</div>
+                <div class="menu-item active">파트너사 정산</div>
+                <div class="menu-item" onclick="window.location.href='admin-revenue.html'">매출 내역</div>
+            </div>
+
+            <div class="logout">로그아웃</div>
+        </div>
+
+        <!-- 메인 콘텐츠 -->
+        <div class="main-content">
+            <div class="header">
+                <h1 class="page-title">파트너사 정산</h1>
+                <p class="page-subtitle">파트너사별 클라이언트 출고량에 따른 정산을 관리하세요</p>
+            </div>
+
+            <!-- 정산 통계 -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">₩12,450,000</div>
+                    <div class="stat-label">이번 달 정산 총액</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">8개</div>
+                    <div class="stat-label">정산 대상 파트너사</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">3개</div>
+                    <div class="stat-label">정산 완료</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">5개</div>
+                    <div class="stat-label">정산 대기</div>
+                </div>
+            </div>
+
+            <!-- 정산 기간 선택 -->
+            <div style="display: flex; gap: 16px; margin: 32px 0; align-items: center;">
+                <label style="font-weight: 600; color: #374151;">정산 기간:</label>
+                <select id="settlementMonth" style="padding: 12px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 14px;">
+                    <option value="2024-09">2024년 9월</option>
+                    <option value="2024-08">2024년 8월</option>
+                    <option value="2024-07">2024년 7월</option>
+                    <option value="2024-06">2024년 6월</option>
+                </select>
+                <button style="padding: 12px 24px; background: linear-gradient(135deg, #255ffe 0%, #1d4ed8 100%); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;" onclick="generateSettlement()">정산 생성</button>
+                <button style="padding: 12px 24px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;" onclick="bulkSettlement()">일괄 정산</button>
+            </div>
+
+            <!-- 파트너사 정산 리스트 -->
+            <div class="settlement-list">
+                
+                <!-- 파트너사 정산 카드 1 -->
+                <div class="settlement-card">
+                    <div class="settlement-header">
+                        <div class="partner-info">
+                            <h3>Alpha Partners</h3>
+                            <span class="partner-id">PART2024001</span>
+                            <span class="settlement-status completed">정산완료</span>
+                        </div>
+                        <div class="settlement-amount">
+                            <div class="amount-value">₩2,450,000</div>
+                            <div class="amount-label">정산 금액</div>
+                        </div>
+                    </div>
+                    
+                    <div class="client-settlements">
+                        <h4>클라이언트별 출고 현황</h4>
+                        <div class="client-list">
+                            
+                            <!-- 클라이언트 1 -->
+                            <div class="client-item">
+                                <div class="client-info">
+                                    <span class="client-name">ABC 마케팅</span>
+                                    <span class="client-id">CUST2024001</span>
+                                </div>
+                                <div class="output-info">
+                                    <span class="output-count">150개 출고</span>
+                                    <span class="commission-rate">수수료 15%</span>
+                                </div>
+                                <div class="settlement-detail">
+                                    <span class="client-amount">₩850,000</span>
+                                </div>
+                            </div>
+                            
+                            <!-- 클라이언트 2 -->
+                            <div class="client-item">
+                                <div class="client-info">
+                                    <span class="client-name">스마트솔루션</span>
+                                    <span class="client-id">CUST2024003</span>
+                                </div>
+                                <div class="output-info">
+                                    <span class="output-count">220개 출고</span>
+                                    <span class="commission-rate">수수료 18%</span>
+                                </div>
+                                <div class="settlement-detail">
+                                    <span class="client-amount">₩1,200,000</span>
+                                </div>
+                            </div>
+                            
+                            <!-- 클라이언트 3 -->
+                            <div class="client-item">
+                                <div class="client-info">
+                                    <span class="client-name">퓨처마케팅</span>
+                                    <span class="client-id">CUST2024006</span>
+                                </div>
+                                <div class="output-info">
+                                    <span class="output-count">80개 출고</span>
+                                    <span class="commission-rate">수수료 12%</span>
+                                </div>
+                                <div class="settlement-detail">
+                                    <span class="client-amount">₩400,000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settlement-actions">
+                        <button class="detail-btn" onclick="viewSettlementDetail('PART2024001')">상세보기</button>
+                        <button class="invoice-btn" onclick="downloadInvoice('PART2024001')">계산서 다운로드</button>
+                        <span class="settlement-date">정산일: 2024-09-01</span>
+                    </div>
+                </div>
+
+                <!-- 파트너사 정산 카드 2 -->
+                <div class="settlement-card">
+                    <div class="settlement-header">
+                        <div class="partner-info">
+                            <h3>Gamma Networks</h3>
+                            <span class="partner-id">PART2024003</span>
+                            <span class="settlement-status pending">정산대기</span>
+                        </div>
+                        <div class="settlement-amount">
+                            <div class="amount-value">₩3,890,000</div>
+                            <div class="amount-label">정산 예정 금액</div>
+                        </div>
+                    </div>
+                    
+                    <div class="client-settlements">
+                        <h4>클라이언트별 출고 현황</h4>
+                        <div class="client-list">
+                            
+                            <!-- 클라이언트 1 -->
+                            <div class="client-item">
+                                <div class="client-info">
+                                    <span class="client-name">디지털 플러스</span>
+                                    <span class="client-id">CUST2024002</span>
+                                </div>
+                                <div class="output-info">
+                                    <span class="output-count">320개 출고</span>
+                                    <span class="commission-rate">수수료 20%</span>
+                                </div>
+                                <div class="settlement-detail">
+                                    <span class="client-amount">₩1,890,000</span>
+                                </div>
+                            </div>
+                            
+                            <!-- 클라이언트 2 -->
+                            <div class="client-item">
+                                <div class="client-info">
+                                    <span class="client-name">이노베이션</span>
+                                    <span class="client-id">CUST2024005</span>
+                                </div>
+                                <div class="output-info">
+                                    <span class="output-count">280개 출고</span>
+                                    <span class="commission-rate">수수료 16%</span>
+                                </div>
+                                <div class="settlement-detail">
+                                    <span class="client-amount">₩1,600,000</span>
+                                </div>
+                            </div>
+                            
+                            <!-- 클라이언트 3 -->
+                            <div class="client-item">
+                                <div class="client-info">
+                                    <span class="client-name">글로벌테크</span>
+                                    <span class="client-id">CUST2024004</span>
+                                </div>
+                                <div class="output-info">
+                                    <span class="output-count">90개 출고</span>
+                                    <span class="commission-rate">수수료 15%</span>
+                                </div>
+                                <div class="settlement-detail">
+                                    <span class="client-amount">₩400,000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settlement-actions">
+                        <button class="detail-btn" onclick="viewSettlementDetail('PART2024003')">상세보기</button>
+                        <button class="settle-btn" onclick="processSettlement('PART2024003')">정산 처리</button>
+                        <span class="settlement-date">정산 예정일: 2024-09-30</span>
+                    </div>
+                </div>
+
+                <!-- 파트너사 정산 카드 3 -->
+                <div class="settlement-card">
+                    <div class="settlement-header">
+                        <div class="partner-info">
+                            <h3>Echo Partners</h3>
+                            <span class="partner-id">PART2024005</span>
+                            <span class="settlement-status pending">정산대기</span>
+                        </div>
+                        <div class="settlement-amount">
+                            <div class="amount-value">₩1,230,000</div>
+                            <div class="amount-label">정산 예정 금액</div>
+                        </div>
+                    </div>
+                    
+                    <div class="client-settlements">
+                        <h4>클라이언트별 출고 현황</h4>
+                        <div class="client-list">
+                            
+                            <!-- 클라이언트 1 -->
+                            <div class="client-item">
+                                <div class="client-info">
+                                    <span class="client-name">ABC 마케팅</span>
+                                    <span class="client-id">CUST2024001</span>
+                                </div>
+                                <div class="output-info">
+                                    <span class="output-count">180개 출고</span>
+                                    <span class="commission-rate">수수료 14%</span>
+                                </div>
+                                <div class="settlement-detail">
+                                    <span class="client-amount">₩730,000</span>
+                                </div>
+                            </div>
+                            
+                            <!-- 클라이언트 2 -->
+                            <div class="client-item">
+                                <div class="client-info">
+                                    <span class="client-name">스마트솔루션</span>
+                                    <span class="client-id">CUST2024003</span>
+                                </div>
+                                <div class="output-info">
+                                    <span class="output-count">120개 출고</span>
+                                    <span class="commission-rate">수수료 13%</span>
+                                </div>
+                                <div class="settlement-detail">
+                                    <span class="client-amount">₅00,000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settlement-actions">
+                        <button class="detail-btn" onclick="viewSettlementDetail('PART2024005')">상세보기</button>
+                        <button class="settle-btn" onclick="processSettlement('PART2024005')">정산 처리</button>
+                        <span class="settlement-date">정산 예정일: 2024-09-30</span>
+                    </div>
+                </div>
+
+                <!-- 파트너사 정산 카드 4 -->
+                <div class="settlement-card">
+                    <div class="settlement-header">
+                        <div class="partner-info">
+                            <h3>Beta Solutions</h3>
+                            <span class="partner-id">PART2024002</span>
+                            <span class="settlement-status review">검토중</span>
+                        </div>
+                        <div class="settlement-amount">
+                            <div class="amount-value">₩890,000</div>
+                            <div class="amount-label">정산 검토 금액</div>
+                        </div>
+                    </div>
+                    
+                    <div class="client-settlements">
+                        <h4>클라이언트별 출고 현황</h4>
+                        <div class="client-list">
+                            
+                            <!-- 클라이언트 1 -->
+                            <div class="client-item">
+                                <div class="client-info">
+                                    <span class="client-name">퓨처마케팅</span>
+                                    <span class="client-id">CUST2024006</span>
+                                </div>
+                                <div class="output-info">
+                                    <span class="output-count">200개 출고</span>
+                                    <span class="commission-rate">수수료 15%</span>
+                                </div>
+                                <div class="settlement-detail">
+                                    <span class="client-amount">₩890,000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settlement-actions">
+                        <button class="detail-btn" onclick="viewSettlementDetail('PART2024002')">상세보기</button>
+                        <button class="approve-btn" onclick="approveSettlement('PART2024002')">승인</button>
+                        <button class="reject-btn" onclick="rejectSettlement('PART2024002')">반려</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function goToHome() {
+            window.location.href = 'admin-dashboard.html';
+        }
+
+        function showServiceInfo() {
+            alert('서비스 소개 기능은 준비 중입니다.');
+        }
+
+        function generateSettlement() {
+            const month = document.getElementById('settlementMonth').value;
+            alert(`${month} 정산이 생성되었습니다.`);
+        }
+
+        function bulkSettlement() {
+            if (confirm('모든 대기중인 정산을 일괄 처리하시겠습니까?')) {
+                alert('일괄 정산이 처리되었습니다.');
+            }
+        }
+
+        function viewSettlementDetail(partnerId) {
+            alert(`${partnerId} 파트너사의 상세 정산 내역을 확인합니다.`);
+        }
+
+        function downloadInvoice(partnerId) {
+            alert(`${partnerId} 파트너사의 계산서를 다운로드합니다.`);
+        }
+
+        function processSettlement(partnerId) {
+            if (confirm(`${partnerId} 파트너사의 정산을 처리하시겠습니까?`)) {
+                alert('정산이 처리되었습니다.');
+            }
+        }
+
+        function approveSettlement(partnerId) {
+            if (confirm(`${partnerId} 파트너사의 정산을 승인하시겠습니까?`)) {
+                alert('정산이 승인되었습니다.');
+            }
+        }
+
+        function rejectSettlement(partnerId) {
+            const reason = prompt('반려 사유를 입력해주세요:');
+            if (reason) {
+                alert('정산이 반려되었습니다.');
+            }
+        }
+    </script>
+
+    <style>
+        .settlement-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .settlement-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            border: 2px solid #f1f5f9;
+        }
+
+        .settlement-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+
+        .partner-info h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0 0 8px 0;
+        }
+
+        .partner-id {
+            font-size: 14px;
+            color: #64748b;
+            margin-right: 12px;
+        }
+
+        .settlement-status {
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .settlement-status.completed {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .settlement-status.pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .settlement-status.review {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .settlement-amount {
+            text-align: right;
+        }
+
+        .amount-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #8b5cf6;
+            margin-bottom: 4px;
+        }
+
+        .amount-label {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .client-settlements h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 16px;
+        }
+
+        .client-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .client-item {
+            display: grid;
+            grid-template-columns: 200px 200px 120px;
+            gap: 16px;
+            padding: 16px;
+            background: #f8fafc;
+            border-radius: 8px;
+            align-items: center;
+        }
+
+        .client-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .client-name {
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .client-id {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .output-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .output-count {
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .commission-rate {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .settlement-detail {
+            text-align: right;
+        }
+
+        .client-amount {
+            font-size: 16px;
+            font-weight: 700;
+            color: #255ffe;
+        }
+
+        .settlement-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .detail-btn, .invoice-btn, .settle-btn, .approve-btn, .reject-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .detail-btn {
+            background: #f1f5f9;
+            color: #64748b;
+            border: 1px solid #e2e8f0;
+        }
+
+        .invoice-btn {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            color: white;
+        }
+
+        .settle-btn {
+            background: linear-gradient(135deg, #255ffe 0%, #1d4ed8 100%);
+            color: white;
+        }
+
+        .approve-btn {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+
+        .reject-btn {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+        }
+
+        .settlement-date {
+            margin-left: auto;
+            font-size: 12px;
+            color: #64748b;
+        }
+    </style>
+</body>
+</html>
