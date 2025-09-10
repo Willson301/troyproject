@@ -50,6 +50,46 @@ function loadCampaigns() {
         `;
         campaignList.appendChild(emptyMessage);
     }
+    
+    // 통계 업데이트
+    updateDashboardStats(campaigns);
+}
+
+// 대시보드 통계 업데이트 함수
+function updateDashboardStats(campaigns) {
+    const stats = {
+        total: campaigns.length,
+        scheduled: 0,
+        inProgress: 0,
+        completed: 0
+    };
+    
+    campaigns.forEach(campaign => {
+        switch(campaign.status) {
+            case 'payment_pending':
+            case 'pending':
+                stats.scheduled++;
+                break;
+            case 'approved':
+            case 'in_progress':
+                stats.inProgress++;
+                break;
+            case 'completed':
+                stats.completed++;
+                break;
+        }
+    });
+    
+    // 통계 카드 업데이트
+    const totalCard = document.querySelector('.stat-number.total');
+    const scheduledCard = document.querySelector('.stat-number.scheduled');
+    const inProgressCard = document.querySelector('.stat-number.in-progress');
+    const completedCard = document.querySelector('.stat-number.completed');
+    
+    if (totalCard) totalCard.textContent = stats.total;
+    if (scheduledCard) scheduledCard.textContent = stats.scheduled;
+    if (inProgressCard) inProgressCard.textContent = stats.inProgress;
+    if (completedCard) completedCard.textContent = stats.completed;
 }
 
 function createCampaignItem(campaign) {
@@ -100,6 +140,7 @@ function createCampaignItem(campaign) {
     // 상태별 한글 및 색상 변환
     const getStatusInfo = (status) => {
         const statuses = {
+            'payment_pending': { text: '결제대기', color: '#e74c3c' },
             'pending': { text: '승인대기', color: '#f39c12' },
             'approved': { text: '승인완료', color: '#27ae60' },
             'in_progress': { text: '진행중', color: '#3498db' },
@@ -135,8 +176,12 @@ function createCampaignItem(campaign) {
         <div class="campaign-status">0/${campaign.quantity}</div>
         <div class="campaign-status">${formatDateRange(campaign.startDate, campaign.endDate)}</div>
         <div class="campaign-actions">
-            <button class="action-btn" onclick="viewCampaignDetails('${campaign.id}')">상세보기</button>
-            <button class="action-btn secondary" onclick="manageCampaign('${campaign.id}')">관리</button>
+            ${campaign.status === 'payment_pending' ? 
+                `<button class="action-btn payment" onclick="processPayment('${campaign.id}')">결제하기</button>
+                 <span class="payment-amount">${campaign.totalCost?.toLocaleString() || '0'}원</span>` :
+                `<button class="action-btn" onclick="viewCampaignDetails('${campaign.id}')">상세보기</button>
+                 <button class="action-btn secondary" onclick="manageCampaign('${campaign.id}')">관리</button>`
+            }
         </div>
     `;
     
@@ -169,15 +214,36 @@ function manageCampaign(campaignId) {
     alert(`캠페인 ${campaignId} 관리 기능은 준비 중입니다.`);
 }
 
-// 테스트용 캠페인 데이터 생성
+// 결제 처리 함수
+function processPayment(campaignId) {
+    const campaigns = JSON.parse(localStorage.getItem('troyCampaigns') || '[]');
+    const campaignIndex = campaigns.findIndex(c => c.id == campaignId);
+    
+    if (campaignIndex !== -1) {
+        const campaign = campaigns[campaignIndex];
+        const totalCost = campaign.totalCost || 0;
+        
+        if (confirm(`결제를 진행하시겠습니까?\n\n캠페인: ${campaign.productTitle}\n금액: ${totalCost.toLocaleString()}원`)) {
+            // 결제 완료 후 상태 변경
+            campaigns[campaignIndex].status = 'pending'; // 승인대기 상태로 변경
+            campaigns[campaignIndex].paidAt = new Date().toISOString();
+            
+            localStorage.setItem('troyCampaigns', JSON.stringify(campaigns));
+            
+            alert('결제가 완료되었습니다!\n캠페인이 승인대기 상태로 변경되었습니다.');
+            
+            // 페이지 새로고침하여 상태 업데이트 반영
+            location.reload();
+        }
+    } else {
+        alert('캠페인을 찾을 수 없습니다.');
+    }
+}
+
+// 테스트용 캠페인 데이터 생성 (비활성화)
 function createTestCampaign() {
-    // 기존 데이터 지우고 새로 생성 (개발용)
-    localStorage.removeItem('troyCampaigns');
-    
-    const existingCampaigns = JSON.parse(localStorage.getItem('troyCampaigns') || '[]');
-    
-    // 이미 테스트 데이터가 있으면 추가하지 않음  
-    if (existingCampaigns.length > 0) return;
+    // 테스트 데이터 생성 비활성화 - 실제 간편등록 데이터만 사용
+    return;
     
     const testCampaign = {
         id: Date.now(),
@@ -268,4 +334,188 @@ document.addEventListener('DOMContentLoaded', function() {
     document.querySelector('.chat-button').addEventListener('click', function() {
         alert('채팅 상담 기능은 준비 중입니다.');
     });
+});
+
+// 간편등록 모달 관련 함수들
+function showQuickRegisterModal() {
+    const modal = document.getElementById('quickRegisterModal');
+    modal.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+}
+
+function hideQuickRegisterModal() {
+    const modal = document.getElementById('quickRegisterModal');
+    modal.style.display = 'none';
+    document.body.style.overflow = 'auto';
+    
+    // 폼 초기화
+    const form = modal.querySelector('.quick-register-form');
+    form.reset();
+    
+    // 이미지 미리보기 초기화
+    const imagePreview = document.getElementById('imagePreview');
+    if (imagePreview) {
+        imagePreview.innerHTML = `
+            <div class="upload-placeholder">
+                <span class="upload-icon">+</span>
+                <span class="upload-text">이미지 추가하기</span>
+            </div>
+        `;
+    }
+    
+    // 가격 계산 초기화
+    document.getElementById('commissionCost').textContent = '0원';
+    document.getElementById('productCost').textContent = '0원';
+    document.getElementById('totalCost').textContent = '0원';
+}
+
+// 모달 외부 클릭 시 닫기
+window.addEventListener('click', function(event) {
+    const modal = document.getElementById('quickRegisterModal');
+    if (event.target === modal) {
+        hideQuickRegisterModal();
+    }
+});
+
+// 가격 계산 함수
+function calculatePrice() {
+    const productPrice = parseFloat(document.getElementById('productPrice').value) || 0;
+    const recruitCount = parseInt(document.getElementById('recruitCount').value) || 0;
+    const campaignType = document.getElementById('campaignType').value;
+    
+    let commissionPerPerson = 0;
+    
+    // 캠페인 유형별 수수료 설정
+    switch(campaignType) {
+        case 'review':
+            commissionPerPerson = 3000; // 구매평 1명당 3,000원
+            break;
+        case 'experience':
+            commissionPerPerson = 5000; // 체험단 1명당 5,000원
+            break;
+        case 'content':
+            commissionPerPerson = 10000; // 콘텐츠 제작 1명당 10,000원
+            break;
+        default:
+            commissionPerPerson = 3000;
+    }
+    
+    const commissionCost = commissionPerPerson * recruitCount;
+    const productCost = productPrice * recruitCount;
+    const totalCost = commissionCost + productCost;
+    
+    // 화면에 업데이트
+    document.getElementById('commissionCost').textContent = commissionCost.toLocaleString() + '원';
+    document.getElementById('productCost').textContent = productCost.toLocaleString() + '원';
+    document.getElementById('totalCost').textContent = totalCost.toLocaleString() + '원';
+}
+
+// 이미지 업로드 처리 함수
+function handleImageUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    
+    // 파일 크기 체크 (5MB 제한)
+    if (file.size > 5 * 1024 * 1024) {
+        alert('이미지 파일 크기는 5MB 이하여야 합니다.');
+        return;
+    }
+    
+    // 파일 타입 체크
+    if (!file.type.startsWith('image/')) {
+        alert('이미지 파일만 업로드 가능합니다.');
+        return;
+    }
+    
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const imagePreview = document.getElementById('imagePreview');
+        imagePreview.innerHTML = `<img src="${e.target.result}" alt="제품 이미지">`;
+    };
+    reader.readAsDataURL(file);
+}
+
+// 간편등록 폼 제출 처리
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('.quick-register-form');
+    if (form) {
+        // 실시간 가격 계산 이벤트 리스너 추가
+        const productPriceInput = document.getElementById('productPrice');
+        const recruitCountInput = document.getElementById('recruitCount');
+        const campaignTypeSelect = document.getElementById('campaignType');
+        
+        if (productPriceInput && recruitCountInput && campaignTypeSelect) {
+            productPriceInput.addEventListener('input', calculatePrice);
+            recruitCountInput.addEventListener('input', calculatePrice);
+            campaignTypeSelect.addEventListener('change', calculatePrice);
+        }
+        
+        // 이미지 업로드 이벤트 리스너
+        const imageInput = document.getElementById('productImage');
+        if (imageInput) {
+            imageInput.addEventListener('change', handleImageUpload);
+        }
+        
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 폼 데이터 수집
+            const formData = new FormData(form);
+            
+            // 총 비용 계산
+            const productPrice = parseFloat(formData.get('productPrice')) || 0;
+            const recruitCount = parseInt(formData.get('recruitCount')) || 0;
+            const campaignType = formData.get('campaignType');
+            
+            let commissionPerPerson = 3000;
+            if (campaignType === 'experience') commissionPerPerson = 5000;
+            else if (campaignType === 'content') commissionPerPerson = 10000;
+            
+            const totalCost = (productPrice + commissionPerPerson) * recruitCount;
+            
+            // 업로드된 이미지 데이터 가져오기
+            const imagePreview = document.getElementById('imagePreview');
+            const uploadedImage = imagePreview.querySelector('img');
+            let mainImage = null;
+            
+            if (uploadedImage) {
+                mainImage = {
+                    src: uploadedImage.src,
+                    name: formData.get('productImage') ? formData.get('productImage').name : 'uploaded-image',
+                    type: 'image'
+                };
+            }
+            
+            const campaignData = {
+                id: Date.now(),
+                productName: formData.get('productName'),
+                productTitle: formData.get('productName'),
+                brandName: '간편등록',
+                platform: formData.get('platform'),
+                campaignType: formData.get('campaignType'),
+                mission: campaignType === 'review' ? 'rocket-review' : 'other',
+                quantity: formData.get('recruitCount'),
+                productPrice: formData.get('productPrice'),
+                recruitCount: formData.get('recruitCount'),
+                totalCost: totalCost,
+                mainImage: mainImage, // 업로드된 이미지 데이터 포함
+                createdAt: new Date().toISOString(),
+                status: 'payment_pending', // 결제대기 상태
+                startDate: new Date().toISOString(),
+                endDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString() // 30일 후
+            };
+            
+            // 로컬스토리지에 저장 (실제로는 서버로 전송)
+            const existingCampaigns = JSON.parse(localStorage.getItem('troyCampaigns') || '[]');
+            existingCampaigns.push(campaignData);
+            localStorage.setItem('troyCampaigns', JSON.stringify(existingCampaigns));
+            
+            // 성공 메시지
+            alert('간편 캠페인 등록이 완료되었습니다!');
+            
+            // 모달 닫기 및 페이지 새로고침
+            hideQuickRegisterModal();
+            location.reload();
+        });
+    }
 });

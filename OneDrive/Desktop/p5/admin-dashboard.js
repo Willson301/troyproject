@@ -265,3 +265,10 @@ document.addEventListener("DOMContentLoaded", function () {
   // 기본으로 전체 보기
   filterCampaigns("all");
 });
+
+// 로그아웃 함수
+function logout() {
+  if (confirm("로그아웃하시겠습니까?")) {
+    window.location.href = "troy-login.html";
+  }
+}

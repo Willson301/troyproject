@@ -105,11 +105,7 @@
             />
             <button class="search-btn">검색</button>
             <button class="reset-btn">초기화</button>
-            <input
-              type="text"
-              class="search-input"
-              placeholder="모든유형· 모든플랫폼"
-            />
+            <button class="quick-register-btn" onclick="showQuickRegisterModal()">+ 간편등록하기</button>
           </div>
           <div class="notice-box">
             고객 계정으로 등록된 캠페인입니다. 진행 상황과 결과를 확인할 수
@@ -182,6 +178,89 @@
               <button class="action-btn">분석보고</button>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 간편등록 모달 -->
+    <div id="quickRegisterModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>간편 캠페인 등록</h2>
+          <span class="close-btn" onclick="hideQuickRegisterModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+          <form class="quick-register-form">
+            <div class="form-group">
+              <label for="productName">상품명</label>
+              <input type="text" id="productName" name="productName" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="productImage">제품 이미지</label>
+              <div class="image-upload-area" onclick="document.getElementById('productImage').click()">
+                <input type="file" id="productImage" name="productImage" accept="image/*" style="display: none;">
+                <div class="image-preview" id="imagePreview">
+                  <div class="upload-placeholder">
+                    <span class="upload-icon">+</span>
+                    <span class="upload-text">이미지 추가하기</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="platform">플랫폼</label>
+              <select id="platform" name="platform" required>
+                <option value="">플랫폼 선택</option>
+                <option value="coupang">쿠팡</option>
+                <option value="naver">네이버 스마트스토어</option>
+                <option value="instagram">인스타그램</option>
+                <option value="blog">네이버 블로그</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="campaignType">캠페인 유형</label>
+              <select id="campaignType" name="campaignType" required>
+                <option value="">유형 선택</option>
+                <option value="review">구매평</option>
+                <option value="experience">체험단</option>
+                <option value="content">콘텐츠 제작</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="productPrice">제품 가격</label>
+              <input type="number" id="productPrice" name="productPrice" min="1000" step="100" required>
+              <span class="input-suffix">원</span>
+            </div>
+            
+            <div class="form-group">
+              <label for="recruitCount">모집인원</label>
+              <input type="number" id="recruitCount" name="recruitCount" min="1" max="100" required>
+            </div>
+            
+            <div class="price-calculation">
+              <div class="calc-row">
+                <span>구매평 수수료 (1명당 3,000원):</span>
+                <span id="commissionCost">0원</span>
+              </div>
+              <div class="calc-row">
+                <span>제품 비용:</span>
+                <span id="productCost">0원</span>
+              </div>
+              <div class="calc-row total">
+                <span>총 예상 비용:</span>
+                <span id="totalCost">0원</span>
+              </div>
+            </div>
+            
+            <div class="form-buttons">
+              <button type="button" class="cancel-btn" onclick="hideQuickRegisterModal()">취소</button>
+              <button type="submit" class="submit-btn">등록하기</button>
+            </div>
+          </form>
         </div>
       </div>
     </div>
