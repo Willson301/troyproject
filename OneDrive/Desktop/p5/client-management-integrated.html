@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>클라이언트 관리</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./agency-dashboard.css" />
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <!-- 사이드바 -->
+      <div class="sidebar">
+        <div class="logo-section">
+          <div class="logo" onclick="goToHome()" style="cursor: pointer">
+            TROY
+          </div>
+          <div class="company-name">트로이 인터내셔널</div>
+        </div>
+
+        <div class="user-info">
+          <div class="user-name">대행사님</div>
+          <div class="user-role">대행사</div>
+        </div>
+
+        <div class="mini-deposit">
+          <div class="mini-deposit-amount">25</div>
+          <div class="mini-deposit-label">예치금잔액</div>
+          <button class="mini-deposit-btn">충전</button>
+        </div>
+
+        <button
+          class="new-campaign-btn"
+          onclick="showCampaignCreate()"
+        >
+          캠페인 생성
+        </button>
+
+        <div class="menu-section">
+          <div class="menu-item" onclick="showNoticeBoard()">공지사항</div>
+          <div class="menu-item" onclick="showServiceInfo()">서비스 소개</div>
+        </div>
+
+        <div class="menu-section">
+          <div class="menu-title">대행사 관리</div>
+          <div class="menu-item" onclick="window.location.href='agency-dashboard.html'">캠페인 관리</div>
+          <div class="menu-item active">클라이언트 관리</div>
+          <div class="menu-item" onclick="window.location.href='schedule-management.html'">스케줄 관리</div>
+        </div>
+
+        <div class="menu-section">
+          <div class="menu-title">고객지원</div>
+          <div class="menu-item" onclick="window.location.href='customer-support.html'">1:1 문의</div>
+        </div>
+
+        <div class="menu-section">
+          <div class="menu-title">계정관리</div>
+          <div class="menu-item" onclick="window.location.href='payment-history.html'">결제내역</div>
+          <div class="menu-item" onclick="window.location.href='my-info.html'">
+            나의 정보
+          </div>
+        </div>
+
+        <div class="logout">로그아웃</div>
+      </div>
+
+      <!-- 메인 콘텐츠 -->
+      <div class="main-content">
+        <div class="header">
+          <h1 class="page-title">클라이언트 관리</h1>
+          <p class="page-subtitle">
+            클라이언트 현황을 한눈에 확인하고 효율적으로 관리하세요
+          </p>
+        </div>
+
+        <!-- 통계 카드 -->
+        <div class="stats-grid">
+          <div class="stat-card" data-status="all">
+            <div class="stat-number" id="total-count">4</div>
+            <div class="stat-label">거래처</div>
+          </div>
+          <div class="stat-card" data-status="scheduled">
+            <div class="stat-number" id="scheduled-count">60</div>
+            <div class="stat-label">총 캠페인</div>
+          </div>
+          <div class="stat-card" data-status="progress">
+            <div class="stat-number" id="progress-count">12</div>
+            <div class="stat-label">진행중</div>
+          </div>
+          <div class="stat-card" data-status="completed">
+            <div class="stat-number" id="completed-count">48</div>
+            <div class="stat-label">완료</div>
+          </div>
+        </div>
+
+        <!-- 검색 섹션 -->
+        <div class="search-section">
+          <div class="search-controls">
+            <input
+              type="text"
+              class="search-input"
+              placeholder="클라이언트 검색"
+            />
+            <button class="search-btn">검색</button>
+            <button class="reset-btn">초기화</button>
+            <button class="bulk-campaign-btn" onclick="window.location.href='client-management-integrated.html'">
+              + 새 클라이언트 추가
+            </button>
+          </div>
+          <div class="notice-box">
+            대행사 계정으로 관리 중인 클라이언트입니다. 클라이언트 요청에 따라
+            수정이 가능합니다.
+          </div>
+        </div>
+
+        <!-- 클라이언트 카드 그리드 -->
+        <div style="display: flex; gap: 12px; margin-top: 32px; justify-content: space-between; max-width: 100%;">
+          
+          <!-- 클라이언트 카드 1 -->
+          <div style="background: white; border: 2px solid #255ffe; border-radius: 12px; padding: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; flex: 1; min-height: 200px; display: flex; flex-direction: column;">
+            <div style="margin-bottom: 10px; flex: 1;">
+              <h3 style="font-size: 14px; font-weight: 700; color: #1e293b; margin: 0 0 4px 0;">1. ABC</h3>
+              <div style="font-size: 9px; color: #64748b; margin-bottom: 6px;">CLIENT2024...</div>
+              <div style="margin-bottom: 6px;">
+                <span style="font-size: 8px; padding: 2px 6px; border-radius: 4px; background: #fef3c7; color: #92400e;">VIP</span>
+              </div>
+              <div style="font-size: 11px; color: #475569; line-height: 1.3;">
+                <div>김대표</div>
+                <div>010-1234-5678</div>
+              </div>
+            </div>
+            
+            <!-- 진행률 바 -->
+            <div style="margin-bottom: 10px;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 3px;">
+                <span style="font-size: 10px; color: #64748b; font-weight: 600;">진행률</span>
+                <span style="font-size: 10px; color: #255ffe; font-weight: 700;">75%</span>
+              </div>
+              <div style="background: #f1f5f9; height: 5px; border-radius: 3px; overflow: hidden;">
+                <div style="background: linear-gradient(90deg, #255ffe 0%, #1d4ed8 100%); height: 100%; width: 75%;"></div>
+              </div>
+              <div style="font-size: 8px; color: #64748b; margin-top: 2px;">15/20 완료</div>
+            </div>
+            
+            <!-- 버튼 -->
+            <div style="display: flex; gap: 6px;">
+              <button style="flex: 1; padding: 6px 2px; background: #f8fafc; border: 1px solid #255ffe; border-radius: 6px; color: #255ffe; font-weight: 600; font-size: 9px; cursor: pointer;">캠페인 보기</button>
+              <button style="flex: 1; padding: 6px 2px; background: linear-gradient(135deg, #255ffe 0%, #1d4ed8 100%); border: none; border-radius: 6px; color: white; font-weight: 600; font-size: 9px; cursor: pointer;">대량등록</button>
+            </div>
+          </div>
+
+          <!-- 클라이언트 카드 2 -->
+          <div style="background: white; border: 2px solid #255ffe; border-radius: 12px; padding: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; flex: 1; min-height: 200px; display: flex; flex-direction: column;">
+            <div style="margin-bottom: 10px; flex: 1;">
+              <h3 style="font-size: 14px; font-weight: 700; color: #1e293b; margin: 0 0 4px 0;">2. DEF</h3>
+              <div style="font-size: 9px; color: #64748b; margin-bottom: 6px;">CLIENT2024...</div>
+              <div style="margin-bottom: 6px;">
+                <span style="font-size: 8px; padding: 2px 6px; border-radius: 4px; background: #dbeafe; color: #1e40af;">신규</span>
+              </div>
+              <div style="font-size: 11px; color: #475569; line-height: 1.3;">
+                <div>이매니저</div>
+                <div>010-9876-5432</div>
+              </div>
+            </div>
+            
+            <!-- 진행률 바 -->
+            <div style="margin-bottom: 10px;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 3px;">
+                <span style="font-size: 10px; color: #64748b; font-weight: 600;">진행률</span>
+                <span style="font-size: 10px; color: #f59e0b; font-weight: 700;">80%</span>
+              </div>
+              <div style="background: #f1f5f9; height: 5px; border-radius: 3px; overflow: hidden;">
+                <div style="background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%); height: 100%; width: 80%;"></div>
+              </div>
+              <div style="font-size: 8px; color: #64748b; margin-top: 2px;">8/10 완료</div>
+            </div>
+            
+            <!-- 버튼 -->
+            <div style="display: flex; gap: 6px;">
+              <button style="flex: 1; padding: 6px 2px; background: #f8fafc; border: 1px solid #255ffe; border-radius: 6px; color: #255ffe; font-weight: 600; font-size: 9px; cursor: pointer;">캠페인 보기</button>
+              <button style="flex: 1; padding: 6px 2px; background: linear-gradient(135deg, #255ffe 0%, #1d4ed8 100%); border: none; border-radius: 6px; color: white; font-weight: 600; font-size: 9px; cursor: pointer;">대량등록</button>
+            </div>
+          </div>
+
+          <!-- 클라이언트 카드 3 -->
+          <div style="background: white; border: 2px solid #255ffe; border-radius: 12px; padding: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; flex: 1; min-height: 200px; display: flex; flex-direction: column;">
+            <div style="margin-bottom: 10px; flex: 1;">
+              <h3 style="font-size: 14px; font-weight: 700; color: #1e293b; margin: 0 0 4px 0;">3. GHI</h3>
+              <div style="font-size: 9px; color: #64748b; margin-bottom: 6px;">CLIENT2024...</div>
+              <div style="margin-bottom: 6px;">
+                <span style="font-size: 8px; padding: 2px 6px; border-radius: 4px; background: #dcfce7; color: #166534;">완료</span>
+              </div>
+              <div style="font-size: 11px; color: #475569; line-height: 1.3;">
+                <div>박팀장</div>
+                <div>010-5555-1234</div>
+              </div>
+            </div>
+            
+            <!-- 진행률 바 -->
+            <div style="margin-bottom: 10px;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 3px;">
+                <span style="font-size: 10px; color: #64748b; font-weight: 600;">진행률</span>
+                <span style="font-size: 10px; color: #10b981; font-weight: 700;">100%</span>
+              </div>
+              <div style="background: #f1f5f9; height: 5px; border-radius: 3px; overflow: hidden;">
+                <div style="background: linear-gradient(90deg, #10b981 0%, #059669 100%); height: 100%; width: 100%;"></div>
+              </div>
+              <div style="font-size: 8px; color: #64748b; margin-top: 2px;">5/5 완료</div>
+            </div>
+            
+            <!-- 버튼 -->
+            <div style="display: flex; gap: 6px;">
+              <button style="flex: 1; padding: 6px 2px; background: #f8fafc; border: 1px solid #255ffe; border-radius: 6px; color: #255ffe; font-weight: 600; font-size: 9px; cursor: pointer;">캠페인 보기</button>
+              <button style="flex: 1; padding: 6px 2px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); border: none; border-radius: 6px; color: white; font-weight: 600; font-size: 9px; cursor: pointer;">대량등록</button>
+            </div>
+          </div>
+
+          <!-- 클라이언트 카드 4 -->
+          <div style="background: white; border: 2px solid #255ffe; border-radius: 12px; padding: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; flex: 1; min-height: 200px; display: flex; flex-direction: column;">
+            <div style="margin-bottom: 10px; flex: 1;">
+              <h3 style="font-size: 14px; font-weight: 700; color: #1e293b; margin: 0 0 4px 0;">4. JKL</h3>
+              <div style="font-size: 9px; color: #64748b; margin-bottom: 6px;">CLIENT2024...</div>
+              <div style="margin-bottom: 6px;">
+                <span style="font-size: 8px; padding: 2px 6px; border-radius: 4px; background: #fed7aa; color: #c2410c;">진행중</span>
+              </div>
+              <div style="font-size: 11px; color: #475569; line-height: 1.3;">
+                <div>최실장</div>
+                <div>010-7777-8888</div>
+              </div>
+            </div>
+            
+            <!-- 진행률 바 -->
+            <div style="margin-bottom: 10px;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 3px;">
+                <span style="font-size: 10px; color: #64748b; font-weight: 600;">진행률</span>
+                <span style="font-size: 10px; color: #f59e0b; font-weight: 700;">45%</span>
+              </div>
+              <div style="background: #f1f5f9; height: 5px; border-radius: 3px; overflow: hidden;">
+                <div style="background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%); height: 100%; width: 45%;"></div>
+              </div>
+              <div style="font-size: 8px; color: #64748b; margin-top: 2px;">9/20 완료</div>
+            </div>
+            
+            <!-- 버튼 -->
+            <div style="display: flex; gap: 6px;">
+              <button style="flex: 1; padding: 6px 2px; background: #f8fafc; border: 1px solid #255ffe; border-radius: 6px; color: #255ffe; font-weight: 600; font-size: 9px; cursor: pointer;">캠페인 보기</button>
+              <button style="flex: 1; padding: 6px 2px; background: linear-gradient(135deg, #255ffe 0%, #1d4ed8 100%); border: none; border-radius: 6px; color: white; font-weight: 600; font-size: 9px; cursor: pointer;">대량등록</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- 채팅 상담 버튼 -->
+    <div class="chat-button">
+      <div class="chat-icon">💬</div>
+      <div class="chat-text">채팅 상담</div>
+    </div>
+
+    <script src="./agency-dashboard.js"></script>
+    <script>
+      // 공지사항 함수 추가
+      function showNoticeBoard() {
+        window.location.href = 'notice-board.html';
+      }
+    </script>
+  </body>
+</html>

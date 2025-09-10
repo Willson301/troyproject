@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1:1 문의 - Troy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="agency-dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- 사이드바 -->
+        <div class="sidebar">
+            <div class="logo-section">
+                <div class="logo" onclick="goToHome()" style="cursor: pointer">TROY</div>
+                <div class="company-name">트로이 인터내셔널</div>
+            </div>
+
+            <div class="user-info">
+                <div class="user-name">대행사님</div>
+                <div class="user-role">대행사</div>
+            </div>
+
+            <div class="mini-deposit">
+                <div class="mini-deposit-amount">25</div>
+                <div class="mini-deposit-label">예치금잔액</div>
+                <button class="mini-deposit-btn">충전</button>
+            </div>
+
+            <button class="new-campaign-btn" onclick="showCampaignCreate()">
+                캠페인 생성
+            </button>
+
+            <div class="menu-section">
+                <div class="menu-item" onclick="window.location.href='notice-board.html'">공지사항</div>
+                <div class="menu-item" onclick="showServiceInfo()">서비스 소개</div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-title">대행사 관리</div>
+                <div class="menu-item" onclick="window.location.href='agency-dashboard.html'">캠페인 관리</div>
+                <div class="menu-item" onclick="window.location.href='client-management-integrated.html'">클라이언트 관리</div>
+                <div class="menu-item" onclick="window.location.href='schedule-management.html'">스케줄 관리</div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-title">고객지원</div>
+                <div class="menu-item active">1:1 문의</div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-title">계정관리</div>
+                <div class="menu-item" onclick="window.location.href='payment-history.html'">결제내역</div>
+                <div class="menu-item" onclick="window.location.href='my-info.html'">나의 정보</div>
+            </div>
+
+            <div class="logout">로그아웃</div>
+        </div>
+
+        <!-- 메인 콘텐츠 -->
+        <div class="main-content">
+            <div class="header">
+                <h1 class="page-title">1:1 문의</h1>
+                <p class="page-subtitle">궁금한 점이 있으시면 언제든지 문의해 주세요</p>
+            </div>
+
+            <!-- 문의 유형 선택 -->
+            <div class="search-section">
+                <div class="inquiry-type-selector">
+                    <h3 style="margin-bottom: 20px; color: #1e293b;">문의 유형을 선택해주세요</h3>
+                    <div class="inquiry-types">
+                        <button class="inquiry-type-btn active" data-type="general" onclick="selectInquiryType('general')">
+                            <div class="type-icon">💬</div>
+                            <div class="type-title">일반 문의</div>
+                            <div class="type-desc">서비스 이용, 계정 관련 문의</div>
+                        </button>
+                        <button class="inquiry-type-btn" data-type="technical" onclick="selectInquiryType('technical')">
+                            <div class="type-icon">🔧</div>
+                            <div class="type-title">기술 문의</div>
+                            <div class="type-desc">시스템 오류, 기능 관련 문의</div>
+                        </button>
+                        <button class="inquiry-type-btn" data-type="campaign" onclick="selectInquiryType('campaign')">
+                            <div class="type-icon">📊</div>
+                            <div class="type-title">캠페인 문의</div>
+                            <div class="type-desc">캠페인 진행, 결과 관련 문의</div>
+                        </button>
+                        <button class="inquiry-type-btn" data-type="billing" onclick="selectInquiryType('billing')">
+                            <div class="type-icon">💳</div>
+                            <div class="type-title">결제 문의</div>
+                            <div class="type-desc">예치금, 결제 관련 문의</div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 문의 폼 -->
+            <div class="search-section">
+                <form id="inquiryForm" onsubmit="submitInquiry(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="inquiryType">문의 유형 *</label>
+                            <select id="inquiryType" required>
+                                <option value="">문의 유형을 선택하세요</option>
+                                <option value="general">일반 문의</option>
+                                <option value="technical">기술 문의</option>
+                                <option value="campaign">캠페인 문의</option>
+                                <option value="billing">결제 문의</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="priority">우선순위</label>
+                            <select id="priority">
+                                <option value="normal">보통</option>
+                                <option value="high">높음</option>
+                                <option value="urgent">긴급</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="clientName">업체명 *</label>
+                            <input type="text" id="clientName" required placeholder="업체명을 입력하세요">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactName">담당자명 *</label>
+                            <input type="text" id="contactName" required placeholder="담당자명을 입력하세요">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">이메일 *</label>
+                            <input type="email" id="email" required placeholder="답변받을 이메일을 입력하세요">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">연락처</label>
+                            <input type="tel" id="phone" placeholder="연락처를 입력하세요 (선택사항)">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">제목 *</label>
+                        <input type="text" id="subject" required placeholder="문의 제목을 입력하세요">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">문의 내용 *</label>
+                        <textarea id="message" rows="8" required placeholder="문의 내용을 자세히 입력해 주세요.&#10;&#10;예시:&#10;- 발생한 문제 상황&#10;- 재현 방법&#10;- 기대하는 결과"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="attachments">첨부파일</label>
+                        <div class="file-upload-area" onclick="document.getElementById('fileInput').click()">
+                            <input type="file" id="fileInput" multiple accept=".jpg,.jpeg,.png,.pdf,.doc,.docx" style="display: none;">
+                            <div class="upload-content">
+                                <div class="upload-icon">📎</div>
+                                <div class="upload-text">파일을 드래그하거나 클릭하여 업로드</div>
+                                <div class="upload-desc">JPG, PNG, PDF, DOC 파일만 업로드 가능 (최대 10MB)</div>
+                            </div>
+                        </div>
+                        <div id="fileList" class="file-list"></div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="resetForm()">초기화</button>
+                        <button type="submit" class="btn btn-primary">문의하기</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 문의 내역 -->
+            <div class="search-section">
+                <h3 style="margin-bottom: 20px; color: #1e293b;">나의 문의 내역</h3>
+                <div class="inquiry-history">
+                    <div class="inquiry-item">
+                        <div class="inquiry-header">
+                            <div class="inquiry-info">
+                                <h4>캠페인 진행률이 업데이트되지 않습니다</h4>
+                                <div class="inquiry-meta">
+                                    <span class="inquiry-type">기술 문의</span>
+                                    <span class="inquiry-date">2025-09-08 14:30</span>
+                                    <span class="inquiry-status completed">답변완료</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="inquiry-content">
+                            <p>쿠팡 구매평 캠페인이 진행 중인데 진행률이 3일째 업데이트되지 않고 있습니다. 확인 부탁드립니다.</p>
+                        </div>
+                        <div class="inquiry-actions">
+                            <button class="action-btn" onclick="viewInquiryDetail(1)">상세보기</button>
+                        </div>
+                    </div>
+
+                    <div class="inquiry-item">
+                        <div class="inquiry-header">
+                            <div class="inquiry-info">
+                                <h4>예치금 충전 문의</h4>
+                                <div class="inquiry-meta">
+                                    <span class="inquiry-type">결제 문의</span>
+                                    <span class="inquiry-date">2025-09-07 16:45</span>
+                                    <span class="inquiry-status progress">답변대기</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="inquiry-content">
+                            <p>예치금을 충전했는데 아직 반영되지 않았습니다. 언제쯤 반영될까요?</p>
+                        </div>
+                        <div class="inquiry-actions">
+                            <button class="action-btn" onclick="viewInquiryDetail(2)">상세보기</button>
+                        </div>
+                    </div>
+
+                    <div class="inquiry-item">
+                        <div class="inquiry-header">
+                            <div class="inquiry-info">
+                                <h4>새로운 캠페인 유형 추가 요청</h4>
+                                <div class="inquiry-meta">
+                                    <span class="inquiry-type">일반 문의</span>
+                                    <span class="inquiry-date">2025-09-06 11:20</span>
+                                    <span class="inquiry-status completed">답변완료</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="inquiry-content">
+                            <p>네이버 쇼핑 리뷰 캠페인도 추가해주실 수 있나요?</p>
+                        </div>
+                        <div class="inquiry-actions">
+                            <button class="action-btn" onclick="viewInquiryDetail(3)">상세보기</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 채팅 상담 버튼 -->
+    <div class="chat-button">
+        <div class="chat-icon">💬</div>
+        <div class="chat-text">채팅 상담</div>
+    </div>
+
+    <script>
+        let selectedFiles = [];
+        let currentInquiryType = 'general';
+
+        // 문의 유형 선택
+        function selectInquiryType(type) {
+            currentInquiryType = type;
+            
+            // 모든 버튼 비활성화
+            document.querySelectorAll('.inquiry-type-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // 선택된 버튼 활성화
+            document.querySelector(`[data-type="${type}"]`).classList.add('active');
+            
+            // 폼의 문의 유형 업데이트
+            document.getElementById('inquiryType').value = type;
+        }
+
+        // 파일 업로드 처리
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            const files = Array.from(e.target.files);
+            files.forEach(file => {
+                if (file.size > 10 * 1024 * 1024) { // 10MB 제한
+                    alert('파일 크기는 10MB를 초과할 수 없습니다.');
+                    return;
+                }
+                selectedFiles.push(file);
+            });
+            updateFileList();
+        });
+
+        // 파일 목록 업데이트
+        function updateFileList() {
+            const fileList = document.getElementById('fileList');
+            fileList.innerHTML = '';
+            
+            selectedFiles.forEach((file, index) => {
+                const fileItem = document.createElement('div');
+                fileItem.className = 'file-item';
+                fileItem.innerHTML = `
+                    <div class="file-info">
+                        <span class="file-name">${file.name}</span>
+                        <span class="file-size">${(file.size / 1024 / 1024).toFixed(2)}MB</span>
+                    </div>
+                    <button type="button" class="remove-file-btn" onclick="removeFile(${index})">×</button>
+                `;
+                fileList.appendChild(fileItem);
+            });
+        }
+
+        // 파일 제거
+        function removeFile(index) {
+            selectedFiles.splice(index, 1);
+            updateFileList();
+        }
+
+        // 문의 제출
+        function submitInquiry(event) {
+            event.preventDefault();
+            
+            const formData = new FormData();
+            formData.append('type', document.getElementById('inquiryType').value);
+            formData.append('priority', document.getElementById('priority').value);
+            formData.append('clientName', document.getElementById('clientName').value);
+            formData.append('contactName', document.getElementById('contactName').value);
+            formData.append('email', document.getElementById('email').value);
+            formData.append('phone', document.getElementById('phone').value);
+            formData.append('subject', document.getElementById('subject').value);
+            formData.append('message', document.getElementById('message').value);
+            
+            // 파일 추가
+            selectedFiles.forEach(file => {
+                formData.append('attachments', file);
+            });
+            
+            // 실제 구현에서는 서버로 전송
+            console.log('문의 제출:', Object.fromEntries(formData));
+            
+            showNotification('문의가 성공적으로 제출되었습니다. 빠른 시일 내에 답변드리겠습니다.', 'success');
+            resetForm();
+        }
+
+        // 폼 초기화
+        function resetForm() {
+            document.getElementById('inquiryForm').reset();
+            selectedFiles = [];
+            updateFileList();
+            selectInquiryType('general');
+        }
+
+        // 문의 상세보기
+        function viewInquiryDetail(id) {
+            alert(`문의 상세보기 (ID: ${id})`);
+        }
+
+        // 알림 표시
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.textContent = message;
+            
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 12px 20px;
+                border-radius: 8px;
+                color: white;
+                font-weight: 500;
+                z-index: 10000;
+                animation: slideIn 0.3s ease-out;
+            `;
+            
+            const colors = {
+                success: '#10b981',
+                error: '#ef4444',
+                warning: '#f59e0b',
+                info: '#3b82f6'
+            };
+            
+            notification.style.backgroundColor = colors[type] || colors.info;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // 기타 함수들
+        function goToHome() {
+            window.location.href = 'index.html';
+        }
+
+        function showCampaignCreate() {
+            window.location.href = 'campaign-create.html';
+        }
+
+        function showNoticeBoard() {
+            alert('공지사항 기능은 준비 중입니다.');
+        }
+
+        function showServiceInfo() {
+            alert('서비스 소개 기능은 준비 중입니다.');
+        }
+
+        // 페이지 로드 시 초기화
+        document.addEventListener('DOMContentLoaded', function() {
+            selectInquiryType('general');
+        });
+    </script>
+
+    <style>
+        /* 문의 유형 선택기 */
+        .inquiry-type-selector {
+            text-align: center;
+        }
+
+        .inquiry-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .inquiry-type-btn {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .inquiry-type-btn:hover {
+            border-color: #3b82f6;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+        }
+
+        .inquiry-type-btn.active {
+            border-color: #3b82f6;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+        }
+
+        .type-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .type-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .type-desc {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        /* 폼 스타일 */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        /* 파일 업로드 */
+        .file-upload-area {
+            border: 2px dashed #d1d5db;
+            border-radius: 8px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .file-upload-area:hover {
+            border-color: #3b82f6;
+            background: #f8fafc;
+        }
+
+        .upload-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .upload-text {
+            font-size: 16px;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+
+        .upload-desc {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .file-list {
+            margin-top: 12px;
+        }
+
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            background: #f8fafc;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+
+        .file-info {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .file-name {
+            font-size: 14px;
+            color: #374151;
+        }
+
+        .file-size {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .remove-file-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* 문의 내역 */
+        .inquiry-history {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .inquiry-item {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.2s;
+        }
+
+        .inquiry-item:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+        }
+
+        .inquiry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .inquiry-info h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .inquiry-meta {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .inquiry-type {
+            background: #e0f2fe;
+            color: #0c4a6e;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .inquiry-date {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .inquiry-status {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .inquiry-status.completed {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .inquiry-status.progress {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .inquiry-content {
+            margin-bottom: 16px;
+        }
+
+        .inquiry-content p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .inquiry-actions {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        /* 애니메이션 */
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+
+        /* 반응형 */
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .inquiry-types {
+                grid-template-columns: 1fr;
+            }
+            
+            .inquiry-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+        }
+    </style>
+</body>
+</html>

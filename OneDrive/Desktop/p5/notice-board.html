@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>공지사항 - Troy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="agency-dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- 사이드바 -->
+        <div class="sidebar">
+            <div class="logo-section">
+                <div class="logo" onclick="goToHome()" style="cursor: pointer">TROY</div>
+                <div class="company-name">트로이 인터내셔널</div>
+            </div>
+
+            <div class="user-info">
+                <div class="user-name">대행사님</div>
+                <div class="user-role">대행사</div>
+            </div>
+
+            <div class="mini-deposit">
+                <div class="mini-deposit-amount">25</div>
+                <div class="mini-deposit-label">예치금잔액</div>
+                <button class="mini-deposit-btn">충전</button>
+            </div>
+
+            <button class="new-campaign-btn" onclick="showCampaignCreate()">
+                캠페인 생성
+            </button>
+
+            <div class="menu-section">
+                <div class="menu-item active">공지사항</div>
+                <div class="menu-item" onclick="showServiceInfo()">서비스 소개</div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-title">대행사 관리</div>
+                <div class="menu-item" onclick="window.location.href='agency-dashboard.html'">캠페인 관리</div>
+                <div class="menu-item" onclick="window.location.href='client-management-integrated.html'">클라이언트 관리</div>
+                <div class="menu-item" onclick="window.location.href='schedule-management.html'">스케줄 관리</div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-title">고객지원</div>
+                <div class="menu-item" onclick="window.location.href='customer-support.html'">1:1 문의</div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-title">계정관리</div>
+                <div class="menu-item" onclick="window.location.href='payment-history.html'">결제내역</div>
+                <div class="menu-item" onclick="window.location.href='my-info.html'">나의 정보</div>
+            </div>
+
+            <div class="logout">로그아웃</div>
+        </div>
+
+        <!-- 메인 콘텐츠 -->
+        <div class="main-content">
+            <div class="header">
+                <h1 class="page-title">공지사항</h1>
+                <p class="page-subtitle">Troy 플랫폼의 중요한 소식과 업데이트를 확인하세요</p>
+            </div>
+
+            <!-- 중요 공지사항 배너 -->
+            <div class="important-notice-banner">
+                <div class="banner-content">
+                    <div class="banner-icon">🚨</div>
+                    <div class="banner-text">
+                        <div class="banner-title">시스템 정기 점검 안내</div>
+                        <div class="banner-desc">2025년 8월 30일 (금) 02:00 ~ 06:00 (4시간) 서비스 일시 중단</div>
+                    </div>
+                    <div class="banner-date">2025.08.27</div>
+                </div>
+            </div>
+
+            <!-- 검색 및 필터 -->
+            <div class="search-section">
+                <div class="search-controls">
+                    <input type="text" class="search-input" placeholder="공지사항 검색..." id="searchInput">
+                    <select class="search-input" id="categoryFilter" style="min-width: 120px;">
+                        <option value="all">전체</option>
+                        <option value="system">시스템</option>
+                        <option value="service">서비스</option>
+                        <option value="event">이벤트</option>
+                        <option value="update">업데이트</option>
+                    </select>
+                    <button class="search-btn" onclick="applyFilters()">검색</button>
+                    <button class="reset-btn" onclick="resetFilters()">초기화</button>
+                </div>
+            </div>
+
+            <!-- 공지사항 목록 -->
+            <div class="notice-list">
+                <!-- 중요 공지사항 -->
+                <div class="notice-item important" onclick="openNoticeDetail(1)">
+                    <div class="notice-badge">중요</div>
+                    <div class="notice-content">
+                        <div class="notice-header">
+                            <h3 class="notice-title">시스템 정기 점검 안내 (2025.08.30)</h3>
+                            <div class="notice-meta">
+                                <span class="notice-date">2025.08.27</span>
+                                <span class="notice-views">조회 1,245</span>
+                            </div>
+                        </div>
+                        <p class="notice-preview">더 나은 서비스 제공을 위해 시스템 정기 점검을 실시합니다. 점검 시간 동안 서비스 이용이 제한될 수 있으니 참고해 주시기 바랍니다.</p>
+                        <div class="notice-tags">
+                            <span class="tag system">시스템</span>
+                            <span class="tag maintenance">점검</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 일반 공지사항 -->
+                <div class="notice-item" onclick="openNoticeDetail(2)">
+                    <div class="notice-content">
+                        <div class="notice-header">
+                            <h3 class="notice-title">캠페인 등록 기능 개선 안내</h3>
+                            <div class="notice-meta">
+                                <span class="notice-date">2025.08.25</span>
+                                <span class="notice-views">조회 892</span>
+                            </div>
+                        </div>
+                        <p class="notice-preview">사용자 편의성 향상을 위해 캠페인 등록 프로세스를 개선했습니다. 더욱 직관적이고 빠른 캠페인 등록이 가능합니다.</p>
+                        <div class="notice-tags">
+                            <span class="tag service">서비스</span>
+                            <span class="tag update">업데이트</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="notice-item" onclick="openNoticeDetail(3)">
+                    <div class="notice-content">
+                        <div class="notice-header">
+                            <h3 class="notice-title">Troy 플랫폼 2.0 업데이트 완료</h3>
+                            <div class="notice-meta">
+                                <span class="notice-date">2025.08.20</span>
+                                <span class="notice-views">조회 2,156</span>
+                            </div>
+                        </div>
+                        <p class="notice-preview">Troy 플랫폼 2.0이 정식 출시되었습니다. 새로운 대시보드, 향상된 분석 기능, 개선된 사용자 경험을 제공합니다.</p>
+                        <div class="notice-tags">
+                            <span class="tag update">업데이트</span>
+                            <span class="tag new">신규</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="notice-item important" onclick="openNoticeDetail(4)">
+                    <div class="notice-badge">중요</div>
+                    <div class="notice-content">
+                        <div class="notice-header">
+                            <h3 class="notice-title">개인정보처리방침 개정 안내</h3>
+                            <div class="notice-meta">
+                                <span class="notice-date">2025.08.15</span>
+                                <span class="notice-views">조회 1,678</span>
+                            </div>
+                        </div>
+                        <p class="notice-preview">개인정보보호법 개정에 따라 개인정보처리방침이 변경되었습니다. 변경된 내용을 확인해 주시기 바랍니다.</p>
+                        <div class="notice-tags">
+                            <span class="tag policy">정책</span>
+                            <span class="tag privacy">개인정보</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="notice-item" onclick="openNoticeDetail(5)">
+                    <div class="notice-content">
+                        <div class="notice-header">
+                            <h3 class="notice-title">새로운 파트너사 등록 오픈</h3>
+                            <div class="notice-meta">
+                                <span class="notice-date">2025.08.10</span>
+                                <span class="notice-views">조회 934</span>
+                            </div>
+                        </div>
+                        <p class="notice-preview">Troy 플랫폼과 함께할 새로운 파트너사를 모집합니다. 다양한 혜택과 지원을 제공합니다.</p>
+                        <div class="notice-tags">
+                            <span class="tag event">이벤트</span>
+                            <span class="tag partner">파트너</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="notice-item" onclick="openNoticeDetail(6)">
+                    <div class="notice-content">
+                        <div class="notice-header">
+                            <h3 class="notice-title">여름 휴가철 고객센터 운영 안내</h3>
+                            <div class="notice-meta">
+                                <span class="notice-date">2025.08.01</span>
+                                <span class="notice-views">조회 567</span>
+                            </div>
+                        </div>
+                        <p class="notice-preview">여름 휴가철 고객센터 운영 시간이 변경됩니다. 문의사항이 있으시면 미리 연락주시기 바랍니다.</p>
+                        <div class="notice-tags">
+                            <span class="tag service">서비스</span>
+                            <span class="tag schedule">운영시간</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="notice-item" onclick="openNoticeDetail(7)">
+                    <div class="notice-content">
+                        <div class="notice-header">
+                            <h3 class="notice-title">Troy 모바일 앱 출시 안내</h3>
+                            <div class="notice-meta">
+                                <span class="notice-date">2025.07.25</span>
+                                <span class="notice-views">조회 3,421</span>
+                            </div>
+                        </div>
+                        <p class="notice-preview">언제 어디서나 Troy를 이용할 수 있는 모바일 앱이 출시되었습니다. App Store와 Google Play에서 다운로드 가능합니다.</p>
+                        <div class="notice-tags">
+                            <span class="tag new">신규</span>
+                            <span class="tag mobile">모바일</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="notice-item" onclick="openNoticeDetail(8)">
+                    <div class="notice-content">
+                        <div class="notice-header">
+                            <h3 class="notice-title">Troy 플랫폼 오픈 기념 이벤트</h3>
+                            <div class="notice-meta">
+                                <span class="notice-date">2025.07.01</span>
+                                <span class="notice-views">조회 5,234</span>
+                            </div>
+                        </div>
+                        <p class="notice-preview">Troy 플랫폼 오픈을 기념하여 다양한 이벤트를 진행합니다. 많은 참여 부탁드립니다.</p>
+                        <div class="notice-tags">
+                            <span class="tag event">이벤트</span>
+                            <span class="tag celebration">기념</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 페이지네이션 -->
+            <div class="pagination-section">
+                <div class="pagination">
+                    <button class="page-btn" disabled>‹</button>
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn">3</button>
+                    <button class="page-btn">4</button>
+                    <button class="page-btn">5</button>
+                    <button class="page-btn">›</button>
+                </div>
+                <div class="pagination-info">
+                    총 8개의 공지사항 (1-8 / 8)
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 채팅 상담 버튼 -->
+    <div class="chat-button">
+        <div class="chat-icon">💬</div>
+        <div class="chat-text">채팅 상담</div>
+    </div>
+
+    <script>
+        // 공지사항 상세보기
+        function openNoticeDetail(id) {
+            alert(`공지사항 상세보기 (ID: ${id})`);
+        }
+
+        // 필터 적용
+        function applyFilters() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const categoryFilter = document.getElementById('categoryFilter').value;
+            console.log('검색어:', searchTerm, '카테고리:', categoryFilter);
+        }
+
+        // 필터 리셋
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('categoryFilter').value = 'all';
+        }
+
+        // 기타 함수들
+        function goToHome() {
+            window.location.href = 'index.html';
+        }
+
+        function showCampaignCreate() {
+            window.location.href = 'campaign-create.html';
+        }
+
+        function showServiceInfo() {
+            alert('서비스 소개 기능은 준비 중입니다.');
+        }
+
+        // 페이지 로드 시 초기화
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('searchInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    applyFilters();
+                }
+            });
+            
+            document.getElementById('categoryFilter').addEventListener('change', applyFilters);
+        });
+    </script>
+
+    <style>
+        /* 중요 공지사항 배너 */
+        .important-notice-banner {
+            background: linear-gradient(135deg, #fef3c7 0%, #fcd34d 100%);
+            border: 2px solid #f59e0b;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 32px;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2);
+        }
+
+        .banner-content {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .banner-icon {
+            font-size: 32px;
+        }
+
+        .banner-text {
+            flex: 1;
+        }
+
+        .banner-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #92400e;
+            margin-bottom: 4px;
+        }
+
+        .banner-desc {
+            font-size: 14px;
+            color: #a16207;
+        }
+
+        .banner-date {
+            font-size: 12px;
+            color: #a16207;
+            font-weight: 600;
+        }
+
+        /* 공지사항 목록 */
+        .notice-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .notice-item {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .notice-item:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .notice-item.important {
+            border-color: #f59e0b;
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+        }
+
+        .notice-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: #ef4444;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .notice-content {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .notice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .notice-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e293b;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .notice-meta {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 4px;
+            white-space: nowrap;
+        }
+
+        .notice-date {
+            font-size: 14px;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .notice-views {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        .notice-preview {
+            color: #64748b;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .notice-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .tag.system { background: #dbeafe; color: #1e40af; }
+        .tag.service { background: #dcfce7; color: #166534; }
+        .tag.update { background: #fef3c7; color: #92400e; }
+        .tag.event { background: #fce7f3; color: #be185d; }
+        .tag.policy { background: #e0e7ff; color: #3730a3; }
+        .tag.new { background: #f0fdf4; color: #15803d; }
+        .tag.maintenance { background: #fef2f2; color: #dc2626; }
+        .tag.privacy { background: #f3f4f6; color: #374151; }
+        .tag.partner { background: #fef7cd; color: #a16207; }
+        .tag.schedule { background: #e0f2fe; color: #0c4a6e; }
+        .tag.mobile { background: #f0f9ff; color: #0369a1; }
+        .tag.celebration { background: #fdf2f8; color: #be185d; }
+
+        /* 페이지네이션 */
+        .pagination-section {
+            margin-top: 32px;
+            text-align: center;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .page-btn {
+            padding: 8px 12px;
+            border: 1px solid #e2e8f0;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .page-btn:hover:not(:disabled) {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+
+        .page-btn.active {
+            background: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+        }
+
+        .page-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .pagination-info {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* 반응형 */
+        @media (max-width: 768px) {
+            .banner-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .notice-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .notice-meta {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</body>
+</html>
