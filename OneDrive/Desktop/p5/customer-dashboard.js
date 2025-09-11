@@ -439,6 +439,19 @@ function handleImageUpload(event) {
 document.addEventListener('DOMContentLoaded', function() {
     const form = document.querySelector('.quick-register-form');
     if (form) {
+        // 날짜 필드 기본값 설정 (오늘부터 30일 후)
+        const today = new Date();
+        const endDate = new Date(today);
+        endDate.setDate(today.getDate() + 30);
+        
+        const startDateInput = document.getElementById('startDate');
+        const endDateInput = document.getElementById('endDate');
+        
+        if (startDateInput && endDateInput) {
+            startDateInput.value = today.toISOString().split('T')[0];
+            endDateInput.value = endDate.toISOString().split('T')[0];
+        }
+        
         // 실시간 가격 계산 이벤트 리스너 추가
         const productPriceInput = document.getElementById('productPrice');
         const recruitCountInput = document.getElementById('recruitCount');
@@ -501,8 +514,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 mainImage: mainImage, // 업로드된 이미지 데이터 포함
                 createdAt: new Date().toISOString(),
                 status: 'payment_pending', // 결제대기 상태
-                startDate: new Date().toISOString(),
-                endDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString() // 30일 후
+                startDate: formData.get('startDate'),
+                endDate: formData.get('endDate')
             };
             
             // 로컬스토리지에 저장 (실제로는 서버로 전송)

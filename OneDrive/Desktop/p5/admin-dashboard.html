@@ -48,22 +48,22 @@
 
         <div class="menu-section">
           <div class="menu-title">관리자 옵션</div>
-          <div class="menu-item" onclick="window.location.href='admin-approval.html'">회원사 가입승인</div>
-          <div class="menu-item" onclick="window.location.href='admin-partner-management.html'">파트너사 관리</div>
-          <div class="menu-item" onclick="window.location.href='admin-agency-management.html'">대행사 관리</div>
-          <div class="menu-item active" onclick="window.location.href='admin-customer-management.html'">고객사 관리</div>
-          <div class="menu-item" onclick="window.location.href='admin-schedule-management.html'">스케줄 관리</div>
+          <div class="menu-item active" onclick="menuClick(this, 'approval')" style="cursor:pointer;">회원사 가입승인</div>
+          <div class="menu-item" onclick="menuClick(this, 'partner')" style="cursor:pointer;">파트너사 관리</div>
+          <div class="menu-item" onclick="menuClick(this, 'agency')" style="cursor:pointer;">대행사 관리</div>
+          <div class="menu-item" onclick="menuClick(this, 'customer')" style="cursor:pointer;">고객사 관리</div>
+          <div class="menu-item" onclick="menuClick(this, 'schedule')" style="cursor:pointer;">스케줄 관리</div>
         </div>
 
         <div class="menu-section">
           <div class="menu-title">고객지원</div>
-          <div class="menu-item" onclick="window.location.href='admin-support-board.html'">1:1 문의 처리</div>
+          <div class="menu-item" onclick="menuClick(this, 'support')" style="cursor:pointer;">1:1 문의 처리</div>
         </div>
 
         <div class="menu-section">
           <div class="menu-title">정산 관리</div>
-          <div class="menu-item" onclick="window.location.href='admin-partner-settlement.html'">파트너사 정산</div>
-          <div class="menu-item" onclick="window.location.href='admin-revenue.html'">매출 내역</div>
+          <div class="menu-item" onclick="menuClick(this, 'settlement')" style="cursor:pointer;">파트너사 정산</div>
+          <div class="menu-item" onclick="menuClick(this, 'revenue')" style="cursor:pointer;">매출 내역</div>
         </div>
 
         <div class="logout" onclick="logout()">로그아웃</div>
@@ -72,8 +72,8 @@
       <!-- 메인 콘텐츠 -->
       <div class="main-content">
         <div class="header">
-          <h1 class="page-title">고객사 관리</h1>
-          <p class="page-subtitle">등록된 고객사들을 관리하고 현황을 확인하세요</p>
+          <h1 class="page-title">회원사 가입승인</h1>
+          <p class="page-subtitle">신청된 회원사들의 가입을 검토하고 승인 처리하세요</p>
         </div>
 
         <!-- 통계 카드 -->
@@ -113,216 +113,1266 @@
           </div>
         </div>
 
-        <!-- 고객사 카드 그리드 -->
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px;">
-          
-          <!-- 고객사 카드 1 -->
-          <div style="background: white; border: 2px solid #255ffe; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; min-height: 220px; display: flex; flex-direction: column;">
-            <div style="margin-bottom: 16px; flex: 1;">
-              <h3 style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">ABC 마케팅</h3>
-              <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">ID: CUST2024001</div>
-              <div style="margin-bottom: 8px;">
-                <span style="font-size: 10px; padding: 3px 8px; border-radius: 4px; background: #dcfce7; color: #166534;">활성</span>
-              </div>
-              <div style="font-size: 12px; color: #475569; line-height: 1.4;">
-                <div>대표: 김대표</div>
-                <div>연락처: 010-1234-5678</div>
-                <div>가입일: 2024-06-15</div>
-              </div>
-            </div>
+        <!-- 회원사 가입승인 콘텐츠 -->
+        <div class="content-area" id="approval-content">
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px;">
             
-            <!-- 활동 현황 -->
-            <div style="margin-bottom: 16px;">
-              <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-                <span style="font-size: 11px; color: #64748b; font-weight: 600;">캠페인 진행</span>
-                <span style="font-size: 11px; color: #255ffe; font-weight: 700;">15개</span>
+            <!-- 고객사 카드 1 -->
+            <div style="background: white; border: 2px solid #255ffe; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; min-height: 220px; display: flex; flex-direction: column;">
+              <div style="margin-bottom: 16px; flex: 1;">
+                <h3 style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">ABC 마케팅</h3>
+                <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">ID: CUST2024001</div>
+                <div style="margin-bottom: 8px;">
+                  <span style="font-size: 10px; padding: 3px 8px; border-radius: 4px; background: #dcfce7; color: #166534;">활성</span>
+                </div>
+                <div style="font-size: 12px; color: #475569; line-height: 1.4;">
+                  <div>대표: 김대표</div>
+                  <div>연락처: 010-1234-5678</div>
+                  <div>가입일: 2024-06-15</div>
+                </div>
               </div>
-              <div style="background: #f1f5f9; height: 6px; border-radius: 3px; overflow: hidden;">
-                <div style="background: linear-gradient(90deg, #255ffe 0%, #1d4ed8 100%); height: 100%; width: 85%;"></div>
+              
+              <div style="margin-bottom: 16px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                  <span style="font-size: 11px; color: #64748b; font-weight: 600;">캠페인 진행</span>
+                  <span style="font-size: 11px; color: #255ffe; font-weight: 700;">15개</span>
+                </div>
+                <div style="background: #f1f5f9; height: 6px; border-radius: 3px; overflow: hidden;">
+                  <div style="background: linear-gradient(90deg, #255ffe 0%, #1d4ed8 100%); height: 100%; width: 85%;"></div>
+                </div>
+              </div>
+              
+              <div style="display: flex; gap: 8px;">
+                <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #255ffe; border-radius: 6px; color: #255ffe; font-weight: 600; font-size: 11px; cursor: pointer;">상세보기</button>
+                <button style="flex: 1; padding: 8px 4px; background: linear-gradient(135deg, #255ffe 0%, #1d4ed8 100%); border: none; border-radius: 6px; color: white; font-weight: 600; font-size: 11px; cursor: pointer;">관리</button>
               </div>
             </div>
-            
-            <!-- 버튼 -->
-            <div style="display: flex; gap: 8px;">
-              <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #255ffe; border-radius: 6px; color: #255ffe; font-weight: 600; font-size: 11px; cursor: pointer;">상세보기</button>
-              <button style="flex: 1; padding: 8px 4px; background: linear-gradient(135deg, #255ffe 0%, #1d4ed8 100%); border: none; border-radius: 6px; color: white; font-weight: 600; font-size: 11px; cursor: pointer;">관리</button>
-            </div>
-          </div>
 
-          <!-- 고객사 카드 2 -->
-          <div style="background: white; border: 2px solid #255ffe; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; min-height: 220px; display: flex; flex-direction: column;">
-            <div style="margin-bottom: 16px; flex: 1;">
-              <h3 style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">디지털 플러스</h3>
-              <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">ID: CUST2024002</div>
-              <div style="margin-bottom: 8px;">
-                <span style="font-size: 10px; padding: 3px 8px; border-radius: 4px; background: #fef3c7; color: #92400e;">승인대기</span>
+            <div style="background: white; border: 2px solid #255ffe; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; min-height: 220px; display: flex; flex-direction: column;">
+              <div style="margin-bottom: 16px; flex: 1;">
+                <h3 style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">디지털 플러스</h3>
+                <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">ID: CUST2024002</div>
+                <div style="margin-bottom: 8px;">
+                  <span style="font-size: 10px; padding: 3px 8px; border-radius: 4px; background: #fef3c7; color: #92400e;">승인대기</span>
+                </div>
+                <div style="font-size: 12px; color: #475569; line-height: 1.4;">
+                  <div>대표: 이대표</div>
+                  <div>연락처: 010-9876-5432</div>
+                  <div>신청일: 2024-09-08</div>
+                </div>
               </div>
-              <div style="font-size: 12px; color: #475569; line-height: 1.4;">
-                <div>대표: 이대표</div>
-                <div>연락처: 010-9876-5432</div>
-                <div>신청일: 2024-09-08</div>
+              
+              <div style="margin-bottom: 16px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                  <span style="font-size: 11px; color: #64748b; font-weight: 600;">승인 대기중</span>
+                  <span style="font-size: 11px; color: #f59e0b; font-weight: 700;">검토중</span>
+                </div>
+                <div style="background: #f1f5f9; height: 6px; border-radius: 3px; overflow: hidden;">
+                  <div style="background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%); height: 100%; width: 30%;"></div>
+                </div>
+              </div>
+              
+              <div style="display: flex; gap: 8px;">
+                <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #10b981; border-radius: 6px; color: #10b981; font-weight: 600; font-size: 11px; cursor: pointer;">승인</button>
+                <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #ef4444; border-radius: 6px; color: #ef4444; font-weight: 600; font-size: 11px; cursor: pointer;">거절</button>
               </div>
             </div>
-            
-            <!-- 활동 현황 -->
-            <div style="margin-bottom: 16px;">
-              <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-                <span style="font-size: 11px; color: #64748b; font-weight: 600;">승인 대기중</span>
-                <span style="font-size: 11px; color: #f59e0b; font-weight: 700;">검토중</span>
-              </div>
-              <div style="background: #f1f5f9; height: 6px; border-radius: 3px; overflow: hidden;">
-                <div style="background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%); height: 100%; width: 30%;"></div>
-              </div>
-            </div>
-            
-            <!-- 버튼 -->
-            <div style="display: flex; gap: 8px;">
-              <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #10b981; border-radius: 6px; color: #10b981; font-weight: 600; font-size: 11px; cursor: pointer;">승인</button>
-              <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #ef4444; border-radius: 6px; color: #ef4444; font-weight: 600; font-size: 11px; cursor: pointer;">거절</button>
-            </div>
-          </div>
 
-          <!-- 고객사 카드 3 -->
-          <div style="background: white; border: 2px solid #255ffe; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; min-height: 220px; display: flex; flex-direction: column;">
-            <div style="margin-bottom: 16px; flex: 1;">
-              <h3 style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">스마트솔루션</h3>
-              <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">ID: CUST2024003</div>
-              <div style="margin-bottom: 8px;">
-                <span style="font-size: 10px; padding: 3px 8px; border-radius: 4px; background: #dcfce7; color: #166534;">활성</span>
+            <div style="background: white; border: 2px solid #255ffe; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; min-height: 220px; display: flex; flex-direction: column;">
+              <div style="margin-bottom: 16px; flex: 1;">
+                <h3 style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">스마트솔루션</h3>
+                <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">ID: CUST2024003</div>
+                <div style="margin-bottom: 8px;">
+                  <span style="font-size: 10px; padding: 3px 8px; border-radius: 4px; background: #dcfce7; color: #166534;">활성</span>
+                </div>
+                <div style="font-size: 12px; color: #475569; line-height: 1.4;">
+                  <div>대표: 박대표</div>
+                  <div>연락처: 010-5555-1234</div>
+                  <div>가입일: 2024-07-20</div>
+                </div>
               </div>
-              <div style="font-size: 12px; color: #475569; line-height: 1.4;">
-                <div>대표: 박대표</div>
-                <div>연락처: 010-5555-1234</div>
-                <div>가입일: 2024-07-20</div>
+              
+              <div style="margin-bottom: 16px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                  <span style="font-size: 11px; color: #64748b; font-weight: 600;">캠페인 진행</span>
+                  <span style="font-size: 11px; color: #255ffe; font-weight: 700;">8개</span>
+                </div>
+                <div style="background: #f1f5f9; height: 6px; border-radius: 3px; overflow: hidden;">
+                  <div style="background: linear-gradient(90deg, #255ffe 0%, #1d4ed8 100%); height: 100%; width: 60%;"></div>
+                </div>
+              </div>
+              
+              <div style="display: flex; gap: 8px;">
+                <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #255ffe; border-radius: 6px; color: #255ffe; font-weight: 600; font-size: 11px; cursor: pointer;">상세보기</button>
+                <button style="flex: 1; padding: 8px 4px; background: linear-gradient(135deg, #255ffe 0%, #1d4ed8 100%); border: none; border-radius: 6px; color: white; font-weight: 600; font-size: 11px; cursor: pointer;">관리</button>
               </div>
             </div>
-            
-            <!-- 활동 현황 -->
-            <div style="margin-bottom: 16px;">
-              <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-                <span style="font-size: 11px; color: #64748b; font-weight: 600;">캠페인 진행</span>
-                <span style="font-size: 11px; color: #255ffe; font-weight: 700;">8개</span>
-              </div>
-              <div style="background: #f1f5f9; height: 6px; border-radius: 3px; overflow: hidden;">
-                <div style="background: linear-gradient(90deg, #255ffe 0%, #1d4ed8 100%); height: 100%; width: 60%;"></div>
-              </div>
-            </div>
-            
-            <!-- 버튼 -->
-            <div style="display: flex; gap: 8px;">
-              <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #255ffe; border-radius: 6px; color: #255ffe; font-weight: 600; font-size: 11px; cursor: pointer;">상세보기</button>
-              <button style="flex: 1; padding: 8px 4px; background: linear-gradient(135deg, #255ffe 0%, #1d4ed8 100%); border: none; border-radius: 6px; color: white; font-weight: 600; font-size: 11px; cursor: pointer;">관리</button>
-            </div>
-          </div>
 
-          <!-- 고객사 카드 4 -->
-          <div style="background: white; border: 2px solid #255ffe; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; min-height: 220px; display: flex; flex-direction: column;">
-            <div style="margin-bottom: 16px; flex: 1;">
-              <h3 style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">글로벌테크</h3>
-              <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">ID: CUST2024004</div>
-              <div style="margin-bottom: 8px;">
-                <span style="font-size: 10px; padding: 3px 8px; border-radius: 4px; background: #fee2e2; color: #dc2626;">비활성</span>
+            <div style="background: white; border: 2px solid #255ffe; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; min-height: 220px; display: flex; flex-direction: column;">
+              <div style="margin-bottom: 16px; flex: 1;">
+                <h3 style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">글로벌테크</h3>
+                <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">ID: CUST2024004</div>
+                <div style="margin-bottom: 8px;">
+                  <span style="font-size: 10px; padding: 3px 8px; border-radius: 4px; background: #fee2e2; color: #dc2626;">비활성</span>
+                </div>
+                <div style="font-size: 12px; color: #475569; line-height: 1.4;">
+                  <div>대표: 최대표</div>
+                  <div>연락처: 010-7777-8888</div>
+                  <div>가입일: 2024-05-10</div>
+                </div>
               </div>
-              <div style="font-size: 12px; color: #475569; line-height: 1.4;">
-                <div>대표: 최대표</div>
-                <div>연락처: 010-7777-8888</div>
-                <div>가입일: 2024-05-10</div>
+              
+              <div style="margin-bottom: 16px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                  <span style="font-size: 11px; color: #64748b; font-weight: 600;">휴면 상태</span>
+                  <span style="font-size: 11px; color: #dc2626; font-weight: 700;">0개</span>
+                </div>
+                <div style="background: #f1f5f9; height: 6px; border-radius: 3px; overflow: hidden;">
+                  <div style="background: linear-gradient(90deg, #dc2626 0%, #b91c1c 100%); height: 100%; width: 10%;"></div>
+                </div>
+              </div>
+              
+              <div style="display: flex; gap: 8px;">
+                <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #10b981; border-radius: 6px; color: #10b981; font-weight: 600; font-size: 11px; cursor: pointer;">재활성화</button>
+                <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #255ffe; border-radius: 6px; color: #255ffe; font-weight: 600; font-size: 11px; cursor: pointer;">관리</button>
               </div>
             </div>
-            
-            <!-- 활동 현황 -->
-            <div style="margin-bottom: 16px;">
-              <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-                <span style="font-size: 11px; color: #64748b; font-weight: 600;">휴면 상태</span>
-                <span style="font-size: 11px; color: #dc2626; font-weight: 700;">0개</span>
-              </div>
-              <div style="background: #f1f5f9; height: 6px; border-radius: 3px; overflow: hidden;">
-                <div style="background: linear-gradient(90deg, #dc2626 0%, #b91c1c 100%); height: 100%; width: 10%;"></div>
-              </div>
-            </div>
-            
-            <!-- 버튼 -->
-            <div style="display: flex; gap: 8px;">
-              <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #10b981; border-radius: 6px; color: #10b981; font-weight: 600; font-size: 11px; cursor: pointer;">재활성화</button>
-              <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #255ffe; border-radius: 6px; color: #255ffe; font-weight: 600; font-size: 11px; cursor: pointer;">관리</button>
-            </div>
-          </div>
 
-          <!-- 고객사 카드 5 -->
-          <div style="background: white; border: 2px solid #255ffe; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; min-height: 220px; display: flex; flex-direction: column;">
-            <div style="margin-bottom: 16px; flex: 1;">
-              <h3 style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">이노베이션</h3>
-              <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">ID: CUST2024005</div>
-              <div style="margin-bottom: 8px;">
-                <span style="font-size: 10px; padding: 3px 8px; border-radius: 4px; background: #fef3c7; color: #92400e;">승인대기</span>
+            <div style="background: white; border: 2px solid #255ffe; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; min-height: 220px; display: flex; flex-direction: column;">
+              <div style="margin-bottom: 16px; flex: 1;">
+                <h3 style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">이노베이션</h3>
+                <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">ID: CUST2024005</div>
+                <div style="margin-bottom: 8px;">
+                  <span style="font-size: 10px; padding: 3px 8px; border-radius: 4px; background: #fef3c7; color: #92400e;">승인대기</span>
+                </div>
+                <div style="font-size: 12px; color: #475569; line-height: 1.4;">
+                  <div>대표: 정대표</div>
+                  <div>연락처: 010-3333-4444</div>
+                  <div>신청일: 2024-09-09</div>
+                </div>
               </div>
-              <div style="font-size: 12px; color: #475569; line-height: 1.4;">
-                <div>대표: 정대표</div>
-                <div>연락처: 010-3333-4444</div>
-                <div>신청일: 2024-09-09</div>
+              
+              <div style="margin-bottom: 16px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                  <span style="font-size: 11px; color: #64748b; font-weight: 600;">승인 대기중</span>
+                  <span style="font-size: 11px; color: #f59e0b; font-weight: 700;">검토중</span>
+                </div>
+                <div style="background: #f1f5f9; height: 6px; border-radius: 3px; overflow: hidden;">
+                  <div style="background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%); height: 100%; width: 20%;"></div>
+                </div>
+              </div>
+              
+              <div style="display: flex; gap: 8px;">
+                <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #10b981; border-radius: 6px; color: #10b981; font-weight: 600; font-size: 11px; cursor: pointer;">승인</button>
+                <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #ef4444; border-radius: 6px; color: #ef4444; font-weight: 600; font-size: 11px; cursor: pointer;">거절</button>
               </div>
             </div>
-            
-            <!-- 활동 현황 -->
-            <div style="margin-bottom: 16px;">
-              <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-                <span style="font-size: 11px; color: #64748b; font-weight: 600;">승인 대기중</span>
-                <span style="font-size: 11px; color: #f59e0b; font-weight: 700;">검토중</span>
-              </div>
-              <div style="background: #f1f5f9; height: 6px; border-radius: 3px; overflow: hidden;">
-                <div style="background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%); height: 100%; width: 20%;"></div>
-              </div>
-            </div>
-            
-            <!-- 버튼 -->
-            <div style="display: flex; gap: 8px;">
-              <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #10b981; border-radius: 6px; color: #10b981; font-weight: 600; font-size: 11px; cursor: pointer;">승인</button>
-              <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #ef4444; border-radius: 6px; color: #ef4444; font-weight: 600; font-size: 11px; cursor: pointer;">거절</button>
-            </div>
-          </div>
 
-          <!-- 고객사 카드 6 -->
-          <div style="background: white; border: 2px solid #255ffe; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; min-height: 220px; display: flex; flex-direction: column;">
-            <div style="margin-bottom: 16px; flex: 1;">
-              <h3 style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">퓨처마케팅</h3>
-              <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">ID: CUST2024006</div>
-              <div style="margin-bottom: 8px;">
-                <span style="font-size: 10px; padding: 3px 8px; border-radius: 4px; background: #dcfce7; color: #166534;">활성</span>
+            <div style="background: white; border: 2px solid #255ffe; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; min-height: 220px; display: flex; flex-direction: column;">
+              <div style="margin-bottom: 16px; flex: 1;">
+                <h3 style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">퓨처마케팅</h3>
+                <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">ID: CUST2024006</div>
+                <div style="margin-bottom: 8px;">
+                  <span style="font-size: 10px; padding: 3px 8px; border-radius: 4px; background: #dcfce7; color: #166534;">활성</span>
+                </div>
+                <div style="font-size: 12px; color: #475569; line-height: 1.4;">
+                  <div>대표: 한대표</div>
+                  <div>연락처: 010-6666-7777</div>
+                  <div>가입일: 2024-08-01</div>
+                </div>
               </div>
-              <div style="font-size: 12px; color: #475569; line-height: 1.4;">
-                <div>대표: 한대표</div>
-                <div>연락처: 010-6666-7777</div>
-                <div>가입일: 2024-08-01</div>
+              
+              <div style="margin-bottom: 16px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                  <span style="font-size: 11px; color: #64748b; font-weight: 600;">캠페인 진행</span>
+                  <span style="font-size: 11px; color: #255ffe; font-weight: 700;">22개</span>
+                </div>
+                <div style="background: #f1f5f9; height: 6px; border-radius: 3px; overflow: hidden;">
+                  <div style="background: linear-gradient(90deg, #255ffe 0%, #1d4ed8 100%); height: 100%; width: 95%;"></div>
+                </div>
               </div>
-            </div>
-            
-            <!-- 활동 현황 -->
-            <div style="margin-bottom: 16px;">
-              <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-                <span style="font-size: 11px; color: #64748b; font-weight: 600;">캠페인 진행</span>
-                <span style="font-size: 11px; color: #255ffe; font-weight: 700;">22개</span>
+              
+              <div style="display: flex; gap: 8px;">
+                <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #255ffe; border-radius: 6px; color: #255ffe; font-weight: 600; font-size: 11px; cursor: pointer;">상세보기</button>
+                <button style="flex: 1; padding: 8px 4px; background: linear-gradient(135deg, #255ffe 0%, #1d4ed8 100%); border: none; border-radius: 6px; color: white; font-weight: 600; font-size: 11px; cursor: pointer;">관리</button>
               </div>
-              <div style="background: #f1f5f9; height: 6px; border-radius: 3px; overflow: hidden;">
-                <div style="background: linear-gradient(90deg, #255ffe 0%, #1d4ed8 100%); height: 100%; width: 95%;"></div>
-              </div>
-            </div>
-            
-            <!-- 버튼 -->
-            <div style="display: flex; gap: 8px;">
-              <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #255ffe; border-radius: 6px; color: #255ffe; font-weight: 600; font-size: 11px; cursor: pointer;">상세보기</button>
-              <button style="flex: 1; padding: 8px 4px; background: linear-gradient(135deg, #255ffe 0%, #1d4ed8 100%); border: none; border-radius: 6px; color: white; font-weight: 600; font-size: 11px; cursor: pointer;">관리</button>
             </div>
           </div>
         </div>
-              <button class="action-btn">리뷰확인</button>
+
+        <!-- 파트너사 관리 콘텐츠 -->
+        <div class="content-area" id="partner-content" style="display: none;">
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px;">
+            
+            <div style="background: white; border: 2px solid #10b981; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; min-height: 220px; display: flex; flex-direction: column;">
+              <div style="margin-bottom: 16px; flex: 1;">
+                <h3 style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">크리에이티브 파트너</h3>
+                <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">ID: PART2024001</div>
+                <div style="margin-bottom: 8px;">
+                  <span style="font-size: 10px; padding: 3px 8px; border-radius: 4px; background: #dcfce7; color: #166534;">활성</span>
+                </div>
+                <div style="font-size: 12px; color: #475569; line-height: 1.4;">
+                  <div>대표: 김파트너</div>
+                  <div>연락처: 010-1111-2222</div>
+                  <div>가입일: 2024-05-15</div>
+                </div>
+              </div>
+              
+              <div style="margin-bottom: 16px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                  <span style="font-size: 11px; color: #64748b; font-weight: 600;">월 매출</span>
+                  <span style="font-size: 11px; color: #10b981; font-weight: 700;">₩2,450만</span>
+                </div>
+                <div style="background: #f1f5f9; height: 6px; border-radius: 3px; overflow: hidden;">
+                  <div style="background: linear-gradient(90deg, #10b981 0%, #059669 100%); height: 100%; width: 92%;"></div>
+                </div>
+              </div>
+              
+              <div style="display: flex; gap: 8px;">
+                <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #10b981; border-radius: 6px; color: #10b981; font-weight: 600; font-size: 11px; cursor: pointer;">상세보기</button>
+                <button style="flex: 1; padding: 8px 4px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); border: none; border-radius: 6px; color: white; font-weight: 600; font-size: 11px; cursor: pointer;">정산</button>
+              </div>
+            </div>
+
+            <div style="background: white; border: 2px solid #10b981; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; min-height: 220px; display: flex; flex-direction: column;">
+              <div style="margin-bottom: 16px; flex: 1;">
+                <h3 style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">미디어 플러스</h3>
+                <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">ID: PART2024002</div>
+                <div style="margin-bottom: 8px;">
+                  <span style="font-size: 10px; padding: 3px 8px; border-radius: 4px; background: #dcfce7; color: #166534;">활성</span>
+                </div>
+                <div style="font-size: 12px; color: #475569; line-height: 1.4;">
+                  <div>대표: 이파트너</div>
+                  <div>연락처: 010-3333-4444</div>
+                  <div>가입일: 2024-06-20</div>
+                </div>
+              </div>
+              
+              <div style="margin-bottom: 16px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                  <span style="font-size: 11px; color: #64748b; font-weight: 600;">월 매출</span>
+                  <span style="font-size: 11px; color: #10b981; font-weight: 700;">₩1,850만</span>
+                </div>
+                <div style="background: #f1f5f9; height: 6px; border-radius: 3px; overflow: hidden;">
+                  <div style="background: linear-gradient(90deg, #10b981 0%, #059669 100%); height: 100%; width: 74%;"></div>
+                </div>
+              </div>
+              
+              <div style="display: flex; gap: 8px;">
+                <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #10b981; border-radius: 6px; color: #10b981; font-weight: 600; font-size: 11px; cursor: pointer;">상세보기</button>
+                <button style="flex: 1; padding: 8px 4px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); border: none; border-radius: 6px; color: white; font-weight: 600; font-size: 11px; cursor: pointer;">정산</button>
+              </div>
+            </div>
+
+            <div style="background: white; border: 2px solid #10b981; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; min-height: 220px; display: flex; flex-direction: column;">
+              <div style="margin-bottom: 16px; flex: 1;">
+                <h3 style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">콘텐츠 메이커</h3>
+                <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">ID: PART2024003</div>
+                <div style="margin-bottom: 8px;">
+                  <span style="font-size: 10px; padding: 3px 8px; border-radius: 4px; background: #fef3c7; color: #92400e;">검토중</span>
+                </div>
+                <div style="font-size: 12px; color: #475569; line-height: 1.4;">
+                  <div>대표: 박파트너</div>
+                  <div>연락처: 010-5555-6666</div>
+                  <div>신청일: 2024-09-05</div>
+                </div>
+              </div>
+              
+              <div style="margin-bottom: 16px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                  <span style="font-size: 11px; color: #64748b; font-weight: 600;">승인 대기</span>
+                  <span style="font-size: 11px; color: #f59e0b; font-weight: 700;">검토중</span>
+                </div>
+                <div style="background: #f1f5f9; height: 6px; border-radius: 3px; overflow: hidden;">
+                  <div style="background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%); height: 100%; width: 45%;"></div>
+                </div>
+              </div>
+              
+              <div style="display: flex; gap: 8px;">
+                <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #10b981; border-radius: 6px; color: #10b981; font-weight: 600; font-size: 11px; cursor: pointer;">승인</button>
+                <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #ef4444; border-radius: 6px; color: #ef4444; font-weight: 600; font-size: 11px; cursor: pointer;">거절</button>
+              </div>
+            </div>
+
+            <div style="background: white; border: 2px solid #10b981; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; min-height: 220px; display: flex; flex-direction: column;">
+              <div style="margin-bottom: 16px; flex: 1;">
+                <h3 style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">브랜드빌더</h3>
+                <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">ID: PART2024004</div>
+                <div style="margin-bottom: 8px;">
+                  <span style="font-size: 10px; padding: 3px 8px; border-radius: 4px; background: #dcfce7; color: #166534;">활성</span>
+                </div>
+                <div style="font-size: 12px; color: #475569; line-height: 1.4;">
+                  <div>대표: 최파트너</div>
+                  <div>연락처: 010-7777-8888</div>
+                  <div>가입일: 2024-07-10</div>
+                </div>
+              </div>
+              
+              <div style="margin-bottom: 16px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                  <span style="font-size: 11px; color: #64748b; font-weight: 600;">월 매출</span>
+                  <span style="font-size: 11px; color: #10b981; font-weight: 700;">₩3,200만</span>
+                </div>
+                <div style="background: #f1f5f9; height: 6px; border-radius: 3px; overflow: hidden;">
+                  <div style="background: linear-gradient(90deg, #10b981 0%, #059669 100%); height: 100%; width: 98%;"></div>
+                </div>
+              </div>
+              
+              <div style="display: flex; gap: 8px;">
+                <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #10b981; border-radius: 6px; color: #10b981; font-weight: 600; font-size: 11px; cursor: pointer;">상세보기</button>
+                <button style="flex: 1; padding: 8px 4px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); border: none; border-radius: 6px; color: white; font-weight: 600; font-size: 11px; cursor: pointer;">정산</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 대행사 관리 콘텐츠 -->
+        <div class="content-area" id="agency-content" style="display: none;">
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px;">
+            
+            <div style="background: white; border: 2px solid #8b5cf6; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; min-height: 220px; display: flex; flex-direction: column;">
+              <div style="margin-bottom: 16px; flex: 1;">
+                <h3 style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">토탈 마케팅</h3>
+                <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">ID: AGEN2024001</div>
+                <div style="margin-bottom: 8px;">
+                  <span style="font-size: 10px; padding: 3px 8px; border-radius: 4px; background: #ede9fe; color: #7c3aed;">프리미엄</span>
+                </div>
+                <div style="font-size: 12px; color: #475569; line-height: 1.4;">
+                  <div>대표: 김대행</div>
+                  <div>연락처: 010-2222-3333</div>
+                  <div>가입일: 2024-04-20</div>
+                </div>
+              </div>
+              
+              <div style="margin-bottom: 16px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                  <span style="font-size: 11px; color: #64748b; font-weight: 600;">관리 고객사</span>
+                  <span style="font-size: 11px; color: #8b5cf6; font-weight: 700;">12개</span>
+                </div>
+                <div style="background: #f1f5f9; height: 6px; border-radius: 3px; overflow: hidden;">
+                  <div style="background: linear-gradient(90deg, #8b5cf6 0%, #7c3aed 100%); height: 100%; width: 80%;"></div>
+                </div>
+              </div>
+              
+              <div style="display: flex; gap: 8px;">
+                <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #8b5cf6; border-radius: 6px; color: #8b5cf6; font-weight: 600; font-size: 11px; cursor: pointer;">상세보기</button>
+                <button style="flex: 1; padding: 8px 4px; background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); border: none; border-radius: 6px; color: white; font-weight: 600; font-size: 11px; cursor: pointer;">관리</button>
+              </div>
+            </div>
+
+            <div style="background: white; border: 2px solid #8b5cf6; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; min-height: 220px; display: flex; flex-direction: column;">
+              <div style="margin-bottom: 16px; flex: 1;">
+                <h3 style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">디지털 에이전시</h3>
+                <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">ID: AGEN2024002</div>
+                <div style="margin-bottom: 8px;">
+                  <span style="font-size: 10px; padding: 3px 8px; border-radius: 4px; background: #ede9fe; color: #7c3aed;">스탠다드</span>
+                </div>
+                <div style="font-size: 12px; color: #475569; line-height: 1.4;">
+                  <div>대표: 이대행</div>
+                  <div>연락처: 010-4444-5555</div>
+                  <div>가입일: 2024-06-01</div>
+                </div>
+              </div>
+              
+              <div style="margin-bottom: 16px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                  <span style="font-size: 11px; color: #64748b; font-weight: 600;">관리 고객사</span>
+                  <span style="font-size: 11px; color: #8b5cf6; font-weight: 700;">8개</span>
+                </div>
+                <div style="background: #f1f5f9; height: 6px; border-radius: 3px; overflow: hidden;">
+                  <div style="background: linear-gradient(90deg, #8b5cf6 0%, #7c3aed 100%); height: 100%; width: 53%;"></div>
+                </div>
+              </div>
+              
+              <div style="display: flex; gap: 8px;">
+                <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #8b5cf6; border-radius: 6px; color: #8b5cf6; font-weight: 600; font-size: 11px; cursor: pointer;">상세보기</button>
+                <button style="flex: 1; padding: 8px 4px; background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); border: none; border-radius: 6px; color: white; font-weight: 600; font-size: 11px; cursor: pointer;">관리</button>
+              </div>
+            </div>
+
+            <div style="background: white; border: 2px solid #8b5cf6; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; min-height: 220px; display: flex; flex-direction: column;">
+              <div style="margin-bottom: 16px; flex: 1;">
+                <h3 style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">크리에이티브 솔루션</h3>
+                <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">ID: AGEN2024003</div>
+                <div style="margin-bottom: 8px;">
+                  <span style="font-size: 10px; padding: 3px 8px; border-radius: 4px; background: #fef3c7; color: #92400e;">신청중</span>
+                </div>
+                <div style="font-size: 12px; color: #475569; line-height: 1.4;">
+                  <div>대표: 박대행</div>
+                  <div>연락처: 010-6666-7777</div>
+                  <div>신청일: 2024-09-01</div>
+                </div>
+              </div>
+              
+              <div style="margin-bottom: 16px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                  <span style="font-size: 11px; color: #64748b; font-weight: 600;">승인 대기</span>
+                  <span style="font-size: 11px; color: #f59e0b; font-weight: 700;">검토중</span>
+                </div>
+                <div style="background: #f1f5f9; height: 6px; border-radius: 3px; overflow: hidden;">
+                  <div style="background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%); height: 100%; width: 35%;"></div>
+                </div>
+              </div>
+              
+              <div style="display: flex; gap: 8px;">
+                <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #10b981; border-radius: 6px; color: #10b981; font-weight: 600; font-size: 11px; cursor: pointer;">승인</button>
+                <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #ef4444; border-radius: 6px; color: #ef4444; font-weight: 600; font-size: 11px; cursor: pointer;">거절</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 고객사 관리 콘텐츠 -->
+        <div class="content-area" id="customer-content" style="display: none;">
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px;">
+            
+            <!-- 기존 고객사 카드와 동일하지만 색상만 다르게 -->
+            <div style="background: white; border: 2px solid #0ea5e9; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; min-height: 220px; display: flex; flex-direction: column;">
+              <div style="margin-bottom: 16px; flex: 1;">
+                <h3 style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">ABC 마케팅</h3>
+                <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">ID: CUST2024001</div>
+                <div style="margin-bottom: 8px;">
+                  <span style="font-size: 10px; padding: 3px 8px; border-radius: 4px; background: #dcfce7; color: #166534;">활성</span>
+                </div>
+                <div style="font-size: 12px; color: #475569; line-height: 1.4;">
+                  <div>대표: 김대표</div>
+                  <div>연락처: 010-1234-5678</div>
+                  <div>가입일: 2024-06-15</div>
+                </div>
+              </div>
+              
+              <div style="margin-bottom: 16px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                  <span style="font-size: 11px; color: #64748b; font-weight: 600;">캠페인 진행</span>
+                  <span style="font-size: 11px; color: #0ea5e9; font-weight: 700;">15개</span>
+                </div>
+                <div style="background: #f1f5f9; height: 6px; border-radius: 3px; overflow: hidden;">
+                  <div style="background: linear-gradient(90deg, #0ea5e9 0%, #0284c7 100%); height: 100%; width: 85%;"></div>
+                </div>
+              </div>
+              
+              <div style="display: flex; gap: 8px;">
+                <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #0ea5e9; border-radius: 6px; color: #0ea5e9; font-weight: 600; font-size: 11px; cursor: pointer;">상세보기</button>
+                <button style="flex: 1; padding: 8px 4px; background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%); border: none; border-radius: 6px; color: white; font-weight: 600; font-size: 11px; cursor: pointer;">관리</button>
+              </div>
+            </div>
+
+            <div style="background: white; border: 2px solid #0ea5e9; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; min-height: 220px; display: flex; flex-direction: column;">
+              <div style="margin-bottom: 16px; flex: 1;">
+                <h3 style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">디지털 플러스</h3>
+                <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">ID: CUST2024002</div>
+                <div style="margin-bottom: 8px;">
+                  <span style="font-size: 10px; padding: 3px 8px; border-radius: 4px; background: #fef3c7; color: #92400e;">승인대기</span>
+                </div>
+                <div style="font-size: 12px; color: #475569; line-height: 1.4;">
+                  <div>대표: 이대표</div>
+                  <div>연락처: 010-9876-5432</div>
+                  <div>신청일: 2024-09-08</div>
+                </div>
+              </div>
+              
+              <div style="margin-bottom: 16px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                  <span style="font-size: 11px; color: #64748b; font-weight: 600;">승인 대기중</span>
+                  <span style="font-size: 11px; color: #f59e0b; font-weight: 700;">검토중</span>
+                </div>
+                <div style="background: #f1f5f9; height: 6px; border-radius: 3px; overflow: hidden;">
+                  <div style="background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%); height: 100%; width: 30%;"></div>
+                </div>
+              </div>
+              
+              <div style="display: flex; gap: 8px;">
+                <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #10b981; border-radius: 6px; color: #10b981; font-weight: 600; font-size: 11px; cursor: pointer;">승인</button>
+                <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #ef4444; border-radius: 6px; color: #ef4444; font-weight: 600; font-size: 11px; cursor: pointer;">거절</button>
+              </div>
+            </div>
+
+            <div style="background: white; border: 2px solid #0ea5e9; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; min-height: 220px; display: flex; flex-direction: column;">
+              <div style="margin-bottom: 16px; flex: 1;">
+                <h3 style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">스마트솔루션</h3>
+                <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">ID: CUST2024003</div>
+                <div style="margin-bottom: 8px;">
+                  <span style="font-size: 10px; padding: 3px 8px; border-radius: 4px; background: #dcfce7; color: #166534;">활성</span>
+                </div>
+                <div style="font-size: 12px; color: #475569; line-height: 1.4;">
+                  <div>대표: 박대표</div>
+                  <div>연락처: 010-5555-1234</div>
+                  <div>가입일: 2024-07-20</div>
+                </div>
+              </div>
+              
+              <div style="margin-bottom: 16px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                  <span style="font-size: 11px; color: #64748b; font-weight: 600;">캠페인 진행</span>
+                  <span style="font-size: 11px; color: #0ea5e9; font-weight: 700;">8개</span>
+                </div>
+                <div style="background: #f1f5f9; height: 6px; border-radius: 3px; overflow: hidden;">
+                  <div style="background: linear-gradient(90deg, #0ea5e9 0%, #0284c7 100%); height: 100%; width: 60%;"></div>
+                </div>
+              </div>
+              
+              <div style="display: flex; gap: 8px;">
+                <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #0ea5e9; border-radius: 6px; color: #0ea5e9; font-weight: 600; font-size: 11px; cursor: pointer;">상세보기</button>
+                <button style="flex: 1; padding: 8px 4px; background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%); border: none; border-radius: 6px; color: white; font-weight: 600; font-size: 11px; cursor: pointer;">관리</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 스케줄 관리 콘텐츠 -->
+        <div class="content-area" id="schedule-content" style="display: none;">
+          <div style="margin-bottom: 24px;">
+            <div style="display: flex; gap: 16px; margin-bottom: 24px;">
+              <button id="customer-filter" style="padding: 12px 24px; background: linear-gradient(135deg, #255ffe 0%, #1d4ed8 100%); border: none; border-radius: 8px; color: white; font-weight: 600; cursor: pointer;">고객사</button>
+              <button id="partner-filter" style="padding: 12px 24px; background: white; border: 2px solid #10b981; border-radius: 8px; color: #10b981; font-weight: 600; cursor: pointer;">파트너사</button>
+              <button id="agency-filter" style="padding: 12px 24px; background: white; border: 2px solid #8b5cf6; border-radius: 8px; color: #8b5cf6; font-weight: 600; cursor: pointer;">대행사</button>
             </div>
           </div>
 
+          <!-- 캘린더 영역 -->
+          <div id="calendar-section" style="background: white; border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+            <div style="display: flex; justify-content: between; align-items: center; margin-bottom: 24px;">
+              <h3 id="calendar-title" style="font-size: 20px; font-weight: 700; color: #1e293b; margin: 0;">고객사 스케줄</h3>
+              <div style="display: flex; gap: 12px;">
+                <button style="padding: 8px 16px; background: #f1f5f9; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">← 이전</button>
+                <span style="font-size: 16px; font-weight: 600; color: #475569; padding: 8px 16px;">2024년 9월</span>
+                <button style="padding: 8px 16px; background: #f1f5f9; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">다음 →</button>
+              </div>
+            </div>
+
+            <!-- 캘린더 헤더 -->
+            <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; margin-bottom: 8px;">
+              <div style="padding: 12px; text-align: center; font-weight: 600; color: #dc2626;">일</div>
+              <div style="padding: 12px; text-align: center; font-weight: 600; color: #64748b;">월</div>
+              <div style="padding: 12px; text-align: center; font-weight: 600; color: #64748b;">화</div>
+              <div style="padding: 12px; text-align: center; font-weight: 600; color: #64748b;">수</div>
+              <div style="padding: 12px; text-align: center; font-weight: 600; color: #64748b;">목</div>
+              <div style="padding: 12px; text-align: center; font-weight: 600; color: #64748b;">금</div>
+              <div style="padding: 12px; text-align: center; font-weight: 600; color: #1d4ed8;">토</div>
+            </div>
+
+            <!-- 캘린더 바디 -->
+            <div id="calendar-body" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
+              
+              <!-- 9월 1일부터 시작 (일요일) -->
+              <div style="background: white; padding: 12px; min-height: 100px; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; position: relative;">
+                <div style="font-weight: 600; color: #dc2626; margin-bottom: 4px;">1</div>
+                <div style="font-size: 10px; padding: 2px 6px; background: #dbeafe; color: #1e40af; border-radius: 3px; margin-bottom: 2px;">ABC 마케팅 미팅</div>
+              </div>
+              
+              <div style="background: white; padding: 12px; min-height: 100px; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+                <div style="font-weight: 600; color: #64748b; margin-bottom: 4px;">2</div>
+              </div>
+              
+              <div style="background: white; padding: 12px; min-height: 100px; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+                <div style="font-weight: 600; color: #64748b; margin-bottom: 4px;">3</div>
+                <div style="font-size: 10px; padding: 2px 6px; background: #dbeafe; color: #1e40af; border-radius: 3px; margin-bottom: 2px;">디지털플러스 검토</div>
+              </div>
+              
+              <div style="background: white; padding: 12px; min-height: 100px; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+                <div style="font-weight: 600; color: #64748b; margin-bottom: 4px;">4</div>
+              </div>
+              
+              <div style="background: white; padding: 12px; min-height: 100px; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+                <div style="font-weight: 600; color: #64748b; margin-bottom: 4px;">5</div>
+                <div style="font-size: 10px; padding: 2px 6px; background: #dbeafe; color: #1e40af; border-radius: 3px; margin-bottom: 2px;">스마트솔루션 론칭</div>
+              </div>
+              
+              <div style="background: white; padding: 12px; min-height: 100px; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+                <div style="font-weight: 600; color: #64748b; margin-bottom: 4px;">6</div>
+              </div>
+              
+              <div style="background: white; padding: 12px; min-height: 100px; border-bottom: 1px solid #e2e8f0;">
+                <div style="font-weight: 600; color: #1d4ed8; margin-bottom: 4px;">7</div>
+              </div>
+
+              <!-- 2주차 -->
+              <div style="background: white; padding: 12px; min-height: 100px; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+                <div style="font-weight: 600; color: #dc2626; margin-bottom: 4px;">8</div>
+              </div>
+              
+              <div style="background: white; padding: 12px; min-height: 100px; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+                <div style="font-weight: 600; color: #64748b; margin-bottom: 4px;">9</div>
+                <div style="font-size: 10px; padding: 2px 6px; background: #dbeafe; color: #1e40af; border-radius: 3px; margin-bottom: 2px;">이노베이션 승인</div>
+              </div>
+              
+              <div style="background: white; padding: 12px; min-height: 100px; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+                <div style="font-weight: 600; color: #64748b; margin-bottom: 4px;">10</div>
+              </div>
+              
+              <div style="background: #fef3c7; padding: 12px; min-height: 100px; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+                <div style="font-weight: 600; color: #92400e; margin-bottom: 4px;">11</div>
+                <div style="font-size: 10px; padding: 2px 6px; background: #dbeafe; color: #1e40af; border-radius: 3px; margin-bottom: 2px; font-weight: 600;">오늘</div>
+              </div>
+              
+              <div style="background: white; padding: 12px; min-height: 100px; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+                <div style="font-weight: 600; color: #64748b; margin-bottom: 4px;">12</div>
+              </div>
+              
+              <div style="background: white; padding: 12px; min-height: 100px; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+                <div style="font-weight: 600; color: #64748b; margin-bottom: 4px;">13</div>
+                <div style="font-size: 10px; padding: 2px 6px; background: #dbeafe; color: #1e40af; border-radius: 3px; margin-bottom: 2px;">글로벌테크 재검토</div>
+              </div>
+              
+              <div style="background: white; padding: 12px; min-height: 100px; border-bottom: 1px solid #e2e8f0;">
+                <div style="font-weight: 600; color: #1d4ed8; margin-bottom: 4px;">14</div>
+              </div>
+
+              <!-- 3주차 -->
+              <div style="background: white; padding: 12px; min-height: 100px; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+                <div style="font-weight: 600; color: #dc2626; margin-bottom: 4px;">15</div>
+                <div style="font-size: 10px; padding: 2px 6px; background: #dbeafe; color: #1e40af; border-radius: 3px; margin-bottom: 2px;">퓨처마케팅 캠페인</div>
+              </div>
+              
+              <div style="background: white; padding: 12px; min-height: 100px; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+                <div style="font-weight: 600; color: #64748b; margin-bottom: 4px;">16</div>
+              </div>
+              
+              <div style="background: white; padding: 12px; min-height: 100px; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+                <div style="font-weight: 600; color: #64748b; margin-bottom: 4px;">17</div>
+              </div>
+              
+              <div style="background: white; padding: 12px; min-height: 100px; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+                <div style="font-weight: 600; color: #64748b; margin-bottom: 4px;">18</div>
+              </div>
+              
+              <div style="background: white; padding: 12px; min-height: 100px; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+                <div style="font-weight: 600; color: #64748b; margin-bottom: 4px;">19</div>
+              </div>
+              
+              <div style="background: white; padding: 12px; min-height: 100px; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+                <div style="font-weight: 600; color: #64748b; margin-bottom: 4px;">20</div>
+                <div style="font-size: 10px; padding: 2px 6px; background: #dbeafe; color: #1e40af; border-radius: 3px; margin-bottom: 2px;">분기 검토회의</div>
+              </div>
+              
+              <div style="background: white; padding: 12px; min-height: 100px; border-bottom: 1px solid #e2e8f0;">
+                <div style="font-weight: 600; color: #1d4ed8; margin-bottom: 4px;">21</div>
+              </div>
+
+              <!-- 4주차 -->
+              <div style="background: white; padding: 12px; min-height: 100px; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+                <div style="font-weight: 600; color: #dc2626; margin-bottom: 4px;">22</div>
+              </div>
+              
+              <div style="background: white; padding: 12px; min-height: 100px; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+                <div style="font-weight: 600; color: #64748b; margin-bottom: 4px;">23</div>
+              </div>
+              
+              <div style="background: white; padding: 12px; min-height: 100px; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+                <div style="font-weight: 600; color: #64748b; margin-bottom: 4px;">24</div>
+              </div>
+              
+              <div style="background: white; padding: 12px; min-height: 100px; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+                <div style="font-weight: 600; color: #64748b; margin-bottom: 4px;">25</div>
+              </div>
+              
+              <div style="background: white; padding: 12px; min-height: 100px; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+                <div style="font-weight: 600; color: #64748b; margin-bottom: 4px;">26</div>
+              </div>
+              
+              <div style="background: white; padding: 12px; min-height: 100px; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+                <div style="font-weight: 600; color: #64748b; margin-bottom: 4px;">27</div>
+              </div>
+              
+              <div style="background: white; padding: 12px; min-height: 100px; border-bottom: 1px solid #e2e8f0;">
+                <div style="font-weight: 600; color: #1d4ed8; margin-bottom: 4px;">28</div>
+              </div>
+
+              <!-- 5주차 -->
+              <div style="background: white; padding: 12px; min-height: 100px; border-right: 1px solid #e2e8f0;">
+                <div style="font-weight: 600; color: #dc2626; margin-bottom: 4px;">29</div>
+              </div>
+              
+              <div style="background: white; padding: 12px; min-height: 100px; border-right: 1px solid #e2e8f0;">
+                <div style="font-weight: 600; color: #64748b; margin-bottom: 4px;">30</div>
+                <div style="font-size: 10px; padding: 2px 6px; background: #dbeafe; color: #1e40af; border-radius: 3px; margin-bottom: 2px;">월말 정산</div>
+              </div>
+              
+              <div style="background: #f8fafc; padding: 12px; min-height: 100px; border-right: 1px solid #e2e8f0;">
+                <div style="font-weight: 600; color: #94a3b8; margin-bottom: 4px;">1</div>
+              </div>
+              
+              <div style="background: #f8fafc; padding: 12px; min-height: 100px; border-right: 1px solid #e2e8f0;">
+                <div style="font-weight: 600; color: #94a3b8; margin-bottom: 4px;">2</div>
+              </div>
+              
+              <div style="background: #f8fafc; padding: 12px; min-height: 100px; border-right: 1px solid #e2e8f0;">
+                <div style="font-weight: 600; color: #94a3b8; margin-bottom: 4px;">3</div>
+              </div>
+              
+              <div style="background: #f8fafc; padding: 12px; min-height: 100px; border-right: 1px solid #e2e8f0;">
+                <div style="font-weight: 600; color: #94a3b8; margin-bottom: 4px;">4</div>
+              </div>
+              
+              <div style="background: #f8fafc; padding: 12px; min-height: 100px;">
+                <div style="font-weight: 600; color: #94a3b8; margin-bottom: 4px;">5</div>
+              </div>
+            </div>
+          </div>
         </div>
+
+        <!-- 1:1 문의 처리 콘텐츠 -->
+        <div class="content-area" id="support-content" style="display: none;">
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px;">
+            
+            <div style="background: white; border: 2px solid #ef4444; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; min-height: 220px; display: flex; flex-direction: column;">
+              <div style="margin-bottom: 16px; flex: 1;">
+                <h3 style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">캠페인 승인 지연 문의</h3>
+                <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">문의자: ABC 마케팅</div>
+                <div style="margin-bottom: 8px;">
+                  <span style="font-size: 10px; padding: 3px 8px; border-radius: 4px; background: #fee2e2; color: #dc2626;">긴급</span>
+                </div>
+                <div style="font-size: 12px; color: #475569; line-height: 1.4;">
+                  <div>접수일: 2024-09-09</div>
+                  <div>카테고리: 캠페인 관련</div>
+                  <div>담당자: 김지원</div>
+                </div>
+              </div>
+              
+              <div style="margin-bottom: 16px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                  <span style="font-size: 11px; color: #64748b; font-weight: 600;">처리 진행도</span>
+                  <span style="font-size: 11px; color: #ef4444; font-weight: 700;">30%</span>
+                </div>
+                <div style="background: #f1f5f9; height: 6px; border-radius: 3px; overflow: hidden;">
+                  <div style="background: linear-gradient(90deg, #ef4444 0%, #dc2626 100%); height: 100%; width: 30%;"></div>
+                </div>
+              </div>
+              
+              <div style="display: flex; gap: 8px;">
+                <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #ef4444; border-radius: 6px; color: #ef4444; font-weight: 600; font-size: 11px; cursor: pointer;">답변하기</button>
+                <button style="flex: 1; padding: 8px 4px; background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); border: none; border-radius: 6px; color: white; font-weight: 600; font-size: 11px; cursor: pointer;">완료</button>
+              </div>
+            </div>
+
+            <div style="background: white; border: 2px solid #ef4444; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; min-height: 220px; display: flex; flex-direction: column;">
+              <div style="margin-bottom: 16px; flex: 1;">
+                <h3 style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">정산 내역 확인 요청</h3>
+                <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">문의자: 디지털 플러스</div>
+                <div style="margin-bottom: 8px;">
+                  <span style="font-size: 10px; padding: 3px 8px; border-radius: 4px; background: #fef3c7; color: #92400e;">일반</span>
+                </div>
+                <div style="font-size: 12px; color: #475569; line-height: 1.4;">
+                  <div>접수일: 2024-09-08</div>
+                  <div>카테고리: 정산 관련</div>
+                  <div>담당자: 이수진</div>
+                </div>
+              </div>
+              
+              <div style="margin-bottom: 16px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                  <span style="font-size: 11px; color: #64748b; font-weight: 600;">처리 진행도</span>
+                  <span style="font-size: 11px; color: #f59e0b; font-weight: 700;">75%</span>
+                </div>
+                <div style="background: #f1f5f9; height: 6px; border-radius: 3px; overflow: hidden;">
+                  <div style="background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%); height: 100%; width: 75%;"></div>
+                </div>
+              </div>
+              
+              <div style="display: flex; gap: 8px;">
+                <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #f59e0b; border-radius: 6px; color: #f59e0b; font-weight: 600; font-size: 11px; cursor: pointer;">답변하기</button>
+                <button style="flex: 1; padding: 8px 4px; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); border: none; border-radius: 6px; color: white; font-weight: 600; font-size: 11px; cursor: pointer;">완료</button>
+              </div>
+            </div>
+
+            <div style="background: white; border: 2px solid #ef4444; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; min-height: 220px; display: flex; flex-direction: column;">
+              <div style="margin-bottom: 16px; flex: 1;">
+                <h3 style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">플랫폼 이용 문의</h3>
+                <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">문의자: 스마트솔루션</div>
+                <div style="margin-bottom: 8px;">
+                  <span style="font-size: 10px; padding: 3px 8px; border-radius: 4px; background: #dcfce7; color: #166534;">완료</span>
+                </div>
+                <div style="font-size: 12px; color: #475569; line-height: 1.4;">
+                  <div>접수일: 2024-09-07</div>
+                  <div>카테고리: 기술 지원</div>
+                  <div>담당자: 박민수</div>
+                </div>
+              </div>
+              
+              <div style="margin-bottom: 16px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                  <span style="font-size: 11px; color: #64748b; font-weight: 600;">처리 진행도</span>
+                  <span style="font-size: 11px; color: #10b981; font-weight: 700;">100%</span>
+                </div>
+                <div style="background: #f1f5f9; height: 6px; border-radius: 3px; overflow: hidden;">
+                  <div style="background: linear-gradient(90deg, #10b981 0%, #059669 100%); height: 100%; width: 100%;"></div>
+                </div>
+              </div>
+              
+              <div style="display: flex; gap: 8px;">
+                <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #10b981; border-radius: 6px; color: #10b981; font-weight: 600; font-size: 11px; cursor: pointer;">상세보기</button>
+                <button style="flex: 1; padding: 8px 4px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); border: none; border-radius: 6px; color: white; font-weight: 600; font-size: 11px; cursor: pointer;">보관</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 파트너사 정산 콘텐츠 -->
+        <div class="content-area" id="settlement-content" style="display: none;">
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px;">
+            
+            <div style="background: white; border: 2px solid #f59e0b; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; min-height: 220px; display: flex; flex-direction: column;">
+              <div style="margin-bottom: 16px; flex: 1;">
+                <h3 style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">크리에이티브 파트너</h3>
+                <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">9월 정산 현황</div>
+                <div style="margin-bottom: 8px;">
+                  <span style="font-size: 10px; padding: 3px 8px; border-radius: 4px; background: #dcfce7; color: #166534;">정산완료</span>
+                </div>
+                <div style="font-size: 12px; color: #475569; line-height: 1.4;">
+                  <div>총 매출: ₩2,450만원</div>
+                  <div>수수료: ₩245만원</div>
+                  <div>정산액: ₩2,205만원</div>
+                </div>
+              </div>
+              
+              <div style="margin-bottom: 16px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                  <span style="font-size: 11px; color: #64748b; font-weight: 600;">정산률</span>
+                  <span style="font-size: 11px; color: #f59e0b; font-weight: 700;">90%</span>
+                </div>
+                <div style="background: #f1f5f9; height: 6px; border-radius: 3px; overflow: hidden;">
+                  <div style="background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%); height: 100%; width: 90%;"></div>
+                </div>
+              </div>
+              
+              <div style="display: flex; gap: 8px;">
+                <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #f59e0b; border-radius: 6px; color: #f59e0b; font-weight: 600; font-size: 11px; cursor: pointer;">상세내역</button>
+                <button style="flex: 1; padding: 8px 4px; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); border: none; border-radius: 6px; color: white; font-weight: 600; font-size: 11px; cursor: pointer;">지급</button>
+              </div>
+            </div>
+
+            <div style="background: white; border: 2px solid #f59e0b; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; min-height: 220px; display: flex; flex-direction: column;">
+              <div style="margin-bottom: 16px; flex: 1;">
+                <h3 style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">미디어 플러스</h3>
+                <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">9월 정산 현황</div>
+                <div style="margin-bottom: 8px;">
+                  <span style="font-size: 10px; padding: 3px 8px; border-radius: 4px; background: #fef3c7; color: #92400e;">정산대기</span>
+                </div>
+                <div style="font-size: 12px; color: #475569; line-height: 1.4;">
+                  <div>총 매출: ₩1,850만원</div>
+                  <div>수수료: ₩185만원</div>
+                  <div>정산액: ₩1,665만원</div>
+                </div>
+              </div>
+              
+              <div style="margin-bottom: 16px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                  <span style="font-size: 11px; color: #64748b; font-weight: 600;">정산률</span>
+                  <span style="font-size: 11px; color: #f59e0b; font-weight: 700;">90%</span>
+                </div>
+                <div style="background: #f1f5f9; height: 6px; border-radius: 3px; overflow: hidden;">
+                  <div style="background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%); height: 100%; width: 90%;"></div>
+                </div>
+              </div>
+              
+              <div style="display: flex; gap: 8px;">
+                <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #f59e0b; border-radius: 6px; color: #f59e0b; font-weight: 600; font-size: 11px; cursor: pointer;">상세내역</button>
+                <button style="flex: 1; padding: 8px 4px; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); border: none; border-radius: 6px; color: white; font-weight: 600; font-size: 11px; cursor: pointer;">승인</button>
+              </div>
+            </div>
+
+            <div style="background: white; border: 2px solid #f59e0b; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; min-height: 220px; display: flex; flex-direction: column;">
+              <div style="margin-bottom: 16px; flex: 1;">
+                <h3 style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">브랜드빌더</h3>
+                <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">9월 정산 현황</div>
+                <div style="margin-bottom: 8px;">
+                  <span style="font-size: 10px; padding: 3px 8px; border-radius: 4px; background: #dcfce7; color: #166534;">정산완료</span>
+                </div>
+                <div style="font-size: 12px; color: #475569; line-height: 1.4;">
+                  <div>총 매출: ₩3,200만원</div>
+                  <div>수수료: ₩320만원</div>
+                  <div>정산액: ₩2,880만원</div>
+                </div>
+              </div>
+              
+              <div style="margin-bottom: 16px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                  <span style="font-size: 11px; color: #64748b; font-weight: 600;">정산률</span>
+                  <span style="font-size: 11px; color: #f59e0b; font-weight: 700;">90%</span>
+                </div>
+                <div style="background: #f1f5f9; height: 6px; border-radius: 3px; overflow: hidden;">
+                  <div style="background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%); height: 100%; width: 90%;"></div>
+                </div>
+              </div>
+              
+              <div style="display: flex; gap: 8px;">
+                <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #f59e0b; border-radius: 6px; color: #f59e0b; font-weight: 600; font-size: 11px; cursor: pointer;">상세내역</button>
+                <button style="flex: 1; padding: 8px 4px; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); border: none; border-radius: 6px; color: white; font-weight: 600; font-size: 11px; cursor: pointer;">지급완료</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 매출 내역 콘텐츠 -->
+        <div class="content-area" id="revenue-content" style="display: none;">
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px;">
+            
+            <div style="background: white; border: 2px solid #06b6d4; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; min-height: 220px; display: flex; flex-direction: column;">
+              <div style="margin-bottom: 16px; flex: 1;">
+                <h3 style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">9월 총 매출</h3>
+                <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">2024년 9월 1일 ~ 9월 30일</div>
+                <div style="margin-bottom: 8px;">
+                  <span style="font-size: 10px; padding: 3px 8px; border-radius: 4px; background: #dcfce7; color: #166534;">목표달성</span>
+                </div>
+                <div style="font-size: 12px; color: #475569; line-height: 1.4;">
+                  <div>총 매출: ₩8,500만원</div>
+                  <div>목표: ₩8,000만원</div>
+                  <div>달성률: 106.25%</div>
+                </div>
+              </div>
+              
+              <div style="margin-bottom: 16px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                  <span style="font-size: 11px; color: #64748b; font-weight: 600;">목표 달성</span>
+                  <span style="font-size: 11px; color: #06b6d4; font-weight: 700;">106%</span>
+                </div>
+                <div style="background: #f1f5f9; height: 6px; border-radius: 3px; overflow: hidden;">
+                  <div style="background: linear-gradient(90deg, #06b6d4 0%, #0891b2 100%); height: 100%; width: 100%;"></div>
+                </div>
+              </div>
+              
+              <div style="display: flex; gap: 8px;">
+                <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #06b6d4; border-radius: 6px; color: #06b6d4; font-weight: 600; font-size: 11px; cursor: pointer;">상세보기</button>
+                <button style="flex: 1; padding: 8px 4px; background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%); border: none; border-radius: 6px; color: white; font-weight: 600; font-size: 11px; cursor: pointer;">보고서</button>
+              </div>
+            </div>
+
+            <div style="background: white; border: 2px solid #06b6d4; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; min-height: 220px; display: flex; flex-direction: column;">
+              <div style="margin-bottom: 16px; flex: 1;">
+                <h3 style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">분기별 성장률</h3>
+                <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">Q3 2024 vs Q2 2024</div>
+                <div style="margin-bottom: 8px;">
+                  <span style="font-size: 10px; padding: 3px 8px; border-radius: 4px; background: #dcfce7; color: #166534;">성장</span>
+                </div>
+                <div style="font-size: 12px; color: #475569; line-height: 1.4;">
+                  <div>Q3 매출: ₩24,500만원</div>
+                  <div>Q2 매출: ₩21,200만원</div>
+                  <div>성장률: +15.6%</div>
+                </div>
+              </div>
+              
+              <div style="margin-bottom: 16px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                  <span style="font-size: 11px; color: #64748b; font-weight: 600;">성장률</span>
+                  <span style="font-size: 11px; color: #06b6d4; font-weight: 700;">+15.6%</span>
+                </div>
+                <div style="background: #f1f5f9; height: 6px; border-radius: 3px; overflow: hidden;">
+                  <div style="background: linear-gradient(90deg, #06b6d4 0%, #0891b2 100%); height: 100%; width: 78%;"></div>
+                </div>
+              </div>
+              
+              <div style="display: flex; gap: 8px;">
+                <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #06b6d4; border-radius: 6px; color: #06b6d4; font-weight: 600; font-size: 11px; cursor: pointer;">차트보기</button>
+                <button style="flex: 1; padding: 8px 4px; background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%); border: none; border-radius: 6px; color: white; font-weight: 600; font-size: 11px; cursor: pointer;">분석</button>
+              </div>
+            </div>
+
+            <div style="background: white; border: 2px solid #06b6d4; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; min-height: 220px; display: flex; flex-direction: column;">
+              <div style="margin-bottom: 16px; flex: 1;">
+                <h3 style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">수수료 수익</h3>
+                <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">9월 플랫폼 수수료</div>
+                <div style="margin-bottom: 8px;">
+                  <span style="font-size: 10px; padding: 3px 8px; border-radius: 4px; background: #dbeafe; color: #1e40af;">수익</span>
+                </div>
+                <div style="font-size: 12px; color: #475569; line-height: 1.4;">
+                  <div>수수료 수익: ₩850만원</div>
+                  <div>수수료율: 평균 10%</div>
+                  <div>전월 대비: +8.2%</div>
+                </div>
+              </div>
+              
+              <div style="margin-bottom: 16px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                  <span style="font-size: 11px; color: #64748b; font-weight: 600;">수익률</span>
+                  <span style="font-size: 11px; color: #06b6d4; font-weight: 700;">10%</span>
+                </div>
+                <div style="background: #f1f5f9; height: 6px; border-radius: 3px; overflow: hidden;">
+                  <div style="background: linear-gradient(90deg, #06b6d4 0%, #0891b2 100%); height: 100%; width: 85%;"></div>
+                </div>
+              </div>
+              
+              <div style="display: flex; gap: 8px;">
+                <button style="flex: 1; padding: 8px 4px; background: #f8fafc; border: 1px solid #06b6d4; border-radius: 6px; color: #06b6d4; font-weight: 600; font-size: 11px; cursor: pointer;">세부내역</button>
+                <button style="flex: 1; padding: 8px 4px; background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%); border: none; border-radius: 6px; color: white; font-weight: 600; font-size: 11px; cursor: pointer;">정산</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
       </div>
     </div>
 
-    <script src="admin-dashboard.js"></script>
+    <style>
+      .menu-item.active {
+        background-color: #255ffe !important;
+        color: white !important;
+        font-weight: bold !important;
+      }
+    </style>
+
+    <script>
+      function menuClick(item, menuType) {
+        console.log('메뉴 클릭:', menuType);
+        
+        // 관리자 옵션, 고객지원, 정산 관리의 메뉴만 active 제거
+        var adminMenus = document.querySelectorAll('[onclick*="menuClick"]');
+        for (var i = 0; i < adminMenus.length; i++) {
+          adminMenus[i].classList.remove('active');
+        }
+        // 클릭한 메뉴에 active 추가
+        item.classList.add('active');
+        
+        // 페이지 제목과 내용 변경
+        var title = document.querySelector('.page-title');
+        var subtitle = document.querySelector('.page-subtitle');
+        
+        // 모든 콘텐츠 영역 숨기기
+        var contentAreas = document.querySelectorAll('.content-area');
+        for (var j = 0; j < contentAreas.length; j++) {
+          contentAreas[j].style.display = 'none';
+        }
+
+        switch(menuType) {
+          case 'approval':
+            title.textContent = '회원사 가입승인';
+            subtitle.textContent = '신청된 회원사들의 가입을 검토하고 승인 처리하세요';
+            document.getElementById('approval-content').style.display = 'block';
+            break;
+          case 'partner':
+            title.textContent = '파트너사 관리';
+            subtitle.textContent = '등록된 파트너사들을 관리하고 현황을 확인하세요';
+            document.getElementById('partner-content').style.display = 'block';
+            break;
+          case 'agency':
+            title.textContent = '대행사 관리';
+            subtitle.textContent = '등록된 대행사들을 관리하고 현황을 확인하세요';
+            document.getElementById('agency-content').style.display = 'block';
+            break;
+          case 'customer':
+            title.textContent = '고객사 관리';
+            subtitle.textContent = '등록된 고객사들을 관리하고 현황을 확인하세요';
+            document.getElementById('customer-content').style.display = 'block';
+            break;
+          case 'schedule':
+            title.textContent = '스케줄 관리';
+            subtitle.textContent = '캠페인 스케줄을 관리하고 일정을 확인하세요';
+            document.getElementById('schedule-content').style.display = 'block';
+            // 스케줄 관리 페이지 로드 시 기본적으로 고객사 스케줄 표시
+            showSchedule('customer');
+            break;
+          case 'support':
+            title.textContent = '1:1 문의 처리';
+            subtitle.textContent = '고객들의 문의사항을 처리하고 답변하세요';
+            document.getElementById('support-content').style.display = 'block';
+            break;
+          case 'settlement':
+            title.textContent = '파트너사 정산';
+            subtitle.textContent = '파트너사들의 정산 내역을 관리하세요';
+            document.getElementById('settlement-content').style.display = 'block';
+            break;
+          case 'revenue':
+            title.textContent = '매출 내역';
+            subtitle.textContent = '전체 매출 현황과 통계를 확인하세요';
+            document.getElementById('revenue-content').style.display = 'block';
+            break;
+        }
+      }
+
+      // 스케줄 필터 기능
+      function showSchedule(type) {
+        console.log('스케줄 필터:', type);
+        
+        // 필터 버튼 스타일 업데이트
+        var customerBtn = document.getElementById('customer-filter');
+        var partnerBtn = document.getElementById('partner-filter');
+        var agencyBtn = document.getElementById('agency-filter');
+        var calendarTitle = document.getElementById('calendar-title');
+        
+        // 모든 버튼 초기화
+        customerBtn.style.background = 'white';
+        customerBtn.style.border = '2px solid #255ffe';
+        customerBtn.style.color = '#255ffe';
+        
+        partnerBtn.style.background = 'white';
+        partnerBtn.style.border = '2px solid #10b981';
+        partnerBtn.style.color = '#10b981';
+        
+        agencyBtn.style.background = 'white';
+        agencyBtn.style.border = '2px solid #8b5cf6';
+        agencyBtn.style.color = '#8b5cf6';
+        
+        // 선택된 버튼 스타일링
+        if (type === 'customer') {
+          customerBtn.style.background = 'linear-gradient(135deg, #255ffe 0%, #1d4ed8 100%)';
+          customerBtn.style.border = 'none';
+          customerBtn.style.color = 'white';
+          calendarTitle.textContent = '고객사 스케줄';
+          updateCalendarEvents('customer');
+        } else if (type === 'partner') {
+          partnerBtn.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
+          partnerBtn.style.border = 'none';
+          partnerBtn.style.color = 'white';
+          calendarTitle.textContent = '파트너사 스케줄';
+          updateCalendarEvents('partner');
+        } else if (type === 'agency') {
+          agencyBtn.style.background = 'linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%)';
+          agencyBtn.style.border = 'none';
+          agencyBtn.style.color = 'white';
+          calendarTitle.textContent = '대행사 스케줄';
+          updateCalendarEvents('agency');
+        }
+      }
+
+      // 캘린더 이벤트 업데이트
+      function updateCalendarEvents(type) {
+        console.log('캘린더 이벤트 업데이트:', type);
+        
+        // 캘린더 바디 가져오기
+        var calendarBody = document.getElementById('calendar-body');
+        var events = getScheduleData(type);
+        
+        // 모든 캘린더 셀을 다시 그리기
+        calendarBody.innerHTML = generateCalendarHTML(events, type);
+      }
+
+      // 스케줄 데이터 가져오기
+      function getScheduleData(type) {
+        var schedules = {
+          customer: {
+            1: ['ABC 마케팅 미팅'],
+            3: ['디지털플러스 검토'],
+            5: ['스마트솔루션 론칭', '퓨처마케팅 상담', '신규 고객 미팅'],
+            9: ['이노베이션 승인'],
+            13: ['글로벌테크 재검토'],
+            15: ['퓨처마케팅 캠페인', '월간 리뷰', '계약 갱신', '결과 보고'],
+            20: ['분기 검토회의'],
+            25: ['고객사 정기회의', '성과 분석', '다음달 계획', '예산 검토', '추가 미팅'],
+            30: ['월말 정산']
+          },
+          partner: {
+            2: ['크리에이티브 파트너 미팅'],
+            7: ['미디어 플러스 정산', '월간 성과 리뷰'],
+            12: ['콘텐츠 메이커 승인'],
+            18: ['브랜드빌더 검토', '파트너십 회의', '계약 연장'],
+            25: ['파트너 정기회의'],
+            28: ['월말 보고서']
+          },
+          agency: {
+            4: ['토탈 마케팅 계획'],
+            10: ['디지털 에이전시 미팅', '전략 회의'],
+            16: ['크리에이티브 솔루션 검토'],
+            22: ['분기별 성과 리뷰', '대행사 평가', '내년 계획'],
+            29: ['대행사 정산']
+          }
+        };
+        
+        return schedules[type] || {};
+      }
+
+      // 캘린더 HTML 생성
+      function generateCalendarHTML(events, type) {
+        var colorClass = {
+          customer: '#dbeafe',
+          partner: '#dcfce7', 
+          agency: '#ede9fe'
+        };
+        
+        var textColor = {
+          customer: '#1e40af',
+          partner: '#166534',
+          agency: '#7c3aed'
+        };
+        
+        var html = '';
+        
+        // 9월 캘린더 생성 (1일부터 30일까지 + 다음달 5일까지)
+        for (var day = 1; day <= 35; day++) {
+          var isCurrentMonth = day <= 30;
+          var displayDay = isCurrentMonth ? day : day - 30;
+          var isToday = day === 11; // 11일을 오늘로 설정
+          var dayEvents = isCurrentMonth ? (events[day] || []) : [];
+          
+          var bgColor = 'white';
+          var dayColor = '#64748b';
+          
+          if (!isCurrentMonth) {
+            bgColor = '#f8fafc';
+            dayColor = '#94a3b8';
+          } else if (isToday) {
+            bgColor = '#fef3c7';
+            dayColor = '#92400e';
+          } else if (day % 7 === 1) {
+            dayColor = '#dc2626'; // 일요일
+          } else if (day % 7 === 0) {
+            dayColor = '#1d4ed8'; // 토요일
+          }
+          
+          var borderRight = (day % 7 !== 0) ? 'border-right: 1px solid #e2e8f0;' : '';
+          var borderBottom = (day <= 28) ? 'border-bottom: 1px solid #e2e8f0;' : '';
+          
+          html += '<div style="background: ' + bgColor + '; padding: 12px; min-height: 100px; ' + borderRight + borderBottom + '">';
+          html += '<div style="font-weight: 600; color: ' + dayColor + '; margin-bottom: 4px;">' + displayDay + '</div>';
+          
+          if (isToday) {
+            html += '<div style="font-size: 10px; padding: 2px 6px; background: ' + colorClass[type] + '; color: ' + textColor[type] + '; border-radius: 3px; margin-bottom: 2px; font-weight: 600;">오늘</div>';
+          }
+          
+          // 이벤트 추가 (최대 2개까지 표시, 나머지는 +N으로 표시)
+          var maxEvents = 2;
+          for (var i = 0; i < Math.min(dayEvents.length, maxEvents); i++) {
+            html += '<div style="font-size: 10px; padding: 2px 6px; background: ' + colorClass[type] + '; color: ' + textColor[type] + '; border-radius: 3px; margin-bottom: 2px;">' + dayEvents[i] + '</div>';
+          }
+          
+          // 추가 이벤트가 있으면 +N 표시
+          if (dayEvents.length > maxEvents) {
+            var remainingCount = dayEvents.length - maxEvents;
+            html += '<div style="font-size: 10px; padding: 2px 6px; background: ' + colorClass[type] + '; color: ' + textColor[type] + '; border-radius: 3px; margin-bottom: 2px; text-align: center; font-weight: 600;">+' + remainingCount + '</div>';
+          }
+          
+          html += '</div>';
+        }
+        
+        return html;
+      }
+
+      function logout() {
+        if (confirm('로그아웃하시겠습니까?')) {
+          window.location.href = 'troy-login.html';
+        }
+      }
+
+      // 페이지 로드 시 필터 버튼 이벤트 리스너 추가
+      document.addEventListener('DOMContentLoaded', function() {
+        // 스케줄 필터 버튼 이벤트
+        var customerFilter = document.getElementById('customer-filter');
+        var partnerFilter = document.getElementById('partner-filter');
+        var agencyFilter = document.getElementById('agency-filter');
+        
+        if (customerFilter) {
+          customerFilter.addEventListener('click', function() {
+            showSchedule('customer');
+          });
+        }
+        
+        if (partnerFilter) {
+          partnerFilter.addEventListener('click', function() {
+            showSchedule('partner');
+          });
+        }
+        
+        if (agencyFilter) {
+          agencyFilter.addEventListener('click', function() {
+            showSchedule('agency');
+          });
+        }
+      });
+    </script>
 
     <!-- 서비스 소개 모달 -->
     <div id="serviceModal" class="service-modal">

@@ -245,15 +245,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  // 메뉴 아이템 클릭
-  document.querySelectorAll(".menu-item").forEach((item) => {
-    item.addEventListener("click", function () {
-      document
-        .querySelectorAll(".menu-item")
-        .forEach((i) => i.classList.remove("active"));
-      this.classList.add("active");
-    });
-  });
+  // 메뉴 아이템 클릭 - HTML onclick과 충돌 방지를 위해 제거
 
   // 새 캠페인 등록 버튼
   document
