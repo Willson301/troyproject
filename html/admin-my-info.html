@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>관리자 - 나의 정보</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/agency-dashboard.css" />
+    <link rel="stylesheet" href="../css/my-info.css" />
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <div class="sidebar">
+        <div class="logo-section">
+          <div class="logo" onclick="goToHome()" style="cursor: pointer">
+            TROY
+          </div>
+          <div class="company-name">관리자</div>
+        </div>
+
+        <div class="menu-section">
+          <div
+            class="menu-item"
+            onclick="window.location.href='admin-dashboard.html'"
+          >
+            관리자 대시보드
+          </div>
+        </div>
+
+        <div class="menu-section">
+          <div class="menu-title">계정관리</div>
+          <div class="menu-item active">나의 정보</div>
+        </div>
+
+        <div
+          class="logout"
+          onclick="window.location.href='/'"
+          style="cursor: pointer"
+        >
+          로그아웃
+        </div>
+      </div>
+
+      <div class="main-content" style="padding: 32px">
+        <div class="header" style="margin-bottom: 24px">
+          <h1 class="page-title">관리자 계정 정보</h1>
+          <p class="page-subtitle">관리자 계정 정보를 확인하고 관리하세요</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px">
+          <div
+            style="
+              background: #fff;
+              border: 2px solid #255ffe;
+              border-radius: 16px;
+              padding: 24px;
+            "
+          >
+            <h2 style="margin: 0 0 16px 0; font-size: 18px; color: #255ffe">
+              기본 정보
+            </h2>
+            <div style="display: flex; flex-direction: column; gap: 12px">
+              <div style="display: flex; gap: 12px; align-items: center">
+                <span style="min-width: 110px; font-weight: 600; color: #374151"
+                  >이름</span
+                >
+                <input
+                  type="text"
+                  value="관리자"
+                  style="
+                    flex: 1;
+                    padding: 10px 12px;
+                    border: 2px solid #e2e8f0;
+                    border-radius: 8px;
+                  "
+                />
+              </div>
+              <div style="display: flex; gap: 12px; align-items: center">
+                <span style="min-width: 110px; font-weight: 600; color: #374151"
+                  >이메일</span
+                >
+                <input
+                  type="email"
+                  value="admin@troy.com"
+                  style="
+                    flex: 1;
+                    padding: 10px 12px;
+                    border: 2px solid #e2e8f0;
+                    border-radius: 8px;
+                  "
+                />
+              </div>
+              <div style="display: flex; gap: 12px; align-items: center">
+                <span style="min-width: 110px; font-weight: 600; color: #374151"
+                  >연락처</span
+                >
+                <input
+                  type="tel"
+                  value="010-0000-0000"
+                  style="
+                    flex: 1;
+                    padding: 10px 12px;
+                    border: 2px solid #e2e8f0;
+                    border-radius: 8px;
+                  "
+                />
+              </div>
+            </div>
+            <div style="margin-top: 16px; text-align: right">
+              <button
+                class="btn"
+                style="
+                  padding: 12px 16px;
+                  background: #255ffe;
+                  color: #fff;
+                  border: none;
+                  border-radius: 10px;
+                  font-weight: 600;
+                  cursor: pointer;
+                "
+              >
+                저장
+              </button>
+            </div>
+          </div>
+
+          <div
+            style="
+              background: #fff;
+              border: 2px solid #255ffe;
+              border-radius: 16px;
+              padding: 24px;
+            "
+          >
+            <h2 style="margin: 0 0 16px 0; font-size: 18px; color: #255ffe">
+              보안 설정
+            </h2>
+            <div style="display: flex; flex-direction: column; gap: 12px">
+              <div style="display: flex; gap: 12px; align-items: center">
+                <span style="min-width: 110px; font-weight: 600; color: #374151"
+                  >현재 비밀번호</span
+                >
+                <input
+                  type="password"
+                  placeholder="현재 비밀번호"
+                  style="
+                    flex: 1;
+                    padding: 10px 12px;
+                    border: 2px solid #e2e8f0;
+                    border-radius: 8px;
+                  "
+                />
+              </div>
+              <div style="display: flex; gap: 12px; align-items: center">
+                <span style="min-width: 110px; font-weight: 600; color: #374151"
+                  >새 비밀번호</span
+                >
+                <input
+                  type="password"
+                  placeholder="새 비밀번호"
+                  style="
+                    flex: 1;
+                    padding: 10px 12px;
+                    border: 2px solid #e2e8f0;
+                    border-radius: 8px;
+                  "
+                />
+              </div>
+              <div style="display: flex; gap: 12px; align-items: center">
+                <span style="min-width: 110px; font-weight: 600; color: #374151"
+                  >새 비밀번호 확인</span
+                >
+                <input
+                  type="password"
+                  placeholder="새 비밀번호 확인"
+                  style="
+                    flex: 1;
+                    padding: 10px 12px;
+                    border: 2px solid #e2e8f0;
+                    border-radius: 8px;
+                  "
+                />
+              </div>
+            </div>
+            <div style="margin-top: 16px; text-align: right">
+              <button
+                class="btn"
+                style="
+                  padding: 12px 16px;
+                  background: #255ffe;
+                  color: #fff;
+                  border: none;
+                  border-radius: 10px;
+                  font-weight: 600;
+                  cursor: pointer;
+                "
+              >
+                비밀번호 변경
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="../js/admin-my-info.js"></script>
+  </body>
+</html>

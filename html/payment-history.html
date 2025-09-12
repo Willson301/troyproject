@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>결제내역 - Troy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/agency-dashboard.css" />
+    <link rel="stylesheet" href="../css/payment-history.css" />
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <!-- 사이드바 -->
+      <div class="sidebar">
+        <div class="logo-section">
+          <div class="logo" onclick="goToHome()" style="cursor: pointer">
+            TROY
+          </div>
+          <div class="company-name">트로이 인터내셔널</div>
+        </div>
+
+        <div class="user-info">
+          <div class="user-name">대행사님</div>
+          <div class="user-role">대행사</div>
+        </div>
+
+        <div class="mini-deposit">
+          <div class="mini-deposit-amount">25</div>
+          <div class="mini-deposit-label">예치금잔액</div>
+          <button class="mini-deposit-btn">충전</button>
+        </div>
+
+        <button class="new-campaign-btn" onclick="showCampaignCreate()">
+          캠페인 생성
+        </button>
+
+        <div class="menu-section">
+          <div
+            class="menu-item"
+            onclick="window.location.href='notice-board.html'"
+          >
+            공지사항
+          </div>
+          <div class="menu-item" onclick="showServiceInfo()">서비스 소개</div>
+        </div>
+
+        <div class="menu-section">
+          <div class="menu-title">대행사 관리</div>
+          <div
+            class="menu-item"
+            onclick="window.location.href='agency-dashboard.html'"
+          >
+            캠페인 관리
+          </div>
+          <div
+            class="menu-item"
+            onclick="window.location.href='client-management-integrated.html'"
+          >
+            클라이언트 관리
+          </div>
+          <div
+            class="menu-item"
+            onclick="window.location.href='schedule-management.html'"
+          >
+            스케줄 관리
+          </div>
+        </div>
+
+        <div class="menu-section">
+          <div class="menu-title">고객지원</div>
+          <div
+            class="menu-item"
+            onclick="window.location.href='customer-support.html'"
+          >
+            1:1 문의
+          </div>
+        </div>
+
+        <div class="menu-section">
+          <div class="menu-title">계정관리</div>
+          <div class="menu-item active">결제내역</div>
+          <div class="menu-item" onclick="window.location.href='my-info.html'">
+            나의 정보
+          </div>
+        </div>
+
+        <div
+          class="logout"
+          onclick="window.location.href='/'"
+          style="cursor: pointer"
+        >
+          로그아웃
+        </div>
+      </div>
+
+      <!-- 메인 콘텐츠 -->
+      <div class="main-content">
+        <div class="header">
+          <h1 class="page-title">결제내역</h1>
+          <p class="page-subtitle">
+            캠페인 결제 내역과 예치금 사용 현황을 확인하세요
+          </p>
+        </div>
+
+        <!-- 통계 카드 -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number" id="total-payments">₩2,450,000</div>
+            <div class="stat-label">총 결제금액</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="total-campaigns">98</div>
+            <div class="stat-label">총 캠페인</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="current-balance">₩550,000</div>
+            <div class="stat-label">현재 예치금</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="this-month">₩850,000</div>
+            <div class="stat-label">이번 달 결제</div>
+          </div>
+        </div>
+
+        <!-- 검색 및 필터 섹션 -->
+        <div class="search-section">
+          <div class="search-controls">
+            <input
+              type="text"
+              class="search-input"
+              placeholder="캠페인명, 클라이언트명 검색..."
+              id="searchInput"
+            />
+            <select
+              class="search-input"
+              id="serviceFilter"
+              style="min-width: 150px"
+            >
+              <option value="all">전체 서비스</option>
+              <option value="review">쿠팡구매평</option>
+              <option value="photo">포토구매평</option>
+              <option value="experience">체험단</option>
+              <option value="content">콘텐츠제작</option>
+            </select>
+            <select
+              class="search-input"
+              id="statusFilter"
+              style="min-width: 120px"
+            >
+              <option value="all">전체 상태</option>
+              <option value="completed">완료</option>
+              <option value="progress">진행중</option>
+              <option value="cancelled">취소</option>
+            </select>
+            <button class="search-btn" onclick="applyFilters()">검색</button>
+            <button class="reset-btn" onclick="resetFilters()">초기화</button>
+            <button class="bulk-campaign-btn" onclick="exportPayments()">
+              내보내기
+            </button>
+          </div>
+          <div class="notice-box">
+            결제내역은 실시간으로 업데이트되며, 모든 거래는 안전하게 처리됩니다.
+          </div>
+        </div>
+
+        <!-- 결제내역 테이블 -->
+        <div class="campaign-list">
+          <div class="campaign-header">
+            <div>결제일</div>
+            <div>캠페인 정보</div>
+            <div>클라이언트</div>
+            <div>서비스</div>
+            <div>수량</div>
+            <div>단가</div>
+            <div>결제금액</div>
+            <div>상태</div>
+          </div>
+
+          <div class="campaign-item">
+            <div class="campaign-status">
+              <div style="font-weight: 600; color: #1e293b">2025-09-08</div>
+              <div style="font-size: 12px; color: #64748b">14:30</div>
+            </div>
+            <div class="campaign-info">
+              <h3>쿠팡 구매평 캠페인</h3>
+              <div class="campaign-id">AG202409081430A001</div>
+              <div class="campaign-tags">
+                <span class="tag pick">대행사 추천</span>
+              </div>
+            </div>
+            <div class="campaign-status">
+              <div>ABC 쇼핑몰</div>
+              <div style="font-size: 12px; color: #64748b">김대표</div>
+            </div>
+            <div class="campaign-status">
+              <span class="status-badge blue">쿠팡구매평</span>
+            </div>
+            <div class="campaign-status">
+              <div style="font-weight: 600; color: #1e293b">200개</div>
+              <div style="font-size: 12px; color: #64748b">목표 유입</div>
+            </div>
+            <div class="campaign-status">
+              <div style="font-weight: 600; color: #1e293b">₩2,500</div>
+              <div style="font-size: 12px; color: #64748b">개당 단가</div>
+            </div>
+            <div class="campaign-status">
+              <div style="font-weight: 700; color: #1e293b; font-size: 16px">
+                ₩500,000
+              </div>
+              <div style="font-size: 12px; color: #64748b">예치금 결제</div>
+            </div>
+            <div class="campaign-status">
+              <span class="status-badge orange">진행중</span>
+            </div>
+          </div>
+
+          <div class="campaign-item">
+            <div class="campaign-status">
+              <div style="font-weight: 600; color: #1e293b">2025-09-07</div>
+              <div style="font-size: 12px; color: #64748b">16:45</div>
+            </div>
+            <div class="campaign-info">
+              <h3>인스타그램 체험단</h3>
+              <div class="campaign-id">AG202409071645A002</div>
+              <div class="campaign-tags">
+                <span class="tag feature">고수익</span>
+              </div>
+            </div>
+            <div class="campaign-status">
+              <div>뷰티 브랜드</div>
+              <div style="font-size: 12px; color: #64748b">이매니저</div>
+            </div>
+            <div class="campaign-status">
+              <span class="status-badge orange">체험단</span>
+            </div>
+            <div class="campaign-status">
+              <div style="font-weight: 600; color: #1e293b">50개</div>
+              <div style="font-size: 12px; color: #64748b">목표 유입</div>
+            </div>
+            <div class="campaign-status">
+              <div style="font-weight: 600; color: #1e293b">₩3,000</div>
+              <div style="font-size: 12px; color: #64748b">개당 단가</div>
+            </div>
+            <div class="campaign-status">
+              <div style="font-weight: 700; color: #1e293b; font-size: 16px">
+                ₩150,000
+              </div>
+              <div style="font-size: 12px; color: #64748b">예치금 결제</div>
+            </div>
+            <div class="campaign-status">
+              <span class="status-badge green">완료</span>
+            </div>
+          </div>
+
+          <div class="campaign-item">
+            <div class="campaign-status">
+              <div style="font-weight: 600; color: #1e293b">2025-09-06</div>
+              <div style="font-size: 12px; color: #64748b">11:20</div>
+            </div>
+            <div class="campaign-info">
+              <h3>네이버 블로그 리뷰</h3>
+              <div class="campaign-id">AG202409061120A003</div>
+            </div>
+            <div class="campaign-status">
+              <div>홈데코 브랜드</div>
+              <div style="font-size: 12px; color: #64748b">박팀장</div>
+            </div>
+            <div class="campaign-status">
+              <span class="status-badge green">콘텐츠제작</span>
+            </div>
+            <div class="campaign-status">
+              <div style="font-weight: 600; color: #1e293b">30개</div>
+              <div style="font-size: 12px; color: #64748b">목표 유입</div>
+            </div>
+            <div class="campaign-status">
+              <div style="font-weight: 600; color: #1e293b">₩4,000</div>
+              <div style="font-size: 12px; color: #64748b">개당 단가</div>
+            </div>
+            <div class="campaign-status">
+              <div style="font-weight: 700; color: #1e293b; font-size: 16px">
+                ₩120,000
+              </div>
+              <div style="font-size: 12px; color: #64748b">예치금 결제</div>
+            </div>
+            <div class="campaign-status">
+              <span class="status-badge green">완료</span>
+            </div>
+          </div>
+
+          <div class="campaign-item">
+            <div class="campaign-status">
+              <div style="font-weight: 600; color: #1e293b">2025-09-05</div>
+              <div style="font-size: 12px; color: #64748b">09:15</div>
+            </div>
+            <div class="campaign-info">
+              <h3>대량 캠페인 등록</h3>
+              <div class="campaign-id">AG202409050915A004</div>
+              <div class="campaign-tags">
+                <span class="tag pick">대량등록</span>
+              </div>
+            </div>
+            <div class="campaign-status">
+              <div>패션 브랜드</div>
+              <div style="font-size: 12px; color: #64748b">최대표</div>
+            </div>
+            <div class="campaign-status">
+              <span class="status-badge blue">쿠팡구매평</span>
+            </div>
+            <div class="campaign-status">
+              <div style="font-weight: 600; color: #1e293b">500개</div>
+              <div style="font-size: 12px; color: #64748b">목표 유입</div>
+            </div>
+            <div class="campaign-status">
+              <div style="font-weight: 600; color: #1e293b">₩2,500</div>
+              <div style="font-size: 12px; color: #64748b">개당 단가</div>
+            </div>
+            <div class="campaign-status">
+              <div style="font-weight: 700; color: #1e293b; font-size: 16px">
+                ₩1,250,000
+              </div>
+              <div style="font-size: 12px; color: #64748b">예치금 결제</div>
+            </div>
+            <div class="campaign-status">
+              <span class="status-badge orange">진행중</span>
+            </div>
+          </div>
+
+          <div class="campaign-item">
+            <div class="campaign-status">
+              <div style="font-weight: 600; color: #1e293b">2025-09-04</div>
+              <div style="font-size: 12px; color: #64748b">15:30</div>
+            </div>
+            <div class="campaign-info">
+              <h3>포토구매평 캠페인</h3>
+              <div class="campaign-id">AG202409041530A005</div>
+            </div>
+            <div class="campaign-status">
+              <div>전자제품 쇼핑몰</div>
+              <div style="font-size: 12px; color: #64748b">정사장</div>
+            </div>
+            <div class="campaign-status">
+              <span class="status-badge blue">포토구매평</span>
+            </div>
+            <div class="campaign-status">
+              <div style="font-weight: 600; color: #1e293b">100개</div>
+              <div style="font-size: 12px; color: #64748b">목표 유입</div>
+            </div>
+            <div class="campaign-status">
+              <div style="font-weight: 600; color: #1e293b">₩3,500</div>
+              <div style="font-size: 12px; color: #64748b">개당 단가</div>
+            </div>
+            <div class="campaign-status">
+              <div style="font-weight: 700; color: #1e293b; font-size: 16px">
+                ₩350,000
+              </div>
+              <div style="font-size: 12px; color: #64748b">예치금 결제</div>
+            </div>
+            <div class="campaign-status">
+              <span class="status-badge green">완료</span>
+            </div>
+          </div>
+
+          <div class="campaign-item">
+            <div class="campaign-status">
+              <div style="font-weight: 600; color: #1e293b">2025-09-03</div>
+              <div style="font-size: 12px; color: #64748b">13:45</div>
+            </div>
+            <div class="campaign-info">
+              <h3>예치금 충전</h3>
+              <div class="campaign-id">DEPOSIT202409031345</div>
+              <div class="campaign-tags">
+                <span class="tag feature">충전</span>
+              </div>
+            </div>
+            <div class="campaign-status">
+              <div>-</div>
+              <div style="font-size: 12px; color: #64748b">예치금 충전</div>
+            </div>
+            <div class="campaign-status">
+              <span class="status-badge green">충전</span>
+            </div>
+            <div class="campaign-status">
+              <div style="font-weight: 600; color: #1e293b">-</div>
+              <div style="font-size: 12px; color: #64748b">-</div>
+            </div>
+            <div class="campaign-status">
+              <div style="font-weight: 600; color: #1e293b">-</div>
+              <div style="font-size: 12px; color: #64748b">-</div>
+            </div>
+            <div class="campaign-status">
+              <div style="font-weight: 700; color: #10b981; font-size: 16px">
+                +₩1,000,000
+              </div>
+              <div style="font-size: 12px; color: #10b981">계좌이체</div>
+            </div>
+            <div class="campaign-status">
+              <span class="status-badge green">완료</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 페이지네이션 -->
+        <div
+          class="pagination-section"
+          style="margin-top: 32px; text-align: center"
+        >
+          <div class="pagination">
+            <button class="page-btn" disabled>‹</button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn">4</button>
+            <button class="page-btn">5</button>
+            <button class="page-btn">›</button>
+          </div>
+          <div
+            class="pagination-info"
+            style="margin-top: 16px; color: #64748b; font-size: 14px"
+          >
+            총 98건의 결제내역 (1-10 / 98)
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 
+    채팅 상담 버튼
+    <div class="chat-button">
+      <div class="chat-icon">💬</div>
+      <div class="chat-text">채팅 상담</div>
+    </div>
+    -->
+
+    <script src="../js/payment-history.js"></script>
+  </body>
+</html>

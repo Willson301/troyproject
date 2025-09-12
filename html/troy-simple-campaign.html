@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Troy 대행사 - 간소화된 캠페인 시스템</title>
+    <link rel="stylesheet" href="../css/troy-simple-campaign.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-content">
+          <div class="logo">
+            <img src="../image/horse.png" alt="Troy" class="logo-img" />
+            <span class="logo-text">Troy 대행사센터</span>
+          </div>
+          <div class="user-info">
+            <span class="agency-name">대행사명</span>
+            <button class="logout-btn" onclick="window.location.href='/'">
+              로그아웃
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Agency Dashboard Section -->
+        <section id="agency-dashboard-section" class="section active">
+          <div class="section-header">
+            <h2>대행사 대시보드</h2>
+            <button id="add-client-btn" class="btn btn-primary">
+              + 새 클라이언트 추가
+            </button>
+          </div>
+
+          <!-- Overall Stats -->
+          <div class="dashboard-stats">
+            <div class="stat-card">
+              <div class="stat-number" id="total-campaigns">0</div>
+              <div class="stat-label">총 캠페인</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" id="active-campaigns">0</div>
+              <div class="stat-label">진행중</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" id="completed-campaigns">0</div>
+              <div class="stat-label">완료</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" id="total-reviews">0</div>
+              <div class="stat-label">총 구매평</div>
+            </div>
+          </div>
+
+          <!-- Client List with Combined View -->
+          <div class="client-dashboard-container">
+            <div class="client-list-section">
+              <h3>클라이언트 목록</h3>
+              <div id="client-dashboard-grid" class="client-dashboard-grid">
+                <!-- Client cards with campaigns will be dynamically inserted here -->
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Add Client Modal -->
+      <div id="add-client-modal" class="modal">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h3>새 클라이언트 추가</h3>
+            <button class="modal-close">&times;</button>
+          </div>
+          <div class="modal-body">
+            <form id="add-client-form">
+              <div class="form-group">
+                <label for="client-name-input">업체명</label>
+                <input type="text" id="client-name-input" required />
+              </div>
+              <div class="form-group">
+                <label for="client-business-name-input">사업자명</label>
+                <input
+                  type="text"
+                  id="client-business-name-input"
+                  required
+                  placeholder="대표자 또는 회사명"
+                />
+              </div>
+              <div class="form-group">
+                <label for="client-url-input">대표 URL</label>
+                <input type="url" id="client-url-input" required />
+              </div>
+              <div class="form-group">
+                <label for="client-business-input">사업자등록번호</label>
+                <input type="text" id="client-business-input" required />
+              </div>
+              <div class="form-actions">
+                <button type="button" class="btn btn-secondary modal-close">
+                  취소
+                </button>
+                <button type="submit" class="btn btn-primary">추가</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simple Campaign Modal -->
+      <div id="simple-campaign-modal" class="modal">
+        <div class="modal-content medium">
+          <div class="modal-header">
+            <h3>간편 캠페인 등록</h3>
+            <button class="modal-close">&times;</button>
+          </div>
+          <div class="modal-body">
+            <div class="simple-campaign-form">
+              <!-- URL Input Section -->
+              <div class="url-section">
+                <div class="form-group">
+                  <label for="campaign-url">쿠팡 상품 URL</label>
+                  <div class="url-input-wrapper">
+                    <input
+                      type="url"
+                      id="campaign-url"
+                      placeholder="https://www.coupang.com/vp/products/..."
+                      required
+                    />
+                    <button
+                      type="button"
+                      id="extract-product-btn"
+                      class="btn btn-outline btn-sm"
+                    >
+                      추출
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Product Info Section -->
+              <div
+                id="product-info-section"
+                class="product-info-section"
+                style="display: none"
+              >
+                <h4>상품 정보</h4>
+                <div class="product-card">
+                  <div class="product-image">
+                    <img id="product-image" src="" alt="상품 이미지" />
+                  </div>
+                  <div class="product-details">
+                    <div class="product-title" id="product-title">-</div>
+                    <div class="product-brand" id="product-brand">-</div>
+                    <div class="product-price" id="product-price">-</div>
+                  </div>
+                </div>
+
+                <!-- Campaign Settings -->
+                <div class="campaign-settings">
+                  <div class="form-group">
+                    <label>서비스 목록 (선택)</label>
+                    <div class="service-options">
+                      <label class="checkbox-label">
+                        <input type="checkbox" value="로켓배송구매평" checked />
+                        <span class="checkmark"></span>
+                        로켓배송구매평
+                      </label>
+                      <label class="checkbox-label">
+                        <input type="checkbox" value="포토구매평" />
+                        <span class="checkmark"></span>
+                        포토구매평
+                      </label>
+                      <label class="checkbox-label">
+                        <input type="checkbox" value="가구매평" />
+                        <span class="checkmark"></span>
+                        가구매평
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="target-traffic">목표 유입수</label>
+                    <input
+                      type="number"
+                      id="target-traffic"
+                      value="200"
+                      min="1"
+                      max="9999"
+                    />
+                    <span class="unit">개</span>
+                  </div>
+
+                  <!-- Price Calculation -->
+                  <div class="price-calculation">
+                    <div class="calc-row">
+                      <span>제품가격 × 유입수</span>
+                      <span id="product-cost">0원</span>
+                    </div>
+                    <div class="calc-row">
+                      <span>리뷰비용 (2,500원 × 유입수)</span>
+                      <span id="review-cost">500,000원</span>
+                    </div>
+                    <div class="calc-divider"></div>
+                    <div class="calc-row total">
+                      <span>총 캠페인 비용</span>
+                      <span id="total-cost">500,000원</span>
+                    </div>
+                  </div>
+
+                  <!-- Campaign Actions -->
+                  <div class="campaign-actions">
+                    <div class="deposit-info">
+                      <span
+                        >보유 예치금:
+                        <strong id="current-deposit">1,000,000원</strong></span
+                      >
+                      <span
+                        >결제 후 잔액:
+                        <strong id="remaining-deposit">500,000원</strong></span
+                      >
+                    </div>
+                    <div class="action-buttons">
+                      <button
+                        type="button"
+                        id="register-campaign-btn"
+                        class="btn btn-primary btn-block"
+                      >
+                        예치금으로 캠페인 등록
+                      </button>
+                      <button
+                        type="button"
+                        id="charge-deposit-btn"
+                        class="btn btn-warning btn-block"
+                        style="display: none"
+                      >
+                        예치금 충전하기
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading Overlay -->
+      <div id="loading-overlay" class="loading-overlay" style="display: none">
+        <div class="loading-content">
+          <div class="loading-spinner"></div>
+          <div class="loading-text">상품 정보를 가져오는 중...</div>
+        </div>
+      </div>
+    </div>
+
+    <script src="../js/troy-simple-campaign.js"></script>
+  </body>
+</html>

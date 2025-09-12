@@ -1,0 +1,140 @@
+<div class="main-content">
+  <div class="header">
+    <h1 class="page-title">대행사 관리</h1>
+    <p class="page-subtitle">등록된 대행사들을 관리하고 현황을 확인하세요</p>
+  </div>
+
+  <!-- 검색 섹션 -->
+  <div class="search-section">
+    <div class="search-controls">
+      <input
+        type="text"
+        placeholder="대행사명, ID로 검색..."
+        class="search-input"
+        id="search-input"
+      />
+      <button class="search-btn" id="search-btn">검색</button>
+      <button class="reset-btn" id="reset-btn">초기화</button>
+    </div>
+    <div class="notice-box">
+      대행사들의 고객사 관리 현황과 성과를 모니터링할 수 있습니다. 프리미엄
+      대행사의 우선 지원을 확인하세요.
+    </div>
+  </div>
+
+  <!-- 대행사 관리 콘텐츠 -->
+  <div class="content-area" id="agency-content">
+    <div class="agency-grid">
+      <div class="agency-card">
+        <div class="card-content">
+          <h3 class="agency-name">토탈 마케팅</h3>
+          <div class="agency-id">ID: AGEN2024001</div>
+          <div class="status-badge status-premium">프리미엄</div>
+          <div class="agency-info">
+            <div>대표: 김대행</div>
+            <div>연락처: 010-2222-3333</div>
+            <div>가입일: 2024-04-20</div>
+          </div>
+        </div>
+
+        <div class="client-section">
+          <div class="client-header">
+            <span class="client-label">관리 고객사</span>
+            <span class="client-count">12개</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 80%"></div>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button class="detail-btn" onclick="viewAgencyDetail('토탈 마케팅')">
+            상세
+          </button>
+          <button
+            class="client-btn"
+            onclick="showClientManagement('토탈 마케팅', 'AGEN2024001')"
+          >
+            클라이언트
+          </button>
+          <button class="manage-btn" onclick="manageAgency('토탈 마케팅')">
+            관리
+          </button>
+        </div>
+      </div>
+
+      <div class="agency-card">
+        <div class="card-content">
+          <h3 class="agency-name">디지털 에이전시</h3>
+          <div class="agency-id">ID: AGEN2024002</div>
+          <div class="status-badge status-standard">스탠다드</div>
+          <div class="agency-info">
+            <div>대표: 이대행</div>
+            <div>연락처: 010-4444-5555</div>
+            <div>가입일: 2024-06-01</div>
+          </div>
+        </div>
+
+        <div class="client-section">
+          <div class="client-header">
+            <span class="client-label">관리 고객사</span>
+            <span class="client-count">8개</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 53%"></div>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button
+            class="detail-btn"
+            onclick="viewAgencyDetail('디지털 에이전시')"
+          >
+            상세보기
+          </button>
+          <button class="manage-btn" onclick="manageAgency('디지털 에이전시')">
+            관리
+          </button>
+        </div>
+      </div>
+
+      <div class="agency-card">
+        <div class="card-content">
+          <h3 class="agency-name">크리에이티브 솔루션</h3>
+          <div class="agency-id">ID: AGEN2024003</div>
+          <div class="status-badge status-pending">신청중</div>
+          <div class="agency-info">
+            <div>대표: 박대행</div>
+            <div>연락처: 010-6666-7777</div>
+            <div>신청일: 2024-09-01</div>
+          </div>
+        </div>
+
+        <div class="client-section">
+          <div class="client-header">
+            <span class="client-label">승인 대기</span>
+            <span class="client-count pending">검토중</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill pending" style="width: 35%"></div>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button
+            class="approve-btn"
+            onclick="approveAgency('크리에이티브 솔루션')"
+          >
+            승인
+          </button>
+          <button
+            class="reject-btn"
+            onclick="rejectAgency('크리에이티브 솔루션')"
+          >
+            거절
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

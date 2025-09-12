@@ -1,0 +1,200 @@
+<div class="main-content">
+  <div class="header">
+    <h1 class="page-title">고객사 관리</h1>
+    <p class="page-subtitle">등록된 고객사들을 관리하고 현황을 확인하세요</p>
+  </div>
+
+  <!-- 검색 섹션 -->
+  <div class="search-section">
+    <div class="search-controls">
+      <input
+        type="text"
+        placeholder="고객사명, ID로 검색..."
+        class="search-input"
+        id="search-input"
+      />
+      <button class="search-btn" id="search-btn">검색</button>
+      <button class="reset-btn" id="reset-btn">초기화</button>
+    </div>
+    <div class="notice-box">
+      고객사들의 캠페인 진행 현황과 성과를 모니터링할 수 있습니다. 활성 고객사의
+      캠페인 성과를 확인하세요.
+    </div>
+  </div>
+
+  <!-- 고객사 관리 콘텐츠 -->
+  <div class="content-area" id="customer-content">
+    <div class="customer-grid">
+      <div class="customer-card">
+        <div class="card-content">
+          <h3 class="customer-name">ABC 마케팅</h3>
+          <div class="customer-id">ID: CUST2024001</div>
+          <div class="status-badge status-active">활성</div>
+          <div class="customer-info">
+            <div>대표: 김대표</div>
+            <div>연락처: 010-1234-5678</div>
+            <div>가입일: 2024-06-15</div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 16px">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              margin-bottom: 4px;
+            "
+          >
+            <span style="font-size: 11px; color: #64748b; font-weight: 600"
+              >캠페인 진행</span
+            >
+            <span style="font-size: 11px; color: #0ea5e9; font-weight: 700"
+              >15개</span
+            >
+          </div>
+          <div
+            style="
+              background: #f1f5f9;
+              height: 6px;
+              border-radius: 3px;
+              overflow: hidden;
+            "
+          >
+            <div
+              style="
+                background: linear-gradient(90deg, #0ea5e9 0%, #0284c7 100%);
+                height: 100%;
+                width: 50%;
+              "
+            ></div>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button class="detail-btn" onclick="viewCustomerDetail('ABC 마케팅')">
+            상세보기
+          </button>
+          <button class="manage-btn" onclick="manageCustomer('ABC 마케팅')">
+            관리
+          </button>
+        </div>
+      </div>
+
+      <div class="customer-card">
+        <div class="card-content">
+          <h3 class="customer-name">디지털 플러스</h3>
+          <div class="customer-id">ID: CUST2024002</div>
+          <div class="status-badge status-pending">승인대기</div>
+          <div class="customer-info">
+            <div>대표: 이대표</div>
+            <div>연락처: 010-9876-5432</div>
+            <div>신청일: 2024-09-08</div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 16px">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              margin-bottom: 4px;
+            "
+          >
+            <span style="font-size: 11px; color: #64748b; font-weight: 600"
+              >승인 대기중</span
+            >
+            <span style="font-size: 11px; color: #f59e0b; font-weight: 700"
+              >검토중</span
+            >
+          </div>
+          <div
+            style="
+              background: #f1f5f9;
+              height: 6px;
+              border-radius: 3px;
+              overflow: hidden;
+            "
+          >
+            <div
+              style="
+                background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%);
+                height: 100%;
+                width: 25%;
+              "
+            ></div>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button
+            class="approve-btn"
+            onclick="approveCustomer('디지털 플러스')"
+          >
+            승인
+          </button>
+          <button class="reject-btn" onclick="rejectCustomer('디지털 플러스')">
+            거절
+          </button>
+        </div>
+      </div>
+
+      <div class="customer-card">
+        <div class="card-content">
+          <h3 class="customer-name">스마트솔루션</h3>
+          <div class="customer-id">ID: CUST2024003</div>
+          <div class="status-badge status-active">활성</div>
+          <div class="customer-info">
+            <div>대표: 박대표</div>
+            <div>연락처: 010-5555-1234</div>
+            <div>가입일: 2024-07-20</div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 16px">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              margin-bottom: 4px;
+            "
+          >
+            <span style="font-size: 11px; color: #64748b; font-weight: 600"
+              >캠페인 진행</span
+            >
+            <span style="font-size: 11px; color: #0ea5e9; font-weight: 700"
+              >8개</span
+            >
+          </div>
+          <div
+            style="
+              background: #f1f5f9;
+              height: 6px;
+              border-radius: 3px;
+              overflow: hidden;
+            "
+          >
+            <div
+              style="
+                background: linear-gradient(90deg, #0ea5e9 0%, #0284c7 100%);
+                height: 100%;
+                width: 75%;
+              "
+            ></div>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button
+            class="detail-btn"
+            onclick="viewCustomerDetail('스마트솔루션')"
+          >
+            상세보기
+          </button>
+          <button class="manage-btn" onclick="manageCustomer('스마트솔루션')">
+            관리
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

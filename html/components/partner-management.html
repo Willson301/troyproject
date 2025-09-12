@@ -1,0 +1,172 @@
+<div class="main-content">
+  <div class="header">
+    <h1 class="page-title">파트너사 관리</h1>
+    <p class="page-subtitle">등록된 파트너사들을 관리하고 현황을 확인하세요</p>
+  </div>
+
+  <!-- 검색 섹션 -->
+  <div class="search-section">
+    <div class="search-controls">
+      <input
+        type="text"
+        placeholder="파트너사명, ID로 검색..."
+        class="search-input"
+        id="search-input"
+      />
+      <button class="search-btn" id="search-btn">검색</button>
+      <button class="reset-btn" id="reset-btn">초기화</button>
+    </div>
+    <div class="notice-box">
+      파트너사들의 매출 현황과 정산 내역을 관리할 수 있습니다. 활성 파트너사의
+      성과를 모니터링하세요.
+    </div>
+  </div>
+
+  <!-- 파트너사 관리 콘텐츠 -->
+  <div class="content-area" id="partner-content">
+    <div class="partner-grid">
+      <div class="partner-card">
+        <div class="card-content">
+          <h3 class="partner-name">크리에이티브 파트너</h3>
+          <div class="partner-id">ID: PART2024001</div>
+          <div class="status-badge status-active">활성</div>
+          <div class="partner-info">
+            <div>대표: 김파트너</div>
+            <div>연락처: 010-1111-2222</div>
+            <div>가입일: 2024-05-15</div>
+          </div>
+        </div>
+
+        <div class="revenue-section">
+          <div class="revenue-header">
+            <span class="revenue-label">월 매출</span>
+            <span class="revenue-amount">₩2,450만</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 92%"></div>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button
+            class="detail-btn"
+            onclick="viewPartnerDetail('크리에이티브 파트너')"
+          >
+            상세보기
+          </button>
+          <button
+            class="settlement-btn"
+            onclick="processSettlement('크리에이티브 파트너')"
+          >
+            정산
+          </button>
+        </div>
+      </div>
+
+      <div class="partner-card">
+        <div class="card-content">
+          <h3 class="partner-name">미디어 플러스</h3>
+          <div class="partner-id">ID: PART2024002</div>
+          <div class="status-badge status-active">활성</div>
+          <div class="partner-info">
+            <div>대표: 이파트너</div>
+            <div>연락처: 010-3333-4444</div>
+            <div>가입일: 2024-06-20</div>
+          </div>
+        </div>
+
+        <div class="revenue-section">
+          <div class="revenue-header">
+            <span class="revenue-label">월 매출</span>
+            <span class="revenue-amount">₩1,850만</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 74%"></div>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button
+            class="detail-btn"
+            onclick="viewPartnerDetail('미디어 플러스')"
+          >
+            상세보기
+          </button>
+          <button
+            class="settlement-btn"
+            onclick="processSettlement('미디어 플러스')"
+          >
+            정산
+          </button>
+        </div>
+      </div>
+
+      <div class="partner-card">
+        <div class="card-content">
+          <h3 class="partner-name">콘텐츠 메이커</h3>
+          <div class="partner-id">ID: PART2024003</div>
+          <div class="status-badge status-pending">검토중</div>
+          <div class="partner-info">
+            <div>대표: 박파트너</div>
+            <div>연락처: 010-5555-6666</div>
+            <div>신청일: 2024-09-05</div>
+          </div>
+        </div>
+
+        <div class="revenue-section">
+          <div class="revenue-header">
+            <span class="revenue-label">승인 대기</span>
+            <span class="revenue-amount pending">검토중</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill pending" style="width: 45%"></div>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button class="approve-btn" onclick="approvePartner('콘텐츠 메이커')">
+            승인
+          </button>
+          <button class="reject-btn" onclick="rejectPartner('콘텐츠 메이커')">
+            거절
+          </button>
+        </div>
+      </div>
+
+      <div class="partner-card">
+        <div class="card-content">
+          <h3 class="partner-name">브랜드빌더</h3>
+          <div class="partner-id">ID: PART2024004</div>
+          <div class="status-badge status-active">활성</div>
+          <div class="partner-info">
+            <div>대표: 최파트너</div>
+            <div>연락처: 010-7777-8888</div>
+            <div>가입일: 2024-07-10</div>
+          </div>
+        </div>
+
+        <div class="revenue-section">
+          <div class="revenue-header">
+            <span class="revenue-label">월 매출</span>
+            <span class="revenue-amount">₩3,200만</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 98%"></div>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button class="detail-btn" onclick="viewPartnerDetail('브랜드빌더')">
+            상세보기
+          </button>
+          <button
+            class="settlement-btn"
+            onclick="processSettlement('브랜드빌더')"
+          >
+            정산
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

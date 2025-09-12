@@ -1,0 +1,470 @@
+<div class="main-content">
+  <!-- 헤더 섹션 -->
+  <div style="margin-bottom: 32px">
+    <h1
+      style="
+        color: #1e293b;
+        font-size: 32px;
+        font-weight: 700;
+        margin: 0 0 8px 0;
+      "
+    >
+      파트너사 정산
+    </h1>
+    <p style="color: #6b7280; font-size: 16px; margin: 0">
+      파트너사 정산 및 현황
+    </p>
+  </div>
+
+  <div
+    style="
+      background: white;
+      border-radius: 8px;
+      padding: 24px;
+      margin-top: 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    "
+  >
+    <div style="margin-bottom: 24px">
+      <h2
+        style="
+          color: #374151;
+          font-size: 20px;
+          font-weight: 600;
+          margin: 0 0 8px 0;
+        "
+      >
+        파트너 리베이트 정산
+      </h2>
+      <p style="color: #9ca3af; font-size: 14px; margin: 0">
+        초대코드로 가입한 회원의 구매평 건수 기반 정산 (건당 ₩300)
+      </p>
+    </div>
+
+    <!-- 정산 요약 -->
+    <div
+      style="
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin-bottom: 32px;
+      "
+    >
+      <div
+        style="
+          background: #f9fafb;
+          padding: 16px;
+          border-radius: 8px;
+          border: 1px solid #e5e7eb;
+        "
+      >
+        <div style="color: #6b7280; font-size: 12px; margin-bottom: 4px">
+          총 파트너
+        </div>
+        <div style="color: #374151; font-size: 24px; font-weight: 600">4개</div>
+      </div>
+      <div
+        style="
+          background: #f9fafb;
+          padding: 16px;
+          border-radius: 8px;
+          border: 1px solid #e5e7eb;
+        "
+      >
+        <div style="color: #6b7280; font-size: 12px; margin-bottom: 4px">
+          이번 달 구매평
+        </div>
+        <div style="color: #374151; font-size: 24px; font-weight: 600">
+          847건
+        </div>
+      </div>
+      <div
+        style="
+          background: #f9fafb;
+          padding: 16px;
+          border-radius: 8px;
+          border: 1px solid #e5e7eb;
+        "
+      >
+        <div style="color: #6b7280; font-size: 12px; margin-bottom: 4px">
+          총 리베이트
+        </div>
+        <div style="color: #374151; font-size: 24px; font-weight: 600">
+          ₩254,100
+        </div>
+      </div>
+      <div
+        style="
+          background: #f9fafb;
+          padding: 16px;
+          border-radius: 8px;
+          border: 1px solid #e5e7eb;
+        "
+      >
+        <div style="color: #6b7280; font-size: 12px; margin-bottom: 4px">
+          지급 대기
+        </div>
+        <div style="color: #f59e0b; font-size: 24px; font-weight: 600">
+          ₩96,600
+        </div>
+      </div>
+    </div>
+
+    <!-- 파트너별 정산 내역 -->
+    <div style="display: flex; flex-direction: column; gap: 16px">
+      <!-- 크리에이티브 파트너 -->
+      <div
+        class="partner-card"
+        style="
+          background: white;
+          border: 1px solid #e5e7eb;
+          border-radius: 8px;
+          padding: 20px;
+          cursor: pointer;
+          transition: all 0.2s ease;
+        "
+        onclick="showPartnerClients('creative', '크리에이티브 파트너')"
+      >
+        <div
+          style="
+            display: flex;
+            justify-content: between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+          "
+        >
+          <div>
+            <div
+              style="
+                color: #374151;
+                font-weight: 600;
+                font-size: 16px;
+                margin-bottom: 4px;
+              "
+            >
+              크리에이티브 파트너
+            </div>
+            <div style="color: #9ca3af; font-size: 12px; margin-bottom: 8px">
+              초대코드: CREAT2024 • 9월 정산
+            </div>
+            <div
+              style="
+                display: inline-block;
+                padding: 3px 8px;
+                background: #d1e7dd;
+                color: #0f5132;
+                border-radius: 12px;
+                font-size: 10px;
+                font-weight: 500;
+              "
+            >
+              정산완료
+            </div>
+          </div>
+          <div style="text-align: right">
+            <div style="color: #374151; font-weight: 600; font-size: 18px">
+              ₩72,300
+            </div>
+            <div style="color: #9ca3af; font-size: 11px">241건 × ₩300</div>
+          </div>
+        </div>
+        <div
+          style="
+            background: #f9fafb;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+          "
+        >
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(3, 1fr);
+              gap: 16px;
+              font-size: 12px;
+            "
+          >
+            <div>
+              <div style="color: #6b7280; margin-bottom: 4px">초대 회원</div>
+              <div style="color: #374151; font-weight: 500">15명</div>
+            </div>
+            <div>
+              <div style="color: #6b7280; margin-bottom: 4px">구매평 완료</div>
+              <div style="color: #374151; font-weight: 500">241건</div>
+            </div>
+            <div>
+              <div style="color: #6b7280; margin-bottom: 4px">평균 활동률</div>
+              <div style="color: #374151; font-weight: 500">16.1건/회원</div>
+            </div>
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px; justify-content: flex-end">
+          <button
+            onclick="viewSettlementDetail('creative')"
+            style="
+              padding: 6px 12px;
+              background: #f9fafb;
+              border: 1px solid #d1d5db;
+              border-radius: 4px;
+              color: #6b7280;
+              font-size: 11px;
+              cursor: pointer;
+            "
+          >
+            상세 내역
+          </button>
+          <button
+            onclick="markSettlementComplete('creative')"
+            style="
+              padding: 6px 12px;
+              background: #6b7280;
+              border: none;
+              border-radius: 4px;
+              color: white;
+              font-size: 11px;
+              cursor: pointer;
+            "
+          >
+            지급완료
+          </button>
+        </div>
+      </div>
+
+      <!-- 미디어 플러스 -->
+      <div
+        class="partner-card"
+        style="
+          background: white;
+          border: 1px solid #e5e7eb;
+          border-radius: 8px;
+          padding: 20px;
+          cursor: pointer;
+          transition: all 0.2s ease;
+        "
+        onclick="showPartnerClients('media', '미디어 플러스')"
+      >
+        <div
+          style="
+            display: flex;
+            justify-content: between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+          "
+        >
+          <div>
+            <div
+              style="
+                color: #374151;
+                font-weight: 600;
+                font-size: 16px;
+                margin-bottom: 4px;
+              "
+            >
+              미디어 플러스
+            </div>
+            <div style="color: #9ca3af; font-size: 12px; margin-bottom: 8px">
+              초대코드: MEDIA2024 • 9월 정산
+            </div>
+            <div
+              style="
+                display: inline-block;
+                padding: 3px 8px;
+                background: #fef3c7;
+                color: #92400e;
+                border-radius: 12px;
+                font-size: 10px;
+                font-weight: 500;
+              "
+            >
+              정산대기
+            </div>
+          </div>
+          <div style="text-align: right">
+            <div style="color: #374151; font-weight: 600; font-size: 18px">
+              ₩96,600
+            </div>
+            <div style="color: #9ca3af; font-size: 11px">322건 × ₩300</div>
+          </div>
+        </div>
+        <div
+          style="
+            background: #f9fafb;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+          "
+        >
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(3, 1fr);
+              gap: 16px;
+              font-size: 12px;
+            "
+          >
+            <div>
+              <div style="color: #6b7280; margin-bottom: 4px">초대 회원</div>
+              <div style="color: #374151; font-weight: 500">28명</div>
+            </div>
+            <div>
+              <div style="color: #6b7280; margin-bottom: 4px">구매평 완료</div>
+              <div style="color: #374151; font-weight: 500">322건</div>
+            </div>
+            <div>
+              <div style="color: #6b7280; margin-bottom: 4px">평균 활동률</div>
+              <div style="color: #374151; font-weight: 500">11.5건/회원</div>
+            </div>
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px; justify-content: flex-end">
+          <button
+            onclick="viewSettlementDetail('media')"
+            style="
+              padding: 6px 12px;
+              background: #f9fafb;
+              border: 1px solid #d1d5db;
+              border-radius: 4px;
+              color: #6b7280;
+              font-size: 11px;
+              cursor: pointer;
+            "
+          >
+            상세 내역
+          </button>
+          <button
+            onclick="approveSettlement('media')"
+            style="
+              padding: 6px 12px;
+              background: #f59e0b;
+              border: none;
+              border-radius: 4px;
+              color: white;
+              font-size: 11px;
+              cursor: pointer;
+            "
+          >
+            승인 후 지급
+          </button>
+        </div>
+      </div>
+
+      <!-- 콘텐츠 메이커 -->
+      <div
+        class="partner-card"
+        style="
+          background: white;
+          border: 1px solid #e5e7eb;
+          border-radius: 8px;
+          padding: 20px;
+          cursor: pointer;
+          transition: all 0.2s ease;
+        "
+        onclick="showPartnerClients('content', '콘텐츠 메이커')"
+      >
+        <div
+          style="
+            display: flex;
+            justify-content: between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+          "
+        >
+          <div>
+            <div
+              style="
+                color: #374151;
+                font-weight: 600;
+                font-size: 16px;
+                margin-bottom: 4px;
+              "
+            >
+              콘텐츠 메이커
+            </div>
+            <div style="color: #9ca3af; font-size: 12px; margin-bottom: 8px">
+              초대코드: CONTE2024 • 9월 정산
+            </div>
+            <div
+              style="
+                display: inline-block;
+                padding: 3px 8px;
+                background: #d1e7dd;
+                color: #0f5132;
+                border-radius: 12px;
+                font-size: 10px;
+                font-weight: 500;
+              "
+            >
+              정산완료
+            </div>
+          </div>
+          <div style="text-align: right">
+            <div style="color: #374151; font-weight: 600; font-size: 18px">
+              ₩85,200
+            </div>
+            <div style="color: #9ca3af; font-size: 11px">284건 × ₩300</div>
+          </div>
+        </div>
+        <div
+          style="
+            background: #f9fafb;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+          "
+        >
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(3, 1fr);
+              gap: 16px;
+              font-size: 12px;
+            "
+          >
+            <div>
+              <div style="color: #6b7280; margin-bottom: 4px">초대 회원</div>
+              <div style="color: #374151; font-weight: 500">19명</div>
+            </div>
+            <div>
+              <div style="color: #6b7280; margin-bottom: 4px">구매평 완료</div>
+              <div style="color: #374151; font-weight: 500">284건</div>
+            </div>
+            <div>
+              <div style="color: #6b7280; margin-bottom: 4px">평균 활동률</div>
+              <div style="color: #374151; font-weight: 500">14.9건/회원</div>
+            </div>
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px; justify-content: flex-end">
+          <button
+            onclick="viewSettlementDetail('content')"
+            style="
+              padding: 6px 12px;
+              background: #f9fafb;
+              border: 1px solid #d1d5db;
+              border-radius: 4px;
+              color: #6b7280;
+              font-size: 11px;
+              cursor: pointer;
+            "
+          >
+            상세 내역
+          </button>
+          <button
+            onclick="markSettlementComplete('content')"
+            style="
+              padding: 6px 12px;
+              background: #6b7280;
+              border: none;
+              border-radius: 4px;
+              color: white;
+              font-size: 11px;
+              cursor: pointer;
+            "
+          >
+            지급완료
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
