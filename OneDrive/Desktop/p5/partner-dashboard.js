@@ -34,7 +34,7 @@ function showMainContent() {
 }
 
 // 서비스 탭 전환
-function switchService(serviceName) {
+function switchService(serviceName, event) {
     // 탭 활성화 상태 변경
     document.querySelectorAll(".service-tab").forEach((tab) => {
         tab.classList.remove("active");
