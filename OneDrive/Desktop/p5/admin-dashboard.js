@@ -264,3 +264,315 @@ function logout() {
     window.location.href = "troy-login.html";
   }
 }
+
+// 클라이언트 관리 네비게이션 함수들
+function showClientManagement(agencyName, agencyId) {
+  // 대행사 관리 콘텐츠 숨기기
+  document.getElementById("agency-management-content").style.display = "none";
+  
+  // 클라이언트 관리 콘텐츠 표시
+  document.getElementById("client-management-content").style.display = "block";
+  
+  // 페이지 제목 업데이트
+  document.querySelector(".page-title").textContent = `${agencyName} - 클라이언트 관리`;
+  document.querySelector(".page-subtitle").textContent = "등록된 클라이언트를 관리하고 각 클라이언트의 캠페인을 확인하세요";
+}
+
+function showClientCampaigns(clientName, clientId) {
+  // 클라이언트 관리 콘텐츠 숨기기
+  document.getElementById("client-management-content").style.display = "none";
+  
+  // 클라이언트 캠페인 콘텐츠 표시
+  document.getElementById("client-campaigns-content").style.display = "block";
+  
+  // 페이지 제목 업데이트
+  document.querySelector(".page-title").textContent = `${clientName} - 캠페인 관리`;
+  document.querySelector(".page-subtitle").textContent = "클라이언트의 캠페인을 확인하고 관리하세요";
+  
+  // 클라이언트별 캠페인 필터링
+  filterClientCampaigns(clientId);
+}
+
+function goBackToAgency() {
+  // 모든 하위 콘텐츠 숨기기
+  document.getElementById("client-management-content").style.display = "none";
+  document.getElementById("client-campaigns-content").style.display = "none";
+  
+  // 대행사 관리 콘텐츠 표시
+  document.getElementById("agency-management-content").style.display = "block";
+  
+  // 페이지 제목 복원
+  document.querySelector(".page-title").textContent = "관리자 대시보드";
+  document.querySelector(".page-subtitle").textContent = "캠페인 현황을 한눈에 확인하고 관리하세요";
+}
+
+function goBackToClientManagement() {
+  // 클라이언트 캠페인 콘텐츠 숨기기
+  document.getElementById("client-campaigns-content").style.display = "none";
+  
+  // 클라이언트 관리 콘텐츠 표시
+  document.getElementById("client-management-content").style.display = "block";
+  
+  // 이전 제목으로 복원 (현재 대행사 이름 유지)
+  const currentTitle = document.querySelector(".page-title").textContent;
+  const agencyName = currentTitle.split(" - ")[0];
+  document.querySelector(".page-title").textContent = `${agencyName} - 클라이언트 관리`;
+  document.querySelector(".page-subtitle").textContent = "등록된 클라이언트를 관리하고 각 클라이언트의 캠페인을 확인하세요";
+}
+
+// 클라이언트별 캠페인 필터링 함수
+function filterClientCampaigns(clientId) {
+  const campaigns = document.querySelectorAll("#client-campaigns-content .campaign-item");
+  
+  campaigns.forEach(campaign => {
+    const campaignClientId = campaign.getAttribute("data-client-id");
+    if (campaignClientId === clientId) {
+      campaign.style.display = "block";
+    } else {
+      campaign.style.display = "none";
+    }
+  });
+}
+
+// 결제 관련 네비게이션 함수들
+function showCampaignApproval() {
+  // 모든 콘텐츠 숨기기
+  hideAllContent();
+  
+  // 캠페인 승인/반려 콘텐츠 표시
+  document.getElementById("campaign-approval-content").style.display = "block";
+  
+  // 페이지 제목 업데이트
+  document.querySelector(".page-title").textContent = "캠페인 승인/반려";
+  document.querySelector(".page-subtitle").textContent = "제출된 캠페인을 검토하고 승인 또는 반려 처리하세요";
+  
+  // 메뉴 활성화 상태 업데이트
+  updateMenuActiveState('campaign-approval');
+}
+
+function showPaymentHistory() {
+  // 모든 콘텐츠 숨기기
+  hideAllContent();
+  
+  // 결제내역 콘텐츠 표시
+  document.getElementById("payment-history-content").style.display = "block";
+  
+  // 페이지 제목 업데이트
+  document.querySelector(".page-title").textContent = "통합 결제내역";
+  document.querySelector(".page-subtitle").textContent = "모든 결제 및 정산 내역을 한 곳에서 관리하세요";
+  
+  // 메뉴 활성화 상태 업데이트
+  updateMenuActiveState('payment-history');
+}
+
+function showCompletionManagement() {
+  // 모든 콘텐츠 숨기기
+  hideAllContent();
+  
+  // 완료마감 관리 콘텐츠 표시
+  document.getElementById("completion-management-content").style.display = "block";
+  
+  // 페이지 제목 업데이트
+  document.querySelector(".page-title").textContent = "완료마감 관리";
+  document.querySelector(".page-subtitle").textContent = "캠페인 완료 처리 및 정산 마감 관리";
+  
+  // 메뉴 활성화 상태 업데이트
+  updateMenuActiveState('completion-management');
+}
+
+function goBackToMain() {
+  // 모든 콘텐츠 숨기기
+  hideAllContent();
+  
+  // 메인 콘텐츠들 표시
+  const statsGrid = document.querySelector(".stats-grid");
+  const searchSection = document.querySelector(".search-section");
+  const campaignList = document.querySelector(".campaign-list");
+  
+  if (statsGrid) statsGrid.style.display = "grid";
+  if (searchSection) searchSection.style.display = "block";
+  if (campaignList) campaignList.style.display = "block";
+  
+  // 대행사 관리 콘텐츠 표시
+  const agencyContent = document.getElementById("agency-management-content");
+  if (agencyContent) agencyContent.style.display = "block";
+  
+  // 페이지 제목 복원
+  document.querySelector(".page-title").textContent = "관리자 대시보드";
+  document.querySelector(".page-subtitle").textContent = "캠페인 현황을 한눈에 확인하고 관리하세요";
+  
+  // 메뉴 활성화 상태 초기화
+  updateMenuActiveState('main');
+}
+
+function hideAllContent() {
+  // 모든 content-area 숨기기
+  const contentAreas = document.querySelectorAll(".content-area");
+  contentAreas.forEach(area => {
+    area.style.display = "none";
+  });
+  
+  // 메인 콘텐츠들 숨기기
+  const statsGrid = document.querySelector(".stats-grid");
+  const searchSection = document.querySelector(".search-section");
+  const campaignList = document.querySelector(".campaign-list");
+  
+  if (statsGrid) statsGrid.style.display = "none";
+  if (searchSection) searchSection.style.display = "none";
+  if (campaignList) campaignList.style.display = "none";
+}
+
+function updateMenuActiveState(activeSection) {
+  // 모든 메뉴 아이템 비활성화
+  document.querySelectorAll(".menu-item").forEach(item => {
+    item.classList.remove("active");
+  });
+  
+  // 해당 섹션의 메뉴 아이템 활성화
+  // 필요 시 구현
+}
+
+// 파트너 고객 상세 네비게이션 함수들
+function showPartnerClients(partnerId, partnerName) {
+  // 모든 콘텐츠 숨기기
+  hideAllContent();
+  
+  // 파트너 고객 상세 콘텐츠 표시
+  document.getElementById("partner-clients-content").style.display = "block";
+  
+  // 페이지 제목 업데이트
+  document.querySelector(".page-title").textContent = `${partnerName} - 고객 상세`;
+  document.querySelector(".page-subtitle").textContent = "해당 파트너의 초대코드로 가입한 고객들과 완료된 캠페인을 확인하세요";
+  
+  // 파트너 고객 상세 제목 업데이트
+  document.getElementById("partner-clients-title").textContent = `${partnerName} - 고객 상세`;
+  
+  // 파트너별 데이터 로드
+  loadPartnerClientData(partnerId);
+}
+
+function goBackToPartnerSettlement() {
+  // 파트너 고객 상세 콘텐츠 숨기기
+  document.getElementById("partner-clients-content").style.display = "none";
+  
+  // 파트너사 정산 콘텐츠 표시
+  document.getElementById("settlement-content").style.display = "block";
+  
+  // 페이지 제목 복원
+  document.querySelector(".page-title").textContent = "관리자 대시보드";
+  document.querySelector(".page-subtitle").textContent = "캠페인 현황을 한눈에 확인하고 관리하세요";
+}
+
+// 파트너별 고객 데이터 로드 함수
+function loadPartnerClientData(partnerId) {
+  // 파트너별로 다른 데이터를 표시
+  const partnerData = {
+    'creative': {
+      summary: {
+        total: '15명',
+        active: '12명',
+        campaigns: '89개',
+        reviews: '241건'
+      }
+    },
+    'media': {
+      summary: {
+        total: '28명',
+        active: '24명',
+        campaigns: '156개',
+        reviews: '322건'
+      }
+    },
+    'content': {
+      summary: {
+        total: '19명',
+        active: '16명',
+        campaigns: '121개',
+        reviews: '284건'
+      }
+    }
+  };
+  
+  const data = partnerData[partnerId];
+  if (data) {
+    // 요약 통계 업데이트
+    document.getElementById("client-summary-total").textContent = data.summary.total;
+    document.getElementById("client-summary-active").textContent = data.summary.active;
+    document.getElementById("client-summary-campaigns").textContent = data.summary.campaigns;
+    document.getElementById("client-summary-reviews").textContent = data.summary.reviews;
+  }
+}
+
+// 고객 캠페인 상세 내역 네비게이션 함수들
+function showClientCampaignDetails(clientId, clientName, clientEmail) {
+  // 모든 콘텐츠 숨기기
+  hideAllContent();
+  
+  // 고객 캠페인 상세 내역 콘텐츠 표시
+  document.getElementById("client-campaign-details-content").style.display = "block";
+  
+  // 페이지 제목 업데이트
+  document.querySelector(".page-title").textContent = `${clientName} - 캠페인 상세`;
+  document.querySelector(".page-subtitle").textContent = "고객이 참여한 모든 캠페인과 구매평 작성 현황을 확인하세요";
+  
+  // 고객 상세 제목 업데이트
+  document.getElementById("client-campaign-title").textContent = `${clientName} - 캠페인 상세 내역`;
+  
+  // 고객별 데이터 로드
+  loadClientCampaignData(clientId, clientName, clientEmail);
+}
+
+function goBackToPartnerClients() {
+  // 고객 캠페인 상세 내역 콘텐츠 숨기기
+  document.getElementById("client-campaign-details-content").style.display = "none";
+  
+  // 파트너 고객 상세 콘텐츠 표시
+  document.getElementById("partner-clients-content").style.display = "block";
+  
+  // 페이지 제목 복원 (현재 파트너 이름 유지)
+  const currentTitle = document.querySelector(".page-title").textContent;
+  if (currentTitle.includes(" - 캠페인 상세")) {
+    const partnerName = currentTitle.split(" - 캠페인 상세")[0];
+    document.querySelector(".page-title").textContent = `${partnerName} - 고객 상세`;
+    document.querySelector(".page-subtitle").textContent = "해당 파트너의 초대코드로 가입한 고객들과 완료된 캠페인을 확인하세요";
+  }
+}
+
+// 고객별 캠페인 데이터 로드 함수
+function loadClientCampaignData(clientId, clientName, clientEmail) {
+  // 고객별로 다른 데이터를 표시
+  const clientData = {
+    'client1': {
+      joinDate: '2024.07.15',
+      campaigns: '12개',
+      reviews: '33건',
+      rating: '4.8점',
+      amount: '₩9,900'
+    },
+    'client2': {
+      joinDate: '2024.06.28',
+      campaigns: '18개',
+      reviews: '42건',
+      rating: '4.9점',
+      amount: '₩12,600'
+    },
+    'client3': {
+      joinDate: '2024.08.03',
+      campaigns: '7개',
+      reviews: '14건',
+      rating: '4.6점',
+      amount: '₩4,200'
+    }
+  };
+  
+  const data = clientData[clientId];
+  if (data) {
+    // 고객 요약 정보 업데이트
+    document.getElementById("client-detail-joindate").textContent = data.joinDate;
+    document.getElementById("client-detail-campaigns").textContent = data.campaigns;
+    document.getElementById("client-detail-reviews").textContent = data.reviews;
+    document.getElementById("client-detail-rating").textContent = data.rating;
+    document.getElementById("client-detail-amount").textContent = data.amount;
+  }
+}
+
