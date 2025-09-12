@@ -43,7 +43,7 @@
 
         <div class="menu-section">
           <div class="menu-item" onclick="window.location.href='admin-notice-board.html'">공지사항 관리</div>
-          <div class="menu-item" onclick="showServiceInfo()">서비스 소개</div>
+          <div class="menu-item" onclick="menuClick(this, 'service')" style="cursor:pointer;">서비스 소개</div>
         </div>
 
 
@@ -254,6 +254,141 @@
                 <button style="flex: 1; padding: 8px 4px; background: linear-gradient(135deg, #255ffe 0%, #1d4ed8 100%); border: none; border-radius: 6px; color: white; font-weight: 600; font-size: 11px; cursor: pointer;">관리</button>
               </div>
             </div>
+          </div>
+        </div>
+
+        <!-- 서비스 소개 콘텐츠 -->
+        <div class="content-area" id="service-content" style="display: none;">
+          <div style="background: white; border-radius: 8px; padding: 24px; margin-top: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+            
+            <!-- 탭 메뉴 -->
+            <div style="display: flex; gap: 12px; margin-bottom: 24px; border-bottom: 1px solid #e5e7eb;">
+              <button class="service-tab active" onclick="switchService('influencer')" style="padding: 12px 20px; border: none; background: none; color: #374151; font-weight: 600; border-bottom: 2px solid #3b82f6; cursor: pointer;">
+                인플루언서 마케팅
+              </button>
+              <button class="service-tab" onclick="switchService('campaign')" style="padding: 12px 20px; border: none; background: none; color: #9ca3af; font-weight: 600; border-bottom: 2px solid transparent; cursor: pointer;">
+                캠페인 관리
+              </button>
+              <button class="service-tab" onclick="switchService('analytics')" style="padding: 12px 20px; border: none; background: none; color: #9ca3af; font-weight: 600; border-bottom: 2px solid transparent; cursor: pointer;">
+                데이터 분석
+              </button>
+            </div>
+
+            <!-- 인플루언서 마케팅 -->
+            <div id="influencer" class="service-content-section" style="display: block;">
+              <div style="margin-bottom: 32px;">
+                <h3 style="color: #374151; font-size: 24px; font-weight: 700; margin: 0 0 12px 0;">인플루언서 마케팅</h3>
+                <p style="color: #6b7280; font-size: 16px; line-height: 1.6; margin: 0;">
+                  Troy의 인플루언서 마케팅 서비스는 브랜드와 인플루언서를 효과적으로 연결하여 진정성 있는 마케팅 캠페인을 구현합니다.
+                </p>
+              </div>
+
+              <div style="margin-bottom: 32px;">
+                <h4 style="color: #374151; font-size: 18px; font-weight: 600; margin: 0 0 16px 0;">주요 특징</h4>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;">
+                  <div style="background: #f9fafb; padding: 16px; border-radius: 8px; border-left: 4px solid #3b82f6;">
+                    <div style="color: #374151; font-weight: 600; margin-bottom: 8px;">다양한 플랫폼 지원</div>
+                    <div style="color: #6b7280; font-size: 14px;">Instagram, YouTube, TikTok, 네이버 블로그</div>
+                  </div>
+                  <div style="background: #f9fafb; padding: 16px; border-radius: 8px; border-left: 4px solid #10b981;">
+                    <div style="color: #374151; font-weight: 600; margin-bottom: 8px;">인플루언서 매칭</div>
+                    <div style="color: #6b7280; font-size: 14px;">알고리즘 기반 최적 파트너 추천</div>
+                  </div>
+                  <div style="background: #f9fafb; padding: 16px; border-radius: 8px; border-left: 4px solid #f59e0b;">
+                    <div style="color: #374151; font-weight: 600; margin-bottom: 8px;">실시간 분석</div>
+                    <div style="color: #6b7280; font-size: 14px;">성과 모니터링 및 분석 리포트</div>
+                  </div>
+                  <div style="background: #f9fafb; padding: 16px; border-radius: 8px; border-left: 4px solid #8b5cf6;">
+                    <div style="color: #374151; font-weight: 600; margin-bottom: 8px;">브랜드 세이프티</div>
+                    <div style="color: #6b7280; font-size: 14px;">엄격한 인플루언서 검증 시스템</div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;">
+                <div style="background: #f0f9ff; padding: 20px; border-radius: 8px; text-align: center; border: 1px solid #bae6fd;">
+                  <div style="color: #1e40af; font-size: 28px; font-weight: 700; margin-bottom: 4px;">10,000+</div>
+                  <div style="color: #64748b; font-size: 14px;">등록 인플루언서</div>
+                </div>
+                <div style="background: #f0fdf4; padding: 20px; border-radius: 8px; text-align: center; border: 1px solid #bbf7d0;">
+                  <div style="color: #15803d; font-size: 28px; font-weight: 700; margin-bottom: 4px;">5,000+</div>
+                  <div style="color: #64748b; font-size: 14px;">완료 캠페인</div>
+                </div>
+                <div style="background: #fefce8; padding: 20px; border-radius: 8px; text-align: center; border: 1px solid #fef08a;">
+                  <div style="color: #a16207; font-size: 28px; font-weight: 700; margin-bottom: 4px;">98%</div>
+                  <div style="color: #64748b; font-size: 14px;">고객 만족도</div>
+                </div>
+                <div style="background: #faf5ff; padding: 20px; border-radius: 8px; text-align: center; border: 1px solid #e9d5ff;">
+                  <div style="color: #7c2d12; font-size: 28px; font-weight: 700; margin-bottom: 4px;">24/7</div>
+                  <div style="color: #64748b; font-size: 14px;">고객 지원</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 캠페인 관리 -->
+            <div id="campaign" class="service-content-section" style="display: none;">
+              <div style="margin-bottom: 32px;">
+                <h3 style="color: #374151; font-size: 24px; font-weight: 700; margin: 0 0 12px 0;">캠페인 관리</h3>
+                <p style="color: #6b7280; font-size: 16px; line-height: 1.6; margin: 0;">
+                  효율적인 캠페인 계획부터 실행, 성과 분석까지 원스톱 솔루션을 제공합니다.
+                </p>
+              </div>
+
+              <div style="margin-bottom: 32px;">
+                <h4 style="color: #374151; font-size: 18px; font-weight: 600; margin: 0 0 16px 0;">핵심 기능</h4>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;">
+                  <div style="background: #f9fafb; padding: 16px; border-radius: 8px; border-left: 4px solid #3b82f6;">
+                    <div style="color: #374151; font-weight: 600; margin-bottom: 8px;">직관적인 대시보드</div>
+                    <div style="color: #6b7280; font-size: 14px;">캠페인 현황 관리</div>
+                  </div>
+                  <div style="background: #f9fafb; padding: 16px; border-radius: 8px; border-left: 4px solid #10b981;">
+                    <div style="color: #374151; font-weight: 600; margin-bottom: 8px;">자동화 워크플로우</div>
+                    <div style="color: #6b7280; font-size: 14px;">효율적인 업무 처리</div>
+                  </div>
+                  <div style="background: #f9fafb; padding: 16px; border-radius: 8px; border-left: 4px solid #f59e0b;">
+                    <div style="color: #374151; font-weight: 600; margin-bottom: 8px;">실시간 알림</div>
+                    <div style="color: #6b7280; font-size: 14px;">상태 업데이트 시스템</div>
+                  </div>
+                  <div style="background: #f9fafb; padding: 16px; border-radius: 8px; border-left: 4px solid #8b5cf6;">
+                    <div style="color: #374151; font-weight: 600; margin-bottom: 8px;">다양한 캠페인 유형</div>
+                    <div style="color: #6b7280; font-size: 14px;">구매평, 제품형 캠페인, 콘텐츠 제작</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 데이터 분석 -->
+            <div id="analytics" class="service-content-section" style="display: none;">
+              <div style="margin-bottom: 32px;">
+                <h3 style="color: #374151; font-size: 24px; font-weight: 700; margin: 0 0 12px 0;">데이터 분석</h3>
+                <p style="color: #6b7280; font-size: 16px; line-height: 1.6; margin: 0;">
+                  고급 데이터 분석 도구로 캠페인 성과를 정확히 측정하고 최적화 방안을 제시합니다.
+                </p>
+              </div>
+
+              <div style="margin-bottom: 32px;">
+                <h4 style="color: #374151; font-size: 18px; font-weight: 600; margin: 0 0 16px 0;">분석 기능</h4>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;">
+                  <div style="background: #f9fafb; padding: 16px; border-radius: 8px; border-left: 4px solid #3b82f6;">
+                    <div style="color: #374151; font-weight: 600; margin-bottom: 8px;">실시간 성과 트래킹</div>
+                    <div style="color: #6b7280; font-size: 14px;">도달률, 참여도, 전환율 추적</div>
+                  </div>
+                  <div style="background: #f9fafb; padding: 16px; border-radius: 8px; border-left: 4px solid #10b981;">
+                    <div style="color: #374151; font-weight: 600; margin-bottom: 8px;">ROI 분석</div>
+                    <div style="color: #6b7280; font-size: 14px;">투자 대비 수익률 정확한 계산</div>
+                  </div>
+                  <div style="background: #f9fafb; padding: 16px; border-radius: 8px; border-left: 4px solid #f59e0b;">
+                    <div style="color: #374151; font-weight: 600; margin-bottom: 8px;">예산 관리</div>
+                    <div style="color: #6b7280; font-size: 14px;">예산 추적 및 최적화</div>
+                  </div>
+                  <div style="background: #f9fafb; padding: 16px; border-radius: 8px; border-left: 4px solid #8b5cf6;">
+                    <div style="color: #374151; font-weight: 600; margin-bottom: 8px;">맞춤형 리포트</div>
+                    <div style="color: #6b7280; font-size: 14px;">상세한 분석 리포트 자동 생성</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
 
@@ -2576,145 +2711,6 @@
       });
     </script>
 
-    <!-- 서비스 소개 모달 -->
-    <div id="serviceModal" class="service-modal">
-      <div class="service-modal-content">
-        <div class="service-modal-header">
-          <h2>Troy 서비스 소개</h2>
-          <span class="close-btn" onclick="hideServiceInfo()">&times;</span>
-        </div>
-
-        <div class="service-tabs">
-          <button
-            class="service-tab active"
-            onclick="switchService('influencer')"
-          >
-            인플루언서 마케팅
-          </button>
-          <button class="service-tab" onclick="switchService('campaign')">
-            캠페인 관리
-          </button>
-          <button class="service-tab" onclick="switchService('analytics')">
-            데이터 분석
-          </button>
-        </div>
-
-        <div class="service-modal-body">
-          <!-- 인플루언서 마케팅 -->
-          <div id="influencer" class="service-content-section">
-            <h3>인플루언서 마케팅</h3>
-            <p>
-              Troy의 인플루언서 마케팅 서비스는 브랜드와 인플루언서를 효과적으로
-              연결하여 진정성 있는 마케팅 캠페인을 구현합니다.
-            </p>
-
-            <div class="service-features">
-              <h4>주요 특징</h4>
-              <ul>
-                <li>
-                  다양한 플랫폼 (Instagram, YouTube, TikTok, 네이버 블로그) 지원
-                </li>
-                <li>인플루언서 매칭 알고리즘을 통한 최적의 파트너 추천</li>
-                <li>실시간 성과 모니터링 및 분석 리포트 제공</li>
-                <li>투명한 비용 구조와 성과 기반 요금제</li>
-                <li>브랜드 세이프티를 위한 엄격한 인플루언서 검증 시스템</li>
-              </ul>
-            </div>
-
-            <div class="service-stats">
-              <div class="stat-item">
-                <div class="stat-number">10,000+</div>
-                <div class="stat-label">등록 인플루언서</div>
-              </div>
-              <div class="stat-item">
-                <div class="stat-number">500+</div>
-                <div class="stat-label">성공 캠페인</div>
-              </div>
-              <div class="stat-item">
-                <div class="stat-number">95%</div>
-                <div class="stat-label">고객 만족도</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 캠페인 관리 -->
-          <div
-            id="campaign"
-            class="service-content-section"
-            style="display: none"
-          >
-            <h3>통합 캠페인 관리</h3>
-            <p>
-              Troy의 캠페인 관리 서비스는 복잡한 마케팅 캠페인을 하나의
-              플랫폼에서 체계적으로 관리할 수 있도록 지원합니다.
-            </p>
-
-            <div class="service-features">
-              <h4>핵심 기능</h4>
-              <ul>
-                <li>직관적인 대시보드를 통한 캠페인 현황 관리</li>
-                <li>자동화된 워크플로우로 효율적인 업무 처리</li>
-                <li>실시간 알림 및 상태 업데이트 시스템</li>
-                <li>다양한 캠페인 유형 지원 (구매평, 제품형 캠페인, 콘텐츠 제작)</li>
-                <li>예산 관리 및 ROI 추적 기능</li>
-              </ul>
-            </div>
-
-            <div class="service-stats">
-              <div class="stat-item">
-                <div class="stat-number">1,000+</div>
-                <div class="stat-label">관리 캠페인</div>
-              </div>
-              <div class="stat-item">
-                <div class="stat-number">24/7</div>
-                <div class="stat-label">실시간 모니터링</div>
-              </div>
-              <div class="stat-item">
-                <div class="stat-number">99.9%</div>
-                <div class="stat-label">시스템 안정성</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 데이터 분석 -->
-          <div
-            id="analytics"
-            class="service-content-section"
-            style="display: none"
-          >
-            <h3>데이터 분석 & 인사이트</h3>
-            <p>
-              Troy의 데이터 분석 서비스는 마케팅 캠페인의 모든 데이터를 수집,
-              분석하여 실행 가능한 인사이트를 제공합니다.
-            </p>
-
-            <div class="service-features">
-              <h4>분석 영역</h4>
-              <ul>
-                <li>캠페인 성과 분석 (도달률, 참여율, 전환율)</li>
-                <li>인플루언서 성과 평가 및 랭킹</li>
-                <li>오디언스 분석 및 세그멘테이션</li>
-                <li>경쟁사 동향 및 시장 분석</li>
-                <li>트렌드 예측 및 기회 발굴</li>
-              </ul>
-            </div>
-
-            <div class="service-stats">
-              <div class="stat-item">
-                <div class="stat-number">1TB+</div>
-                <div class="stat-label">분석 데이터</div>
-              </div>
-              <div class="stat-item">
-                <div class="stat-number">50+</div>
-                <div class="stat-label">분석 지표</div>
-              </div>
-              <div class="stat-item">
-                <div class="stat-number">실시간</div>
-                <div class="stat-label">데이터 업데이트</div>
-              </div>
-            </div>
-          </div>
-        </div>
 
         <!-- 공지사항 섹션 (인라인) -->
         <div id="noticeSection" style="display: none">

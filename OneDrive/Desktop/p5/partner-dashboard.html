@@ -43,7 +43,7 @@
 
         <div class="menu-section">
           <div class="menu-item" onclick="window.location.href='partner-notice-board.html'">공지사항</div>
-          <div class="menu-item" onclick="showServiceInfo()">서비스 소개</div>
+          <div class="menu-item" onclick="showServiceContent()" style="cursor:pointer;">서비스 소개</div>
         </div>
 
         <div class="menu-section">
@@ -120,8 +120,239 @@
           </div>
         </div>
 
+        <!-- 서비스 소개 콘텐츠 -->
+        <div id="service-content" style="display: none;">
+          <div style="background: white; border-radius: 8px; padding: 24px; margin-top: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+            
+            <!-- 뒤로가기 버튼 -->
+            <div style="margin-bottom: 20px;">
+              <button onclick="showMainContent()" style="padding: 8px 16px; background: #f9fafb; border: 1px solid #d1d5db; border-radius: 6px; color: #374151; font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+                ← 대시보드로 돌아가기
+              </button>
+            </div>
+            
+            <!-- 탭 메뉴 -->
+            <div style="display: flex; gap: 12px; margin-bottom: 24px; border-bottom: 1px solid #e5e7eb;">
+              <button class="service-tab active" onclick="switchService('influencer')" style="padding: 12px 20px; border: none; background: none; color: #374151; font-weight: 600; border-bottom: 2px solid #3b82f6; cursor: pointer;">
+                제품형 마케팅
+              </button>
+              <button class="service-tab" onclick="switchService('campaign')" style="padding: 12px 20px; border: none; background: none; color: #9ca3af; font-weight: 600; border-bottom: 2px solid transparent; cursor: pointer;">
+                유입형 마케팅
+              </button>
+              <button class="service-tab" onclick="switchService('analytics')" style="padding: 12px 20px; border: none; background: none; color: #9ca3af; font-weight: 600; border-bottom: 2px solid transparent; cursor: pointer;">
+                SNS 마케팅
+              </button>
+            </div>
+
+            <!-- 제품형 마케팅 -->
+            <div id="influencer" class="service-content-section" style="display: block;">
+              <div style="margin-bottom: 32px;">
+                <h3 style="color: #374151; font-size: 24px; font-weight: 700; margin: 0 0 12px 0;">제품형 캠페인 유형</h3>
+                <p style="color: #6b7280; font-size: 16px; line-height: 1.6; margin: 0;">
+                  Troy 파트너로서 제품 구매평 캠페인을 통해 브랜드 마케팅을 지원하고 안정적인 수익을 창출하세요.
+                </p>
+              </div>
+
+              <!-- 초기 스타터팩 뉴스카드 -->
+              <div style="margin-bottom: 32px;">
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; padding: 24px; color: white; position: relative; overflow: hidden;">
+                  <div style="position: absolute; top: -20px; right: -20px; width: 80px; height: 80px; background: rgba(255,255,255,0.1); border-radius: 50%;"></div>
+                  <div style="position: absolute; bottom: -30px; left: -30px; width: 100px; height: 100px; background: rgba(255,255,255,0.05); border-radius: 50%;"></div>
+                  
+                  <div style="position: relative; z-index: 10;">
+                    <div style="display: flex; align-items: center; margin-bottom: 16px;">
+                      <div style="background: rgba(255,255,255,0.2); padding: 8px; border-radius: 8px; margin-right: 12px;">
+                        🚀
+                      </div>
+                      <div>
+                        <h4 style="margin: 0; font-size: 20px; font-weight: 700;">초기 스타터팩</h4>
+                        <p style="margin: 4px 0 0 0; font-size: 14px; opacity: 0.9;">쿠팡이 처음이신가요?</p>
+                      </div>
+                    </div>
+                    
+                    <p style="margin: 0 0 20px 0; font-size: 16px; line-height: 1.5; opacity: 0.95;">
+                      처음이신 고객에게 보다 빠른 성장을 위한 초기 스타터 팩이 준비되어 있습니다.
+                    </p>
+                    
+                    <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                      <div style="background: rgba(255,255,255,0.15); padding: 12px 16px; border-radius: 8px; flex: 1; min-width: 140px;">
+                        <div style="font-weight: 600; margin-bottom: 4px;">✨ 맞춤형 가이드</div>
+                        <div style="font-size: 13px; opacity: 0.9;">단계별 성장 로드맵</div>
+                      </div>
+                      <div style="background: rgba(255,255,255,0.15); padding: 12px 16px; border-radius: 8px; flex: 1; min-width: 140px;">
+                        <div style="font-weight: 600; margin-bottom: 4px;">🎯 전담 지원</div>
+                        <div style="font-size: 13px; opacity: 0.9;">1:1 전용 컨설팅</div>
+                      </div>
+                      <div style="background: rgba(255,255,255,0.15); padding: 12px 16px; border-radius: 8px; flex: 1; min-width: 140px;">
+                        <div style="font-weight: 600; margin-bottom: 4px;">💰 특별 혜택</div>
+                        <div style="font-size: 13px; opacity: 0.9;">초기 보너스 리베이트</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 제품형 캠페인 유형 뉴스카드 -->
+              <div style="margin-bottom: 32px;">
+                
+                <div style="display: flex; flex-direction: column; gap: 20px; max-width: 600px; margin: 0 auto;">
+                  
+                  <!-- 구매평 뉴스카드 -->
+                  <div style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08); border: 1px solid #e5e7eb; transition: transform 0.2s ease, box-shadow 0.2s ease; cursor: pointer;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 25px rgba(0,0,0,0.12)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.08)'">
+                    <div style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); padding: 16px; color: white;">
+                      <div style="display: flex; align-items: center; margin-bottom: 8px;">
+                        <div style="background: rgba(255,255,255,0.2); padding: 8px; border-radius: 8px; margin-right: 12px;">
+                          ⭐
+                        </div>
+                        <h5 style="margin: 0; font-size: 18px; font-weight: 700;">구매평 캠페인</h5>
+                      </div>
+                      <p style="margin: 0; font-size: 14px; opacity: 0.9;">가장 기본적인 제품형 마케팅</p>
+                    </div>
+                    
+                    <div style="padding: 20px;">
+                      <p style="color: #6b7280; margin: 0 0 16px 0; line-height: 1.5;">
+                        고객이 실제 제품을 구매한 후 솔직한 구매평을 작성하는 캠페인입니다.
+                      </p>
+                      
+                      <div style="margin-bottom: 16px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                          <span style="font-size: 12px; color: #64748b; font-weight: 500;">리베이트율</span>
+                          <span style="font-size: 14px; color: #3b82f6; font-weight: 600;">₩300/건</span>
+                        </div>
+                        <div style="background: #f1f5f9; height: 4px; border-radius: 2px;">
+                          <div style="background: #3b82f6; height: 4px; border-radius: 2px; width: 85%;"></div>
+                        </div>
+                      </div>
+                      
+                      <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+                        <span style="background: #dbeafe; color: #1e40af; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: 500;">신뢰도 높음</span>
+                        <span style="background: #dcfce7; color: #166534; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: 500;">안정적 수익</span>
+                      </div>
+                      
+                      <div style="border-top: 1px solid #e5e7eb; padding-top: 16px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                          <span style="color: #6b7280; font-size: 12px;">평균 완료 기간</span>
+                          <span style="color: #374151; font-size: 13px; font-weight: 500;">3-5일</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 포토구매평 뉴스카드 -->
+                  <div style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08); border: 1px solid #e5e7eb; transition: transform 0.2s ease, box-shadow 0.2s ease; cursor: pointer;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 25px rgba(0,0,0,0.12)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.08)'">
+                    <div style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); padding: 16px; color: white;">
+                      <div style="display: flex; align-items: center; margin-bottom: 8px;">
+                        <div style="background: rgba(255,255,255,0.2); padding: 8px; border-radius: 8px; margin-right: 12px;">
+                          📸
+                        </div>
+                        <h5 style="margin: 0; font-size: 18px; font-weight: 700;">포토구매평 캠페인</h5>
+                      </div>
+                      <p style="margin: 0; font-size: 14px; opacity: 0.9;">시각적 임팩트가 강한 마케팅</p>
+                    </div>
+                    
+                    <div style="padding: 20px;">
+                      <p style="color: #6b7280; margin: 0 0 16px 0; line-height: 1.5;">
+                        실제 사용 사진과 함께 상세한 구매평을 작성하는 프리미엄 캠페인입니다.
+                      </p>
+                      
+                      <div style="margin-bottom: 16px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                          <span style="font-size: 12px; color: #64748b; font-weight: 500;">리베이트율</span>
+                          <span style="font-size: 14px; color: #f59e0b; font-weight: 600;">₩500/건</span>
+                        </div>
+                        <div style="background: #f1f5f9; height: 4px; border-radius: 2px;">
+                          <div style="background: #f59e0b; height: 4px; border-radius: 2px; width: 95%;"></div>
+                        </div>
+                      </div>
+                      
+                      <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+                        <span style="background: #fef3c7; color: #92400e; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: 500;">높은 품질</span>
+                        <span style="background: #fce7f3; color: #be185d; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: 500;">프리미엄</span>
+                      </div>
+                      
+                      <div style="border-top: 1px solid #e5e7eb; padding-top: 16px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                          <span style="color: #6b7280; font-size: 12px;">평균 완료 기간</span>
+                          <span style="color: #374151; font-size: 13px; font-weight: 500;">5-7일</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+
+            <!-- 유입형 마케팅 -->
+            <div id="campaign" class="service-content-section" style="display: none;">
+              <div style="margin-bottom: 32px;">
+                <h3 style="color: #374151; font-size: 24px; font-weight: 700; margin: 0 0 12px 0;">파트너 유입형 마케팅</h3>
+                <p style="color: #6b7280; font-size: 16px; line-height: 1.6; margin: 0;">
+                  초대코드를 통한 고객 유입 캠페인을 관리하고 지속적인 수익을 극대화하세요.
+                </p>
+              </div>
+
+              <div style="margin-bottom: 32px;">
+                <h4 style="color: #374151; font-size: 18px; font-weight: 600; margin: 0 0 16px 0;">관리 기능</h4>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;">
+                  <div style="background: #f9fafb; padding: 16px; border-radius: 8px; border-left: 4px solid #3b82f6;">
+                    <div style="color: #374151; font-weight: 600; margin-bottom: 8px;">고객 현황 관리</div>
+                    <div style="color: #6b7280; font-size: 14px;">초대 고객 활동 모니터링</div>
+                  </div>
+                  <div style="background: #f9fafb; padding: 16px; border-radius: 8px; border-left: 4px solid #10b981;">
+                    <div style="color: #374151; font-weight: 600; margin-bottom: 8px;">구매평 추적</div>
+                    <div style="color: #6b7280; font-size: 14px;">실시간 구매평 현황 확인</div>
+                  </div>
+                  <div style="background: #f9fafb; padding: 16px; border-radius: 8px; border-left: 4px solid #f59e0b;">
+                    <div style="color: #374151; font-weight: 600; margin-bottom: 8px;">정산 내역</div>
+                    <div style="color: #6b7280; font-size: 14px;">상세한 정산 내역 조회</div>
+                  </div>
+                  <div style="background: #f9fafb; padding: 16px; border-radius: 8px; border-left: 4px solid #8b5cf6;">
+                    <div style="color: #374151; font-weight: 600; margin-bottom: 8px;">성과 분석</div>
+                    <div style="color: #6b7280; font-size: 14px;">파트너 활동 성과 리포트</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SNS 마케팅 -->
+            <div id="analytics" class="service-content-section" style="display: none;">
+              <div style="margin-bottom: 32px;">
+                <h3 style="color: #374151; font-size: 24px; font-weight: 700; margin: 0 0 12px 0;">파트너 SNS 마케팅</h3>
+                <p style="color: #6b7280; font-size: 16px; line-height: 1.6; margin: 0;">
+                  소셜미디어 플랫폼을 활용한 마케팅 전략으로 더 넓은 고객층에게 도달하세요.
+                </p>
+              </div>
+
+              <div style="margin-bottom: 32px;">
+                <h4 style="color: #374151; font-size: 18px; font-weight: 600; margin: 0 0 16px 0;">SNS 마케팅 도구</h4>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;">
+                  <div style="background: #f9fafb; padding: 16px; border-radius: 8px; border-left: 4px solid #3b82f6;">
+                    <div style="color: #374151; font-weight: 600; margin-bottom: 8px;">수익 분석</div>
+                    <div style="color: #6b7280; font-size: 14px;">월별, 일별 수익 추이</div>
+                  </div>
+                  <div style="background: #f9fafb; padding: 16px; border-radius: 8px; border-left: 4px solid #10b981;">
+                    <div style="color: #374151; font-weight: 600; margin-bottom: 8px;">고객 활동 분석</div>
+                    <div style="color: #6b7280; font-size: 14px;">초대 고객 활동률 분석</div>
+                  </div>
+                  <div style="background: #f9fafb; padding: 16px; border-radius: 8px; border-left: 4px solid #f59e0b;">
+                    <div style="color: #374151; font-weight: 600; margin-bottom: 8px;">성과 비교</div>
+                    <div style="color: #6b7280; font-size: 14px;">다른 파트너와 성과 비교</div>
+                  </div>
+                  <div style="background: #f9fafb; padding: 16px; border-radius: 8px; border-left: 4px solid #8b5cf6;">
+                    <div style="color: #374151; font-weight: 600; margin-bottom: 8px;">예측 모델</div>
+                    <div style="color: #6b7280; font-size: 14px;">미래 수익 예측 및 목표 설정</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
         <!-- 클라이언트 카드 그리드 -->
-        <div style="display: flex; gap: 12px; margin-top: 32px; justify-content: space-between; max-width: 100%;">
+        <div id="main-content" style="display: flex; gap: 12px; margin-top: 32px; justify-content: space-between; max-width: 100%;">
           
           <!-- 클라이언트 카드 1 -->
           <div style="background: white; border: 2px solid #255ffe; border-radius: 12px; padding: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; flex: 1; min-height: 200px; display: flex; flex-direction: column;">

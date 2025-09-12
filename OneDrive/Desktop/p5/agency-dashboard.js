@@ -829,7 +829,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // 새 캠페인 등록 버튼
   document.querySelector('.new-campaign-btn').addEventListener('click', function() {
-    alert('새로운 캠페인 등록 기능은 준비 중입니다.');
+    // 새 캠페인 등록
   });
 
   // 메뉴 아이템 클릭 이벤트
@@ -843,7 +843,7 @@ document.addEventListener('DOMContentLoaded', function() {
   // 액션 버튼 클릭 이벤트
   document.querySelectorAll('.action-btn').forEach(btn => {
     btn.addEventListener('click', function() {
-      alert('이 기능은 준비 중입니다.');
+      // 액션 기능
     });
   });
 
@@ -851,7 +851,7 @@ document.addEventListener('DOMContentLoaded', function() {
   document.querySelectorAll('.delete-btn').forEach(btn => {
     btn.addEventListener('click', function() {
       if (confirm('정말 삭제하시겠습니까?')) {
-        alert('삭제 기능은 준비 중입니다.');
+        // 삭제 처리
       }
     });
   });

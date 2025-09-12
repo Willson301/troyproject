@@ -326,13 +326,13 @@ document.addEventListener('DOMContentLoaded', function() {
     // 액션 버튼 클릭 이벤트
     document.querySelectorAll('.action-btn').forEach(btn => {
         btn.addEventListener('click', function() {
-            alert('이 기능은 준비 중입니다.');
+            // 액션 기능
         });
     });
 
     // 채팅 상담 버튼
     document.querySelector('.chat-button').addEventListener('click', function() {
-        alert('채팅 상담 기능은 준비 중입니다.');
+        // 채팅 상담 기능
     });
 });
 

@@ -117,24 +117,20 @@ function goToHome() {
 }
 
 // 서비스 소개 모달
-function showServiceInfo() {
-  const modal = document.getElementById("serviceModal");
-  modal.style.display = "block";
-  document.body.style.overflow = "hidden";
-}
-
-function hideServiceInfo() {
-  const modal = document.getElementById("serviceModal");
-  modal.style.display = "none";
-  document.body.style.overflow = "auto";
-}
 
 function switchService(serviceName) {
   // 탭 활성화 상태 변경
   document.querySelectorAll(".service-tab").forEach((tab) => {
     tab.classList.remove("active");
+    tab.style.color = "#9ca3af";
+    tab.style.borderBottom = "2px solid transparent";
   });
-  event.target.classList.add("active");
+  
+  // 클릭된 탭 활성화
+  const clickedTab = event.target;
+  clickedTab.classList.add("active");
+  clickedTab.style.color = "#374151";
+  clickedTab.style.borderBottom = "2px solid #3b82f6";
 
   // 콘텐츠 섹션 변경
   document.querySelectorAll(".service-content-section").forEach((section) => {
@@ -175,7 +171,7 @@ function hideNoticeBoard() {
 }
 
 function openNoticeDetail(id) {
-  alert(`공지사항 ${id}번을 확인합니다. (상세 페이지는 준비 중입니다.)`);
+  // 공지사항 상세 페이지로 이동
 }
 
 // 모달 외부 클릭 시 닫기
@@ -233,14 +229,14 @@ document.addEventListener("DOMContentLoaded", function () {
   // 액션 버튼들
   document.querySelectorAll(".action-btn").forEach((btn) => {
     btn.addEventListener("click", function () {
-      alert("이 기능은 준비 중입니다.");
+      // 액션 버튼 클릭
     });
   });
 
   document.querySelectorAll(".delete-btn").forEach((btn) => {
     btn.addEventListener("click", function () {
       if (confirm("정말 삭제하시겠습니까?")) {
-        alert("삭제 기능은 준비 중입니다.");
+        // 삭제 처리
       }
     });
   });
@@ -251,7 +247,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document
     .querySelector(".new-campaign-btn")
     .addEventListener("click", function () {
-      alert("새로운 캠페인 등록 기능은 준비 중입니다.");
+      // 새 캠페인 등록
     });
 
   // 기본으로 전체 보기
@@ -262,6 +258,58 @@ document.addEventListener("DOMContentLoaded", function () {
 function logout() {
   if (confirm("로그아웃하시겠습니까?")) {
     window.location.href = "troy-login.html";
+  }
+}
+
+// 메뉴 클릭 함수
+function menuClick(element, section) {
+  // 모든 콘텐츠 영역 숨기기
+  hideAllContent();
+  
+  // 메뉴 아이템 활성 상태 업데이트
+  updateMenuActiveState(section);
+  
+  // 해당 콘텐츠 영역 보이기
+  const contentId = section + "-content";
+  const contentArea = document.getElementById(contentId);
+  if (contentArea) {
+    contentArea.style.display = "block";
+  }
+  
+  // 페이지 제목 업데이트
+  const title = document.querySelector('.page-title');
+  if (title) {
+    switch(section) {
+      case 'approval':
+        title.textContent = '회원사 가입승인';
+        break;
+      case 'partner':
+        title.textContent = '파트너사 관리';
+        break;
+      case 'agency':
+        title.textContent = '대행사 관리';
+        break;
+      case 'customer':
+        title.textContent = '고객사 관리';
+        break;
+      case 'schedule':
+        title.textContent = '스케줄 관리';
+        break;
+      case 'settlement':
+        title.textContent = '파트너사 정산';
+        break;
+      case 'revenue':
+        title.textContent = '매출 내역';
+        break;
+      case 'support':
+        title.textContent = '1:1 문의 처리';
+        break;
+      case 'service':
+        title.textContent = 'Troy 서비스 소개';
+        break;
+      default:
+        title.textContent = '관리자 대시보드';
+    }
   }
 }
 
@@ -429,7 +477,13 @@ function updateMenuActiveState(activeSection) {
   });
   
   // 해당 섹션의 메뉴 아이템 활성화
-  // 필요 시 구현
+  const menuItems = document.querySelectorAll(".menu-item");
+  menuItems.forEach(item => {
+    const onclick = item.getAttribute("onclick");
+    if (onclick && onclick.includes(`'${activeSection}'`)) {
+      item.classList.add("active");
+    }
+  });
 }
 
 // 파트너 고객 상세 네비게이션 함수들

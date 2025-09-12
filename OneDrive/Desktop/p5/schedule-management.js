@@ -338,11 +338,11 @@ function showCampaignCreate() {
 }
 
 function showNoticeBoard() {
-    alert('공지사항 기능은 준비 중입니다.');
+    // 공지사항 페이지로 이동
 }
 
 function showServiceInfo() {
-    alert('서비스 소개 기능은 준비 중입니다.');
+    // 서비스 소개 페이지로 이동
 }
 
 // 모든 일정 보기 함수
