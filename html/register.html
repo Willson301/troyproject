@@ -37,7 +37,7 @@
             </div>
           </div>
           <form class="form" id="register-form">
-            <label class="label" for="bizId">아이디</label>
+            <label class="label" for="bizId">사업자 등록번호</label>
             <input
               class="input"
               id="bizId"
@@ -58,8 +58,9 @@
               class="input"
               id="pw"
               type="password"
-              placeholder="4자리이상 비밀번호"
+              placeholder="6자리이상 비밀번호"
               required
+              minlength="6"
             />
 
             <label class="label" for="pw2">비밀번호 확인</label>
@@ -103,6 +104,7 @@
         </div>
       </section>
     </div>
+    <script src="../js/auth-api.js"></script>
     <script src="../js/register.js"></script>
   </body>
 </html>

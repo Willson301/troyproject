@@ -24,47 +24,47 @@
 
 /* CSS 우선순위를 높이기 위한 구체적인 선택자 */
 .main-content .notice-board-component .notice-list {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 24px !important;
-  width: 100% !important;
-  max-width: 100% !important;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 100%;
 }
 
 .main-content .notice-board-component .notice-item {
-  background: white !important;
-  border: 1px solid #e2e8f0 !important;
-  border-radius: 12px !important;
-  padding: 24px !important;
-  cursor: pointer !important;
-  transition: all 0.3s ease !important;
-  position: relative !important;
-  width: 100% !important;
-  max-width: 100% !important;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  width: 100%;
+  max-width: 100%;
 }
 
 .main-content .notice-board-component .notice-item:hover {
-  border-color: #3b82f6 !important;
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1) !important;
-  transform: translateY(-2px) !important;
+  border-color: #3b82f6;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+  transform: translateY(-2px);
 }
 
 .main-content .notice-board-component .notice-item.important {
-  border-color: #f59e0b !important;
-  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%) !important;
+  border-color: #f59e0b;
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
 }
 
 .main-content .notice-board-component .notice-header {
-  display: flex !important;
-  justify-content: space-between !important;
-  align-items: flex-start !important;
-  gap: 16px !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
 }
 
 .main-content .notice-board-component .notice-content {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 12px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 /* 페이지 헤더 */
@@ -464,6 +464,16 @@
   transform: translateY(-1px);
 }
 
+.btn-danger {
+  background: #ef4444;
+  color: white;
+}
+
+.btn-danger:hover {
+  background: #dc2626;
+  transform: translateY(-1px);
+}
+
 /* 모든 대시보드에서 일관된 스타일을 위한 강력한 우선순위 */
 .dashboard-container .main-content .notice-board-component .notice-list {
   display: flex !important;
@@ -559,4 +569,17 @@
   .admin-controls {
     flex-direction: column;
   }
+}
+
+/* 페이지네이션 버튼 비활성화 상태 */
+.page-btn:disabled {
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
+  background-color: #f3f4f6 !important;
+  color: #9ca3af !important;
+}
+
+.page-btn:disabled:hover {
+  background-color: #f3f4f6 !important;
+  color: #9ca3af !important;
 }

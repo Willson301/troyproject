@@ -39,7 +39,7 @@
 
         <button
           class="new-campaign-btn"
-          onclick="window.location.href='campaign-create.html'"
+          onclick="window.location.href='campaign-create.html?from=partner'"
         >
           새로운 파트너십 등록
         </button>
@@ -51,23 +51,34 @@
 
         <div class="menu-section">
           <div class="menu-title">파트너 관리</div>
-          <div class="menu-item active">파트너십 현황</div>
-          <div class="menu-item">수익 공유</div>
-          <div class="menu-item">성과 분석</div>
+          <div class="menu-item" onclick="loadPartnerCampaignManagement()">
+            캠페인 관리
+          </div>
+          <div class="menu-item" onclick="loadPartnerClientManagement()">
+            클라이언트 관리
+          </div>
+          <div class="menu-item" onclick="loadPartnershipStatus()">
+            파트너십 현황
+          </div>
+          <div class="menu-item" onclick="loadPartnerScheduleManagement()">
+            스케줄 관리
+          </div>
         </div>
 
         <div class="menu-section">
           <div class="menu-title">고객지원</div>
-          <div class="menu-item">1:1 문의</div>
+          <div class="menu-item" onclick="loadPartnerSupport()">1:1 문의</div>
         </div>
 
         <div class="menu-section">
           <div class="menu-title">계정관리</div>
-          <div class="menu-item">결제내역</div>
-          <div class="menu-item">정산</div>
-          <div class="menu-item" onclick="window.location.href='my-info.html'">
-            나의 정보
+          <div class="menu-item" onclick="loadPartnerPaymentHistory()">
+            결제내역
           </div>
+          <div class="menu-item" onclick="loadPartnerPaymentSettlement()">
+            정산
+          </div>
+          <div class="menu-item" onclick="loadPartnerMyInfo()">나의 정보</div>
         </div>
 
         <div
@@ -80,122 +91,8 @@
       </div>
 
       <!-- 메인 콘텐츠 -->
-      <div class="main-content">
-        <div class="header">
-          <h1 class="page-title">파트너 대시보드</h1>
-          <p class="page-subtitle">
-            파트너십 현황을 확인하고 수익 공유 정보를 관리하세요
-          </p>
-        </div>
-
-        <!-- 통계 카드 -->
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-number total">22</div>
-            <div class="stat-label">전체 파트너십</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-number scheduled">6</div>
-            <div class="stat-label">예정</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-number in-progress">11</div>
-            <div class="stat-label">진행중</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-number completed">5</div>
-            <div class="stat-label">완료</div>
-          </div>
-        </div>
-
-        <!-- 검색 섹션 -->
-        <div class="search-section">
-          <div class="search-controls">
-            <input
-              type="text"
-              class="search-input"
-              placeholder="파트너십 제목검색"
-            />
-            <button class="search-btn">검색</button>
-            <button class="reset-btn">초기화</button>
-            <input
-              type="text"
-              class="search-input"
-              placeholder="모든유형· 모든플랫폼"
-            />
-          </div>
-          <div class="notice-box">
-            파트너 계정으로 관리 중인 파트너십입니다. 수익 공유 및 성과를 확인할
-            수 있습니다.
-          </div>
-        </div>
-
-        <!-- 캠페인 리스트 -->
-        <div class="campaign-list">
-          <div class="campaign-header">
-            <div>이미지</div>
-            <div>파트너십 정보</div>
-            <div>상태</div>
-            <div>현황</div>
-            <div>수익 공유</div>
-            <div>액션</div>
-          </div>
-
-          <div class="campaign-item">
-            <div class="campaign-image">이미지</div>
-            <div class="campaign-info">
-              <h3>[파트너] 쿠팡 구매평 파트너십</h3>
-              <div class="campaign-id">PT202406149371330A9310</div>
-              <div class="campaign-tags">
-                <span class="tag pick">파트너 추천</span>
-                <span class="tag feature">고수익</span>
-              </div>
-            </div>
-            <div class="campaign-status">
-              <span class="status-badge blue">구매평</span>
-            </div>
-            <div class="campaign-status">160/200</div>
-            <div class="campaign-status">2025-8-03~ 2025-08-21</div>
-            <div class="campaign-actions">
-              <button class="action-btn">수익보기</button>
-              <button class="action-btn">성과분석</button>
-            </div>
-          </div>
-
-          <div class="campaign-item">
-            <div class="campaign-image">이미지</div>
-            <div class="campaign-info">
-              <h3>[파트너] 인스타그램 체험단</h3>
-              <div class="campaign-id">PT202402281155995A7017</div>
-            </div>
-            <div class="campaign-status">
-              <span class="status-badge orange">제공형</span>
-            </div>
-            <div class="campaign-status">47/50</div>
-            <div class="campaign-status">2025-08-17</div>
-            <div class="campaign-actions">
-              <button class="action-btn">수익보기</button>
-              <button class="action-btn">성과분석</button>
-            </div>
-          </div>
-
-          <div class="campaign-item">
-            <div class="campaign-image">이미지</div>
-            <div class="campaign-info">
-              <h3>[파트너] 네이버 블로그 리뷰</h3>
-              <div class="campaign-id">PT2024022811552153A7024</div>
-            </div>
-            <div class="campaign-status">
-              <span class="status-badge orange">제공형</span>
-            </div>
-            <div class="campaign-status">30/30</div>
-            <div class="campaign-status">2025-08-11</div>
-            <div class="campaign-actions">
-              <button class="action-btn">수익보기</button>
-              <button class="action-btn">성과분석</button>
-            </div>
-          </div>
-        </div>
+      <div class="main-content" id="main-content-container">
+        <!-- 동적으로 로드될 콘텐츠 -->
       </div>
     </div>
 

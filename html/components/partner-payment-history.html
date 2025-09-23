@@ -1,0 +1,342 @@
+<div class="header">
+  <h1 class="page-title">결제내역</h1>
+  <p class="page-subtitle">캠페인 결제 내역을 확인하세요</p>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-number" id="total-payments">4건</div>
+    <div class="stat-label">쿠팡구매평</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number" id="total-campaigns">0건</div>
+    <div class="stat-label">유입형슬롯</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number" id="empty-stat-1">0건</div>
+    <div class="stat-label">체험단</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number" id="empty-stat-2">0건</div>
+    <div class="stat-label">콘텐츠제작</div>
+  </div>
+</div>
+
+<div class="search-section">
+  <div class="search-controls">
+    <input
+      type="text"
+      class="search-input"
+      placeholder="캠페인명 검색..."
+      id="searchInput"
+    />
+    <select class="search-input" id="serviceFilter" style="min-width: 150px">
+      <option value="all">전체 서비스</option>
+      <option value="review">쿠팡구매평</option>
+      <option value="photo">포토구매평</option>
+      <option value="experience">체험단</option>
+      <option value="content">콘텐츠제작</option>
+    </select>
+    <select class="search-input" id="statusFilter" style="min-width: 120px">
+      <option value="all">전체 상태</option>
+      <option value="completed">완료</option>
+      <option value="progress">진행중</option>
+      <option value="cancelled">취소</option>
+    </select>
+    <button class="search-btn" onclick="applyFilters()">검색</button>
+    <button class="reset-btn" onclick="resetFilters()">초기화</button>
+    <button class="bulk-campaign-btn" onclick="exportPayments()">
+      내보내기
+    </button>
+  </div>
+  <div class="notice-box">
+    결제내역은 실시간으로 업데이트되며, 모든 거래는 안전하게 처리됩니다.
+  </div>
+</div>
+
+<div class="campaign-list">
+  <div class="campaign-header">
+    <div>결제일</div>
+    <div>캠페인 정보</div>
+    <div>클라이언트</div>
+    <div>서비스</div>
+    <div>수량</div>
+    <div>단가</div>
+    <div>결제금액</div>
+    <div>상태</div>
+  </div>
+
+  <!-- 예시 결제내역 1 -->
+  <div class="campaign-row clickable" onclick="openCampaignDetail('#CAMP-2024-157')">
+    <div class="campaign-date">
+      <div>2024.09.20</div>
+      <div class="time">14:23</div>
+    </div>
+    <div class="campaign-info">
+      <div class="campaign-name">아이폰15 케이스 쿠팡 리뷰</div>
+      <div class="campaign-id">#CAMP-2024-157</div>
+    </div>
+    <div class="client-info">
+      <div class="client-name">㈜테크컴퍼니</div>
+      <div class="client-contact">tech@company.com</div>
+    </div>
+    <div class="service-type">
+      <span class="service-badge review">쿠팡구매평</span>
+    </div>
+    <div class="quantity">100개</div>
+    <div class="unit-price">₩3,000</div>
+    <div class="payment-amount">
+      <div class="amount">₩300,000</div>
+      <div class="payment-method">계좌이체</div>
+    </div>
+    <div class="status">
+      <span class="status-badge completed">완료</span>
+    </div>
+  </div>
+
+  <!-- 예시 결제내역 2 -->
+  <div class="campaign-row clickable" onclick="openCampaignDetail('#CAMP-2024-155')">
+    <div class="campaign-date">
+      <div>2024.09.18</div>
+      <div class="time">09:15</div>
+    </div>
+    <div class="campaign-info">
+      <div class="campaign-name">무선이어폰 쿠팡 리뷰</div>
+      <div class="campaign-id">#CAMP-2024-155</div>
+    </div>
+    <div class="client-info">
+      <div class="client-name">㈜테크컴퍼니</div>
+      <div class="client-contact">tech@company.com</div>
+    </div>
+    <div class="service-type">
+      <span class="service-badge review">쿠팡구매평</span>
+    </div>
+    <div class="quantity">200개</div>
+    <div class="unit-price">₩3,000</div>
+    <div class="payment-amount">
+      <div class="amount">₩600,000</div>
+      <div class="payment-method">계좌이체</div>
+    </div>
+    <div class="status">
+      <span class="status-badge progress">진행중</span>
+    </div>
+  </div>
+
+  <!-- 예시 결제내역 3 -->
+  <div class="campaign-row clickable" onclick="openCampaignDetail('#CAMP-2024-152')">
+    <div class="campaign-date">
+      <div>2024.09.15</div>
+      <div class="time">16:45</div>
+    </div>
+    <div class="campaign-info">
+      <div class="campaign-name">보조배터리 쿠팡 리뷰</div>
+      <div class="campaign-id">#CAMP-2024-152</div>
+    </div>
+    <div class="client-info">
+      <div class="client-name">㈜테크컴퍼니</div>
+      <div class="client-contact">tech@company.com</div>
+    </div>
+    <div class="service-type">
+      <span class="service-badge review">쿠팡구매평</span>
+    </div>
+    <div class="quantity">1000개</div>
+    <div class="unit-price">₩3,000</div>
+    <div class="payment-amount">
+      <div class="amount">₩3,000,000</div>
+      <div class="payment-method">계좌이체</div>
+    </div>
+    <div class="status">
+      <span class="status-badge completed">완료</span>
+    </div>
+  </div>
+
+  <!-- 예시 결제내역 4 -->
+  <div class="campaign-row clickable" onclick="openCampaignDetail('#CAMP-2024-149')">
+    <div class="campaign-date">
+      <div>2024.09.12</div>
+      <div class="time">11:30</div>
+    </div>
+    <div class="campaign-info">
+      <div class="campaign-name">스마트워치 쿠팡 리뷰</div>
+      <div class="campaign-id">#CAMP-2024-149</div>
+    </div>
+    <div class="client-info">
+      <div class="client-name">㈜테크컴퍼니</div>
+      <div class="client-contact">tech@company.com</div>
+    </div>
+    <div class="service-type">
+      <span class="service-badge review">쿠팡구매평</span>
+    </div>
+    <div class="quantity">150개</div>
+    <div class="unit-price">₩3,000</div>
+    <div class="payment-amount">
+      <div class="amount">₩450,000</div>
+      <div class="payment-method">계좌이체</div>
+    </div>
+    <div class="status">
+      <span class="status-badge progress">진행중</span>
+    </div>
+  </div>
+</div>
+
+<div class="pagination-section" style="margin-top: 32px; text-align: center">
+  <div class="pagination">
+    <button class="page-btn" disabled>‹</button>
+    <button class="page-btn active">1</button>
+    <button class="page-btn">2</button>
+    <button class="page-btn">3</button>
+    <button class="page-btn">4</button>
+    <button class="page-btn">5</button>
+    <button class="page-btn">›</button>
+  </div>
+  <div
+    class="pagination-info"
+    style="margin-top: 16px; color: #64748b; font-size: 14px"
+  >
+    총 12건의 결제내역 (1-4 / 12)
+  </div>
+</div>
+
+<style>
+.campaign-row {
+  display: grid;
+  grid-template-columns: 100px 1fr 150px 120px 80px 90px 120px 100px;
+  gap: 16px;
+  padding: 16px;
+  border-bottom: 1px solid #e5e7eb;
+  align-items: center;
+  font-size: 14px;
+  transition: background-color 0.2s ease;
+}
+
+.campaign-row.clickable {
+  cursor: pointer;
+}
+
+.campaign-row.clickable:hover {
+  background-color: #f8fafc;
+}
+
+.campaign-date .time {
+  color: #6b7280;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.campaign-name {
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 4px;
+}
+
+.campaign-id {
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.client-name {
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.client-contact {
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.service-badge {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.service-badge.review {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.service-badge.photo {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.service-badge.experience {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.service-badge.content {
+  background: #fce7f3;
+  color: #9d174d;
+}
+
+.payment-amount .amount {
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 2px;
+}
+
+.payment-amount .payment-method {
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.status-badge.completed {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.status-badge.progress {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.status-badge.cancelled {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+@media (max-width: 768px) {
+  .campaign-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .campaign-header {
+    display: none;
+  }
+}
+</style>
+
+<script>
+function openCampaignDetail(campaignId) {
+  console.log('캠페인 상세 보기:', campaignId);
+  alert('캠페인 ' + campaignId + ' 상세 페이지로 이동합니다.');
+}
+
+function applyFilters() {
+  console.log('필터 적용');
+  alert('필터 기능이 적용됩니다.');
+}
+
+function resetFilters() {
+  console.log('필터 초기화');
+  document.getElementById('searchInput').value = '';
+  document.getElementById('serviceFilter').value = 'all';
+  document.getElementById('statusFilter').value = 'all';
+  alert('필터가 초기화되었습니다.');
+}
+
+function exportPayments() {
+  console.log('결제내역 내보내기');
+  alert('결제내역을 Excel 파일로 내보냅니다.');
+}
+</script>

@@ -5,45 +5,45 @@
 
 // 캠페인 데이터 초기화 및 통계 계산
 function updateStatistics() {
-  const campaigns = document.querySelectorAll('.campaign-item');
+  const campaigns = document.querySelectorAll(".campaign-item");
   const stats = {
     total: campaigns.length,
     scheduled: 0,
     progress: 0,
-    completed: 0
+    completed: 0,
   };
 
-  campaigns.forEach(campaign => {
-    const status = campaign.getAttribute('data-status');
+  campaigns.forEach((campaign) => {
+    const status = campaign.getAttribute("data-status");
     if (stats.hasOwnProperty(status)) {
       stats[status]++;
     }
   });
 
   // 통계 카드 업데이트
-  document.getElementById('total-count').textContent = stats.total;
-  document.getElementById('scheduled-count').textContent = stats.scheduled;
-  document.getElementById('progress-count').textContent = stats.progress;
-  document.getElementById('completed-count').textContent = stats.completed;
+  document.getElementById("total-count").textContent = stats.total;
+  document.getElementById("scheduled-count").textContent = stats.scheduled;
+  document.getElementById("progress-count").textContent = stats.progress;
+  document.getElementById("completed-count").textContent = stats.completed;
 }
 
 // 필터링 기능: 선택된 상태만 표시
 function filterCampaigns(status) {
-  const campaigns = document.querySelectorAll('.campaign-item');
-  
-  campaigns.forEach(campaign => {
-    if (status === 'all' || campaign.getAttribute('data-status') === status) {
-      campaign.style.display = 'grid';
+  const campaigns = document.querySelectorAll(".campaign-item");
+
+  campaigns.forEach((campaign) => {
+    if (status === "all" || campaign.getAttribute("data-status") === status) {
+      campaign.style.display = "grid";
     } else {
-      campaign.style.display = 'none';
+      campaign.style.display = "none";
     }
   });
 
   // 활성 상태 카드 표시
-  document.querySelectorAll('.stat-card').forEach(card => {
-    card.classList.remove('active');
+  document.querySelectorAll(".stat-card").forEach((card) => {
+    card.classList.remove("active");
   });
-  document.querySelector(`[data-status="${status}"]`).classList.add('active');
+  document.querySelector(`[data-status="${status}"]`).classList.add("active");
 }
 
 // TROY 로고 클릭 시 홈으로 이동 (대시보드 유지)
@@ -54,7 +54,7 @@ function goToHome() {
 
 // 페이지 전환 함수들
 function showCampaignCreate() {
-  loadPageContent('campaign-create.html');
+  loadPageContent("campaign-create.html");
 }
 
 function showClientManagement() {
@@ -67,8 +67,8 @@ function showBulkCampaign() {
 
 // 메인 콘텐츠 영역에 외부 페이지를 비동기 로드
 function loadPageContent(url) {
-  const mainContent = document.querySelector('.main-content');
-  
+  const mainContent = document.querySelector(".main-content");
+
   // 로딩 상태 표시
   mainContent.innerHTML = `
     <div class="loading-container" style="display: flex; justify-content: center; align-items: center; height: 400px;">
@@ -82,24 +82,24 @@ function loadPageContent(url) {
       }
     </style>
   `;
-  
+
   // 페이지 내용을 fetch로 가져와서 메인 영역에 삽입
   fetch(url)
-    .then(response => response.text())
-    .then(html => {
+    .then((response) => response.text())
+    .then((html) => {
       // HTML에서 body 내용만 추출
       const parser = new DOMParser();
-      const doc = parser.parseFromString(html, 'text/html');
+      const doc = parser.parseFromString(html, "text/html");
       const bodyContent = doc.body.innerHTML;
-      
+
       // 메인 콘텐츠 영역에 삽입
       mainContent.innerHTML = bodyContent;
-      
+
       // 필요시 새로운 스크립트들 실행
       executePageScripts(doc);
     })
-    .catch(error => {
-      console.error('페이지 로딩 실패:', error);
+    .catch((error) => {
+      console.error("페이지 로딩 실패:", error);
       mainContent.innerHTML = `
         <div class="error-container" style="text-align: center; padding: 40px;">
           <h3 style="color: #ef4444;">페이지 로딩에 실패했습니다</h3>
@@ -111,18 +111,18 @@ function loadPageContent(url) {
 
 // 로드된 페이지의 스크립트 실행
 function executePageScripts(doc) {
-  const scripts = doc.querySelectorAll('script');
-  scripts.forEach(script => {
+  const scripts = doc.querySelectorAll("script");
+  scripts.forEach((script) => {
     if (script.src) {
       // 외부 스크립트 파일 로드
-      const newScript = document.createElement('script');
+      const newScript = document.createElement("script");
       newScript.src = script.src;
-      newScript.onload = function() {
+      newScript.onload = function () {
         // 스크립트 로드 완료 후 초기화 함수 실행 시도
-        if (script.src.includes('client-management.js')) {
+        if (script.src.includes("client-management.js")) {
           // client-management.js가 로드된 후 앱 초기화
           setTimeout(() => {
-            if (typeof TroyBulkCampaign !== 'undefined') {
+            if (typeof TroyBulkCampaign !== "undefined") {
               window.clientApp = new TroyBulkCampaign();
             }
           }, 100);
@@ -134,7 +134,7 @@ function executePageScripts(doc) {
       try {
         eval(script.textContent);
       } catch (error) {
-        console.error('스크립트 실행 오류:', error);
+        console.error("스크립트 실행 오류:", error);
       }
     }
   });
@@ -142,8 +142,8 @@ function executePageScripts(doc) {
 
 // 클라이언트 관리 콘텐츠를 직접 로드
 function loadClientManagementContent() {
-  const mainContent = document.querySelector('.main-content');
-  
+  const mainContent = document.querySelector(".main-content");
+
   // 로딩 상태 표시
   mainContent.innerHTML = `
     <div class="loading-container" style="display: flex; justify-content: center; align-items: center; height: 400px;">
@@ -157,19 +157,19 @@ function loadClientManagementContent() {
       }
     </style>
   `;
-  
+
   // 0.5초 후 실제 콘텐츠 로드
   setTimeout(() => {
     mainContent.innerHTML = getClientManagementHTML();
-    
+
     // CSS 파일 로드
     if (!document.querySelector('link[href="client-management.css"]')) {
-      const cssLink = document.createElement('link');
-      cssLink.rel = 'stylesheet';
-      cssLink.href = 'client-management.css';
+      const cssLink = document.createElement("link");
+      cssLink.rel = "stylesheet";
+      cssLink.href = "client-management.css";
       document.head.appendChild(cssLink);
     }
-    
+
     // 이벤트 리스너를 직접 바인딩
     bindClientManagementEvents();
   }, 500);
@@ -177,7 +177,7 @@ function loadClientManagementContent() {
 
 // 클라이언트 관리 HTML 콘텐츠 (troy-bulk-campaign.html에서 추출)
 function getClientManagementHTML() {
-  return \`
+  return `
 <div class="header">
     <h1 class="page-title">클라이언트 관리</h1>
     <p class="page-subtitle">클라이언트와 대량 캠페인을 효율적으로 관리하세요</p>
@@ -605,46 +605,50 @@ function getClientManagementHTML() {
         </div>
     </div>
 </div>
-\`;
+`;
 }
 
 // 클라이언트 관리 이벤트 바인딩
 function bindClientManagementEvents() {
   // 새 클라이언트 추가 버튼
-  const addClientBtn = document.getElementById('add-client-btn');
+  const addClientBtn = document.getElementById("add-client-btn");
   if (addClientBtn) {
-    addClientBtn.addEventListener('click', function() {
-      document.getElementById('add-client-modal').style.display = 'block';
+    addClientBtn.addEventListener("click", function () {
+      document.getElementById("add-client-modal").style.display = "block";
     });
   }
 
   // 모달 닫기 버튼들
-  document.querySelectorAll('.modal-close').forEach(btn => {
-    btn.addEventListener('click', function() {
-      this.closest('.modal').style.display = 'none';
+  document.querySelectorAll(".modal-close").forEach((btn) => {
+    btn.addEventListener("click", function () {
+      this.closest(".modal").style.display = "none";
     });
   });
 
   // 모달 외부 클릭 시 닫기
-  document.querySelectorAll('.modal').forEach(modal => {
-    modal.addEventListener('click', function(e) {
+  document.querySelectorAll(".modal").forEach((modal) => {
+    modal.addEventListener("click", function (e) {
       if (e.target === modal) {
-        modal.style.display = 'none';
+        modal.style.display = "none";
       }
     });
   });
 
   // 클라이언트 추가 폼 제출
-  const addClientForm = document.getElementById('add-client-form');
+  const addClientForm = document.getElementById("add-client-form");
   if (addClientForm) {
-    addClientForm.addEventListener('submit', function(e) {
+    addClientForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      
-      const clientName = document.getElementById('client-name-input').value;
-      const businessName = document.getElementById('client-business-name-input').value;
-      const clientUrl = document.getElementById('client-url-input').value;
-      const businessNumber = document.getElementById('client-business-input').value;
-      
+
+      const clientName = document.getElementById("client-name-input").value;
+      const businessName = document.getElementById(
+        "client-business-name-input"
+      ).value;
+      const clientUrl = document.getElementById("client-url-input").value;
+      const businessNumber = document.getElementById(
+        "client-business-input"
+      ).value;
+
       if (clientName && businessName && clientUrl && businessNumber) {
         // 클라이언트 추가 로직
         addNewClient({
@@ -658,67 +662,68 @@ function bindClientManagementEvents() {
           completedCampaigns: 0,
           targetTraffic: 0,
           completedTraffic: 0,
-          executionRate: 0
+          executionRate: 0,
         });
-        
+
         // 폼 리셋 및 모달 닫기
         addClientForm.reset();
-        document.getElementById('add-client-modal').style.display = 'none';
+        document.getElementById("add-client-modal").style.display = "none";
       }
     });
   }
 
   // 대량 캠페인 등록 버튼
-  const bulkCampaignBtn = document.getElementById('bulk-campaign-btn');
+  const bulkCampaignBtn = document.getElementById("bulk-campaign-btn");
   if (bulkCampaignBtn) {
-    bulkCampaignBtn.addEventListener('click', function() {
-      document.getElementById('bulk-campaign-modal').style.display = 'block';
+    bulkCampaignBtn.addEventListener("click", function () {
+      document.getElementById("bulk-campaign-modal").style.display = "block";
     });
   }
 
   // 클라이언트 관리 버튼
-  const clientManagementBtn = document.getElementById('client-management-btn');
+  const clientManagementBtn = document.getElementById("client-management-btn");
   if (clientManagementBtn) {
-    clientManagementBtn.addEventListener('click', function() {
-      document.getElementById('client-management-modal').style.display = 'block';
+    clientManagementBtn.addEventListener("click", function () {
+      document.getElementById("client-management-modal").style.display =
+        "block";
     });
   }
 
   // URL 추가 버튼
-  const addUrlBtn = document.getElementById('add-url-row-btn');
+  const addUrlBtn = document.getElementById("add-url-row-btn");
   if (addUrlBtn) {
-    addUrlBtn.addEventListener('click', function() {
+    addUrlBtn.addEventListener("click", function () {
       addUrlRow();
     });
   }
 
   // 미리보기 버튼
-  const previewBtn = document.getElementById('preview-btn');
+  const previewBtn = document.getElementById("preview-btn");
   if (previewBtn) {
-    previewBtn.addEventListener('click', function() {
+    previewBtn.addEventListener("click", function () {
       previewUrls();
     });
   }
 
   // 대량 등록 버튼
-  const bulkRegisterBtn = document.getElementById('bulk-register-btn');
+  const bulkRegisterBtn = document.getElementById("bulk-register-btn");
   if (bulkRegisterBtn) {
-    bulkRegisterBtn.addEventListener('click', function() {
+    bulkRegisterBtn.addEventListener("click", function () {
       bulkRegisterCampaigns();
     });
   }
 
-  console.log('클라이언트 관리 이벤트 바인딩 완료');
+  console.log("클라이언트 관리 이벤트 바인딩 완료");
 }
 
 // 새 클라이언트 추가
 function addNewClient(clientData) {
-  const clientGrid = document.getElementById('client-dashboard-grid');
+  const clientGrid = document.getElementById("client-dashboard-grid");
   if (!clientGrid) return;
 
-  const clientCard = document.createElement('div');
-  clientCard.className = 'client-card';
-  clientCard.innerHTML = \`
+  const clientCard = document.createElement("div");
+  clientCard.className = "client-card";
+  clientCard.innerHTML = `
     <div class="client-header">
       <h4>\${clientData.name}</h4>
       <span class="client-status active">활성</span>
@@ -742,30 +747,32 @@ function addNewClient(clientData) {
       <button class="btn btn-outline btn-sm" onclick="viewClientDetail('\${clientData.name}')">상세보기</button>
       <button class="btn btn-primary btn-sm" onclick="showBulkCampaignModal()">대량등록</button>
     </div>
-  \`;
+  `;
 
   // 기존 "새 클라이언트를 추가해주세요" 메시지 제거
-  const emptyMessage = clientGrid.querySelector('div[style*="text-align: center"]');
+  const emptyMessage = clientGrid.querySelector(
+    'div[style*="text-align: center"]'
+  );
   if (emptyMessage) {
     emptyMessage.remove();
   }
 
   clientGrid.appendChild(clientCard);
-  
-  console.log('새 클라이언트 추가됨:', clientData.name);
+
+  console.log("새 클라이언트 추가됨:", clientData.name);
 }
 
 // URL 행 추가
 function addUrlRow() {
-  const container = document.getElementById('url-inputs-container');
+  const container = document.getElementById("url-inputs-container");
   if (!container) return;
 
   const rowCount = container.children.length + 1;
-  const newRow = document.createElement('div');
-  newRow.className = 'url-input-row';
-  newRow.setAttribute('data-index', rowCount);
-  
-  newRow.innerHTML = \`
+  const newRow = document.createElement("div");
+  newRow.className = "url-input-row";
+  newRow.setAttribute("data-index", rowCount);
+
+  newRow.innerHTML = `
     <div class="row-header">
       <span class="row-number">\${rowCount}</span>
       <button type="button" class="remove-row-btn" onclick="removeUrlRow(this)">×</button>
@@ -776,111 +783,115 @@ function addUrlRow() {
       <input type="number" class="traffic-input" value="200" min="1" max="9999">
       <span class="unit">개</span>
     </div>
-  \`;
-  
+  `;
+
   container.appendChild(newRow);
 }
 
 // URL 행 제거
 function removeUrlRow(button) {
-  button.closest('.url-input-row').remove();
+  button.closest(".url-input-row").remove();
 }
 
 // 미리보기
 function previewUrls() {
-  console.log('URL 미리보기 실행');
-  const previewSection = document.getElementById('preview-section');
+  console.log("URL 미리보기 실행");
+  const previewSection = document.getElementById("preview-section");
   if (previewSection) {
-    previewSection.style.display = 'block';
+    previewSection.style.display = "block";
   }
 }
 
 // 대량 캠페인 등록
 function bulkRegisterCampaigns() {
-  console.log('대량 캠페인 등록 실행');
-  alert('대량 캠페인이 등록되었습니다!');
+  console.log("대량 캠페인 등록 실행");
+  alert("대량 캠페인이 등록되었습니다!");
 }
 
 // 클라이언트 상세보기
 function viewClientDetail(clientName) {
-  console.log('클라이언트 상세보기:', clientName);
+  console.log("클라이언트 상세보기:", clientName);
   // 클라이언트 상세 섹션 표시 로직 구현
 }
 
 // 대량 캠페인 모달 표시
 function showBulkCampaignModal() {
-  document.getElementById('bulk-campaign-modal').style.display = 'block';
+  document.getElementById("bulk-campaign-modal").style.display = "block";
 }
 
 // 이벤트 리스너
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener("DOMContentLoaded", function () {
   // 통계 초기화
   updateStatistics();
 
   // 통계 카드 클릭 이벤트
-  document.querySelectorAll('.stat-card').forEach(card => {
-    card.addEventListener('click', function() {
-      const status = this.getAttribute('data-status');
+  document.querySelectorAll(".stat-card").forEach((card) => {
+    card.addEventListener("click", function () {
+      const status = this.getAttribute("data-status");
       filterCampaigns(status);
     });
   });
 
   // 로그아웃 기능
-  document.querySelector('.logout').addEventListener('click', function() {
-    window.location.href = '/';
+  document.querySelector(".logout").addEventListener("click", function () {
+    window.location.href = "/";
   });
 
   // 새 캠페인 등록 버튼
-  document.querySelector('.new-campaign-btn').addEventListener('click', function() {
-    alert('새로운 캠페인 등록 기능은 준비 중입니다.');
-  });
+  document
+    .querySelector(".new-campaign-btn")
+    .addEventListener("click", function () {
+      alert("새로운 캠페인 등록 기능은 준비 중입니다.");
+    });
 
   // 메뉴 아이템 클릭 이벤트
-  document.querySelectorAll('.menu-item').forEach(item => {
-    item.addEventListener('click', function() {
-      document.querySelectorAll('.menu-item').forEach(i => i.classList.remove('active'));
-      this.classList.add('active');
+  document.querySelectorAll(".menu-item").forEach((item) => {
+    item.addEventListener("click", function () {
+      document
+        .querySelectorAll(".menu-item")
+        .forEach((i) => i.classList.remove("active"));
+      this.classList.add("active");
     });
   });
 
   // 액션 버튼 클릭 이벤트
-  document.querySelectorAll('.action-btn').forEach(btn => {
-    btn.addEventListener('click', function() {
-      alert('이 기능은 준비 중입니다.');
+  document.querySelectorAll(".action-btn").forEach((btn) => {
+    btn.addEventListener("click", function () {
+      alert("이 기능은 준비 중입니다.");
     });
   });
 
   // 삭제 버튼 클릭 이벤트
-  document.querySelectorAll('.delete-btn').forEach(btn => {
-    btn.addEventListener('click', function() {
-      if (confirm('정말 삭제하시겠습니까?')) {
-        alert('삭제 기능은 준비 중입니다.');
+  document.querySelectorAll(".delete-btn").forEach((btn) => {
+    btn.addEventListener("click", function () {
+      if (confirm("정말 삭제하시겠습니까?")) {
+        alert("삭제 기능은 준비 중입니다.");
       }
     });
   });
 
   // 검색 기능
-  const searchInput = document.getElementById('search-input');
-  const searchBtn = document.getElementById('search-btn');
-  const resetBtn = document.getElementById('reset-btn');
+  const searchInput = document.getElementById("search-input");
+  const searchBtn = document.getElementById("search-btn");
+  const resetBtn = document.getElementById("reset-btn");
 
   if (searchBtn) {
-    searchBtn.addEventListener('click', function() {
+    searchBtn.addEventListener("click", function () {
       const query = searchInput.value.toLowerCase();
       searchCampaigns(query);
     });
   }
 
   if (resetBtn) {
-    resetBtn.addEventListener('click', function() {
-      searchInput.value = '';
-      filterCampaigns('all');
+    resetBtn.addEventListener("click", function () {
+      searchInput.value = "";
+      filterCampaigns("all");
     });
   }
 
   if (searchInput) {
-    searchInput.addEventListener('keypress', function(e) {
-      if (e.key === 'Enter') {
+    searchInput.addEventListener("keypress", function (e) {
+      if (e.key === "Enter") {
         const query = this.value.toLowerCase();
         searchCampaigns(query);
       }
@@ -888,195 +899,181 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   // 기본으로 전체 보기
-  filterCampaigns('all');
+  filterCampaigns("all");
 });
-
-// 공지사항 모달 표시
-function showNoticeBoard() {
-  const modal = document.getElementById('noticeModal');
-  if (modal) {
-    modal.style.display = 'block';
-  }
-}
-
-// 공지사항 모달 닫기
-function hideNoticeBoard() {
-  const modal = document.getElementById('noticeModal');
-  if (modal) {
-    modal.style.display = 'none';
-  }
-}
 
 // 검색 기능
 function searchCampaigns(query) {
-  const campaigns = document.querySelectorAll('.campaign-item');
-  
-  campaigns.forEach(campaign => {
-    const title = campaign.querySelector('h3').textContent.toLowerCase();
-    const id = campaign.querySelector('.campaign-id').textContent.toLowerCase();
-    
+  const campaigns = document.querySelectorAll(".campaign-item");
+
+  campaigns.forEach((campaign) => {
+    const title = campaign.querySelector("h3").textContent.toLowerCase();
+    const id = campaign.querySelector(".campaign-id").textContent.toLowerCase();
+
     if (title.includes(query) || id.includes(query)) {
-      campaign.style.display = 'grid';
+      campaign.style.display = "grid";
     } else {
-      campaign.style.display = 'none';
+      campaign.style.display = "none";
     }
   });
 }
 
-
 // ===== 인라인에서 분리된 스크립트 =====
 
-      // 클라이언트 관리 페이지 로드
-      function showClientManagement() {
-        const mainContent = document.querySelector('.main-content');
-        mainContent.innerHTML = \`
-          <div class="header">
-            <h1 class="page-title">클라이언트 관리</h1>
-            <p class="page-subtitle">클라이언트와 대량 캠페인을 효율적으로 관리하세요</p>
-          </div>
+// 클라이언트 관리 페이지 로드
+function showClientManagement() {
+  const mainContent = document.querySelector(".main-content");
+  mainContent.innerHTML = `
+    <div class="header">
+      <h1 class="page-title">클라이언트 관리</h1>
+      <p class="page-subtitle">클라이언트와 대량 캠페인을 효율적으로 관리하세요</p>
+    </div>
 
-          <section class="section active">
-            <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
-              <h2>클라이언트 관리</h2>
-              <button id="add-client-btn" class="btn btn-primary" onclick="openAddClientModal()">+ 새 클라이언트 추가</button>
-            </div>
+    <section class="section active">
+      <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+        <h2>클라이언트 관리</h2>
+        <button id="add-client-btn" class="btn btn-primary" onclick="openAddClientModal()">+ 새 클라이언트 추가</button>
+      </div>
 
-            <div class="dashboard-stats" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 32px;">
-              <div class="stat-card">
-                <div class="stat-number">0</div>
-                <div class="stat-label">총 캠페인</div>
-              </div>
-              <div class="stat-card">
-                <div class="stat-number">0</div>
-                <div class="stat-label">진행중</div>
-              </div>
-              <div class="stat-card">
-                <div class="stat-number">0</div>
-                <div class="stat-label">완료</div>
-              </div>
-              <div class="stat-card">
-                <div class="stat-number">0</div>
-                <div class="stat-label">총 구매평</div>
-              </div>
-            </div>
+      <div class="dashboard-stats" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 32px;">
+        <div class="stat-card">
+          <div class="stat-number">0</div>
+          <div class="stat-label">총 캠페인</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">0</div>
+          <div class="stat-label">진행중</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">0</div>
+          <div class="stat-label">완료</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">0</div>
+          <div class="stat-label">총 구매평</div>
+        </div>
+      </div>
 
-            <div class="client-dashboard-container">
-              <div class="client-list-section">
-                <h3>클라이언트 목록</h3>
-                <div id="client-dashboard-grid" class="client-dashboard-grid">
-                  <div style="text-align: center; padding: 40px; color: #64748b;">
-                    새 클라이언트를 추가해주세요
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- 클라이언트 추가 모달 -->
-          <div id="add-client-modal" class="modal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000;">
-            <div class="modal-content" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; border-radius: 12px; padding: 24px; width: 90%; max-width: 500px;">
-              <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                <h3>새 클라이언트 추가</h3>
-                <button onclick="closeAddClientModal()" style="background: none; border: none; font-size: 24px; cursor: pointer;">&times;</button>
-              </div>
-              <div class="modal-body">
-                <form onsubmit="addNewClient(event)">
-                  <div style="margin-bottom: 16px;">
-                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">업체명</label>
-                    <input type="text" id="client-name" required style="width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px;">
-                  </div>
-                  <div style="margin-bottom: 16px;">
-                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">사업자명</label>
-                    <input type="text" id="client-business-name" required placeholder="대표자 또는 회사명" style="width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px;">
-                  </div>
-                  <div style="margin-bottom: 16px;">
-                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">대표 URL</label>
-                    <input type="url" id="client-url" required style="width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px;">
-                  </div>
-                  <div style="margin-bottom: 24px;">
-                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">사업자등록번호</label>
-                    <input type="text" id="client-business-number" required style="width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px;">
-                  </div>
-                  <div style="display: flex; gap: 12px; justify-content: flex-end;">
-                    <button type="button" onclick="closeAddClientModal()" style="padding: 12px 24px; border: 1px solid #d1d5db; background: white; border-radius: 8px; cursor: pointer;">취소</button>
-                    <button type="submit" style="padding: 12px 24px; background: #255ffe; color: white; border: none; border-radius: 8px; cursor: pointer;">추가</button>
-                  </div>
-                </form>
-              </div>
+      <div class="client-dashboard-container">
+        <div class="client-list-section">
+          <h3>클라이언트 목록</h3>
+          <div id="client-dashboard-grid" class="client-dashboard-grid">
+            <div style="text-align: center; padding: 40px; color: #64748b;">
+              새 클라이언트를 추가해주세요
             </div>
           </div>
-        \`;
-      }
+        </div>
+      </div>
+    </section>
 
-      function showBulkCampaign() {
-        showClientManagement(); // 같은 페이지로 이동
-      }
-
-      // 모달 관련 함수들
-      function openAddClientModal() {
-        document.getElementById('add-client-modal').style.display = 'block';
-      }
-
-      function closeAddClientModal() {
-        document.getElementById('add-client-modal').style.display = 'none';
-      }
-
-      function addNewClient(event) {
-        event.preventDefault();
-
-        const clientName = document.getElementById('client-name').value;
-        const businessName = document.getElementById('client-business-name').value;
-        const clientUrl = document.getElementById('client-url').value;
-        const businessNumber = document.getElementById('client-business-number').value;
-
-        // 새 클라이언트 카드 추가
-        const clientGrid = document.getElementById('client-dashboard-grid');
-        const emptyMessage = clientGrid.querySelector('div[style*="text-align: center"]');
-        if (emptyMessage) {
-          emptyMessage.remove();
-        }
-
-        const clientCard = document.createElement('div');
-        clientCard.style.cssText = 'background: white; border-radius: 12px; padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);';
-        clientCard.innerHTML = \`
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-            <h4 style="margin: 0; color: #1f2937;">\${clientName}</h4>
-            <span style="background: #10b981; color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px;">활성</span>
-          </div>
-          <div style="margin-bottom: 16px;">
-            <p style="margin: 4px 0; color: #6b7280;">사업자: \${businessName}</p>
-            <p style="margin: 4px 0; color: #6b7280;">URL: \${clientUrl}</p>
-            <p style="margin: 4px 0; color: #6b7280;">등록일: \${new Date().toLocaleDateString('ko-KR')}</p>
-          </div>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px;">
-            <div style="text-align: center;">
-              <div style="font-size: 18px; font-weight: bold; color: #255ffe;">0</div>
-              <div style="font-size: 12px; color: #6b7280;">총 캠페인</div>
+    <!-- 클라이언트 추가 모달 -->
+    <div id="add-client-modal" class="modal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000;">
+      <div class="modal-content" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; border-radius: 12px; padding: 24px; width: 90%; max-width: 500px;">
+        <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <h3>새 클라이언트 추가</h3>
+          <button onclick="closeAddClientModal()" style="background: none; border: none; font-size: 24px; cursor: pointer;">&times;</button>
+        </div>
+        <div class="modal-body">
+          <form onsubmit="addNewClient(event)">
+            <div style="margin-bottom: 16px;">
+              <label style="display: block; margin-bottom: 8px; font-weight: 500;">업체명</label>
+              <input type="text" id="client-name" required style="width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px;">
             </div>
-            <div style="text-align: center;">
-              <div style="font-size: 18px; font-weight: bold; color: #f59e0b;">0</div>
-              <div style="font-size: 12px; color: #6b7280;">진행중</div>
+            <div style="margin-bottom: 16px;">
+              <label style="display: block; margin-bottom: 8px; font-weight: 500;">사업자명</label>
+              <input type="text" id="client-business-name" required placeholder="대표자 또는 회사명" style="width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px;">
             </div>
-          </div>
-          <div style="display: flex; gap: 8px;">
-            <button onclick="viewClientDetail('\${clientName}')" style="flex: 1; padding: 8px 12px; background: #f3f4f6; border: 1px solid #d1d5db; border-radius: 6px; cursor: pointer;">상세보기</button>
-            <button onclick="openBulkCampaignModal()" style="flex: 1; padding: 8px 12px; background: #255ffe; color: white; border: none; border-radius: 6px; cursor: pointer;">대량등록</button>
-          </div>
-        \`;
+            <div style="margin-bottom: 16px;">
+              <label style="display: block; margin-bottom: 8px; font-weight: 500;">대표 URL</label>
+              <input type="url" id="client-url" required style="width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px;">
+            </div>
+            <div style="margin-bottom: 24px;">
+              <label style="display: block; margin-bottom: 8px; font-weight: 500;">사업자등록번호</label>
+              <input type="text" id="client-business-number" required style="width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px;">
+            </div>
+            <div style="display: flex; gap: 12px; justify-content: flex-end;">
+              <button type="button" onclick="closeAddClientModal()" style="padding: 12px 24px; border: 1px solid #d1d5db; background: white; border-radius: 8px; cursor: pointer;">취소</button>
+              <button type="submit" style="padding: 12px 24px; background: #255ffe; color: white; border: none; border-radius: 8px; cursor: pointer;">추가</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  `;
+}
 
-        clientGrid.appendChild(clientCard);
+function showBulkCampaign() {
+  showClientManagement(); // 같은 페이지로 이동
+}
 
-        // 폼 리셋 및 모달 닫기
-        event.target.reset();
-        closeAddClientModal();
-      }
+// 모달 관련 함수들
+function openAddClientModal() {
+  document.getElementById("add-client-modal").style.display = "block";
+}
 
-      function viewClientDetail(clientName) {
-        alert('클라이언트 "' + clientName + '" 상세페이지로 이동합니다.');
-      }
+function closeAddClientModal() {
+  document.getElementById("add-client-modal").style.display = "none";
+}
 
-      function openBulkCampaignModal() {
-        alert('대량 캠페인 등록 모달을 준비 중입니다.');
-      }
-    
+function addNewClient(event) {
+  event.preventDefault();
 
+  const clientName = document.getElementById("client-name").value;
+  const businessName = document.getElementById("client-business-name").value;
+  const clientUrl = document.getElementById("client-url").value;
+  const businessNumber = document.getElementById(
+    "client-business-number"
+  ).value;
+
+  // 새 클라이언트 카드 추가
+  const clientGrid = document.getElementById("client-dashboard-grid");
+  const emptyMessage = clientGrid.querySelector(
+    'div[style*="text-align: center"]'
+  );
+  if (emptyMessage) {
+    emptyMessage.remove();
+  }
+
+  const clientCard = document.createElement("div");
+  clientCard.style.cssText =
+    "background: white; border-radius: 12px; padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);";
+  clientCard.innerHTML = `
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+      <h4 style="margin: 0; color: #1f2937;">\${clientName}</h4>
+      <span style="background: #10b981; color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px;">활성</span>
+    </div>
+    <div style="margin-bottom: 16px;">
+      <p style="margin: 4px 0; color: #6b7280;">사업자: \${businessName}</p>
+      <p style="margin: 4px 0; color: #6b7280;">URL: \${clientUrl}</p>
+      <p style="margin: 4px 0; color: #6b7280;">등록일: \${new Date().toLocaleDateString('ko-KR')}</p>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px;">
+      <div style="text-align: center;">
+        <div style="font-size: 18px; font-weight: bold; color: #255ffe;">0</div>
+        <div style="font-size: 12px; color: #6b7280;">총 캠페인</div>
+      </div>
+      <div style="text-align: center;">
+        <div style="font-size: 18px; font-weight: bold; color: #f59e0b;">0</div>
+        <div style="font-size: 12px; color: #6b7280;">진행중</div>
+      </div>
+    </div>
+    <div style="display: flex; gap: 8px;">
+      <button onclick="viewClientDetail('\${clientName}')" style="flex: 1; padding: 8px 12px; background: #f3f4f6; border: 1px solid #d1d5db; border-radius: 6px; cursor: pointer;">상세보기</button>
+      <button onclick="openBulkCampaignModal()" style="flex: 1; padding: 8px 12px; background: #255ffe; color: white; border: none; border-radius: 6px; cursor: pointer;">대량등록</button>
+    </div>
+  `;
+
+  clientGrid.appendChild(clientCard);
+
+  // 폼 리셋 및 모달 닫기
+  event.target.reset();
+  closeAddClientModal();
+}
+
+function viewClientDetail(clientName) {
+  alert('클라이언트 "' + clientName + '" 상세페이지로 이동합니다.');
+}
+
+function openBulkCampaignModal() {
+  alert("대량 캠페인 등록 모달을 준비 중입니다.");
+}

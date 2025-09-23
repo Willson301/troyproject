@@ -13,7 +13,75 @@ function getCurrentUserRole() {
   return role;
 }
 
-// 공지사항 컴포넌트 로드
+// 서비스 소개 컴포넌트 로드
+async function loadServiceInfo() {
+  try {
+    // 메인 콘텐츠 숨기기
+    hideMainContent();
+
+    // 서비스 소개 HTML 로드
+    const response = await fetch("../html/components/customer-service-intro.html");
+    if (!response.ok) {
+      throw new Error("서비스 소개 컴포넌트를 로드할 수 없습니다.");
+    }
+
+    const htmlContent = await response.text();
+
+    // 메인 콘텐츠 영역에 서비스 소개 삽입
+    const mainContent = document.querySelector(".main-content");
+    if (mainContent) {
+      mainContent.innerHTML = htmlContent;
+
+      // 서비스 소개 CSS 로드
+      loadServiceInfoCSS();
+
+      // 서비스 소개 JS 로드
+      loadServiceInfoJS();
+
+      // 페이지 제목 업데이트
+      updatePageTitle(
+        "서비스 소개",
+        "믿을 수 있는 실용적 마케팅 플랫폼의 핵심 서비스를 소개합니다"
+      );
+
+      // 컴포넌트 초기화
+      setTimeout(() => {
+        if (window.initServiceIntroComponent) {
+          window.initServiceIntroComponent();
+        }
+      }, 100);
+    }
+  } catch (error) {
+    console.error("서비스 소개 로드 중 오류:", error);
+    alert("서비스 소개를 불러오는 중 오류가 발생했습니다.");
+  }
+}
+
+// 클라이언트 관리 로드 (본문만 주입)
+async function loadClientManagement() {
+  try {
+    const res = await fetch("../html/client-management-integrated.html");
+    if (!res.ok) {
+      throw new Error("클라이언트 관리 화면을 로드할 수 없습니다.");
+    }
+    const html = await res.text();
+    const parsed = new DOMParser().parseFromString(html, "text/html");
+    const sourceMain = parsed.querySelector(".main-content");
+    const target = document.querySelector(".main-content");
+    if (target) {
+      target.innerHTML = sourceMain ? sourceMain.innerHTML : html;
+      updatePageTitle(
+        "클라이언트 관리",
+        "클라이언트 현황을 한눈에 확인하고 효율적으로 관리하세요"
+      );
+    }
+  } catch (e) {
+    console.error("클라이언트 관리 로드 오류:", e);
+    alert("클라이언트 관리를 불러오는 중 오류가 발생했습니다.");
+  }
+}
+
+// 공지사항 컴포넌트 로드 (관리자/대행사 공통)
 async function loadNoticeBoard() {
   try {
     // 메인 콘텐츠 숨기기
@@ -57,56 +125,11 @@ async function loadNoticeBoard() {
   }
 }
 
-// 서비스 소개 컴포넌트 로드
-async function loadServiceInfo() {
-  try {
-    // 메인 콘텐츠 숨기기
-    hideMainContent();
-
-    // 서비스 소개 HTML 로드
-    const response = await fetch("../html/components/service-intro.html");
-    if (!response.ok) {
-      throw new Error("서비스 소개 컴포넌트를 로드할 수 없습니다.");
-    }
-
-    const htmlContent = await response.text();
-
-    // 메인 콘텐츠 영역에 서비스 소개 삽입
-    const mainContent = document.querySelector(".main-content");
-    if (mainContent) {
-      mainContent.innerHTML = htmlContent;
-
-      // 서비스 소개 CSS 로드
-      loadServiceInfoCSS();
-
-      // 서비스 소개 JS 로드
-      loadServiceInfoJS();
-
-      // 페이지 제목 업데이트
-      updatePageTitle(
-        "서비스 소개",
-        "믿을 수 있는 실용적 마케팅 플랫폼의 핵심 서비스를 소개합니다"
-      );
-
-      // 컴포넌트 초기화
-      setTimeout(() => {
-        if (window.initServiceIntroComponent) {
-          window.initServiceIntroComponent();
-        }
-      }, 100);
-    }
-  } catch (error) {
-    console.error("서비스 소개 로드 중 오류:", error);
-    alert("서비스 소개를 불러오는 중 오류가 발생했습니다.");
-  }
-}
-
 // 공지사항 CSS 로드
 function loadNoticeBoardCSS() {
-  const existingLink = document.querySelector(
-    'link[href*="notice-board-component.css"]'
-  );
-  if (!existingLink) {
+  if (
+    !document.querySelector('link[href="../css/notice-board-component.css"]')
+  ) {
     const link = document.createElement("link");
     link.rel = "stylesheet";
     link.href = "../css/notice-board-component.css";
@@ -116,10 +139,9 @@ function loadNoticeBoardCSS() {
 
 // 공지사항 JS 로드
 function loadNoticeBoardJS() {
-  const existingScript = document.querySelector(
-    'script[src*="notice-board-component.js"]'
-  );
-  if (!existingScript) {
+  if (
+    !document.querySelector('script[src="../js/notice-board-component.js"]')
+  ) {
     const script = document.createElement("script");
     script.src = "../js/notice-board-component.js";
     script.defer = true;
@@ -165,11 +187,9 @@ async function loadMemberApproval() {
     const htmlContent = await response.text();
 
     // 메인 콘텐츠 컨테이너에 삽입
-    const mainContentContainer = document.getElementById(
-      "main-content-container"
-    );
-    if (mainContentContainer) {
-      mainContentContainer.innerHTML = htmlContent;
+    const mainContent = document.querySelector(".main-content");
+    if (mainContent) {
+      mainContent.innerHTML = htmlContent;
 
       // 회원사 가입승인 CSS 로드
       loadMemberApprovalCSS();
@@ -379,6 +399,107 @@ async function loadCustomerManagement() {
   }
 }
 
+// 고객사 캠페인 현황 로드
+async function loadCustomerCampaign() {
+  try {
+    const response = await fetch("../html/components/customer-campaign.html");
+    if (!response.ok) {
+      throw new Error("고객 캠페인 컴포넌트를 로드할 수 없습니다.");
+    }
+
+    const htmlContent = await response.text();
+
+    const mainContent = document.querySelector(".main-content");
+    if (mainContent) {
+      mainContent.innerHTML = htmlContent;
+
+      // CSS 로드
+      if (!document.querySelector('link[href*="customer-campaign.css"]')) {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "../css/customer-campaign.css";
+        document.head.appendChild(link);
+      }
+
+      // JS 로드 및 초기화
+      const existingScript = document.querySelector(
+        'script[src*="customer-campaign.js"]'
+      );
+      if (!existingScript) {
+        const script = document.createElement("script");
+        script.src = "../js/components/customer-campaign.js";
+        script.defer = true;
+        script.onload = () =>
+          window.initCustomerCampaign && window.initCustomerCampaign();
+        document.head.appendChild(script);
+      } else {
+        window.initCustomerCampaign && window.initCustomerCampaign();
+      }
+
+      updatePageTitle("캠페인 현황", "고객 캠페인 현황을 확인하세요");
+    }
+  } catch (error) {
+    console.error("고객 캠페인 로드 중 오류:", error);
+    alert("고객 캠페인 화면을 불러오는 중 오류가 발생했습니다.");
+  }
+}
+
+// 고객사 스케줄 관리 로드
+async function loadCustomerScheduleManagement() {
+  try {
+    const response = await fetch(
+      "../html/components/customer-schedule-management.html"
+    );
+    if (!response.ok) {
+      throw new Error("고객 스케줄 관리 컴포넌트를 로드할 수 없습니다.");
+    }
+
+    const htmlContent = await response.text();
+
+    const mainContent = document.querySelector(".main-content");
+    if (mainContent) {
+      mainContent.innerHTML = htmlContent;
+
+      // CSS 로드
+      if (
+        !document.querySelector(
+          'link[href*="customer-schedule-management.css"]'
+        )
+      ) {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "../css/customer-schedule-management.css";
+        document.head.appendChild(link);
+      }
+
+      // JS 로드 및 초기화
+      const existingScript = document.querySelector(
+        'script[src*="customer-schedule-management.js"]'
+      );
+      if (!existingScript) {
+        const script = document.createElement("script");
+        script.src = "../js/components/customer-schedule-management.js";
+        script.defer = true;
+        script.onload = () =>
+          window.initCustomerScheduleManagement &&
+          window.initCustomerScheduleManagement();
+        document.head.appendChild(script);
+      } else {
+        window.initCustomerScheduleManagement &&
+          window.initCustomerScheduleManagement();
+      }
+
+      updatePageTitle(
+        "스케줄 관리",
+        "내 캠페인 일정을 한눈에 확인하고 관리하세요"
+      );
+    }
+  } catch (error) {
+    console.error("고객 스케줄 관리 로드 중 오류:", error);
+    alert("고객 스케줄 관리 화면을 불러오는 중 오류가 발생했습니다.");
+  }
+}
+
 // 고객사 관리 CSS 로드
 function loadCustomerManagementCSS() {
   const existingLink = document.querySelector(
@@ -415,11 +536,9 @@ async function loadScheduleManagement() {
 
     const htmlContent = await response.text();
 
-    const mainContentContainer = document.getElementById(
-      "main-content-container"
-    );
-    if (mainContentContainer) {
-      mainContentContainer.innerHTML = htmlContent;
+    const mainContent = document.querySelector(".main-content");
+    if (mainContent) {
+      mainContent.innerHTML = htmlContent;
 
       loadScheduleManagementCSS();
       loadScheduleManagementJS();
@@ -433,6 +552,55 @@ async function loadScheduleManagement() {
   } catch (error) {
     console.error("스케줄 관리 로드 중 오류:", error);
     alert("스케줄 관리를 불러오는 중 오류가 발생했습니다.");
+  }
+}
+
+// 캠페인 관리 컴포넌트 로드 (대행사)
+async function loadCampaignManagement() {
+  try {
+    const response = await fetch("../html/components/campaign-management.html");
+    if (!response.ok) {
+      throw new Error("캠페인 관리 컴포넌트를 로드할 수 없습니다.");
+    }
+
+    const htmlContent = await response.text();
+
+    const mainContent = document.querySelector(".main-content");
+    if (mainContent) {
+      mainContent.innerHTML = htmlContent;
+
+      // CSS 로드
+      if (
+        !document.querySelector('link[href="../css/campaign-management.css"]')
+      ) {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "../css/campaign-management.css";
+        document.head.appendChild(link);
+      }
+
+      // JS 로드
+      if (
+        !document.querySelector(
+          'script[src="../js/components/campaign-management.js"]'
+        )
+      ) {
+        const script = document.createElement("script");
+        script.src = "../js/components/campaign-management.js";
+        script.defer = true;
+        document.head.appendChild(script);
+      }
+
+      // 초기화 함수 호출 (있을 경우)
+      setTimeout(() => {
+        if (window.initCampaignManagementComponent) {
+          window.initCampaignManagementComponent();
+        }
+      }, 100);
+    }
+  } catch (error) {
+    console.error("캠페인 관리 로드 중 오류:", error);
+    alert("캠페인 관리를 불러오는 중 오류가 발생했습니다.");
   }
 }
 
@@ -603,6 +771,230 @@ async function loadPaymentHistory() {
   }
 }
 
+// 대행사 스케줄 관리 로드 (페이지 유지, 본문만 교체)
+async function loadAgencyScheduleManagement() {
+  try {
+    const response = await fetch(
+      "../html/components/agency-schedule-management.html"
+    );
+    if (!response.ok) {
+      throw new Error("스케줄 관리 컴포넌트를 로드할 수 없습니다.");
+    }
+
+    const htmlContent = await response.text();
+    const mainContent = document.querySelector(".main-content");
+    if (mainContent) {
+      mainContent.innerHTML = htmlContent;
+
+      // CSS 로드
+      const existingLink = document.querySelector(
+        'link[href*="agency-schedule-management.css"]'
+      );
+      if (!existingLink) {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "../css/agency-schedule-management.css";
+        document.head.appendChild(link);
+      }
+
+      // JS 로드
+      const existingScript = document.querySelector(
+        'script[src*="agency-schedule-management.js"]'
+      );
+      if (!existingScript) {
+        const script = document.createElement("script");
+        script.src = "../js/components/agency-schedule-management.js";
+        script.defer = true;
+        script.onload = () => {
+          if (window.initAgencyScheduleManagement) {
+            window.initAgencyScheduleManagement();
+          }
+        };
+        document.head.appendChild(script);
+      } else {
+        if (window.initAgencyScheduleManagement) {
+          window.initAgencyScheduleManagement();
+        }
+      }
+    }
+  } catch (error) {
+    console.error("스케줄 관리 로드 중 오류:", error);
+    alert("스케줄 관리를 불러오는 중 오류가 발생했습니다.");
+  }
+}
+
+// 대행사 1:1 문의 로드 (페이지 유지, 본문만 교체)
+async function loadAgencyOneToOne() {
+  try {
+    const response = await fetch("../html/components/agency-one-to-one.html");
+    if (!response.ok) {
+      throw new Error("1:1 문의 컴포넌트를 로드할 수 없습니다.");
+    }
+    const htmlContent = await response.text();
+    const mainContent = document.querySelector(".main-content");
+    if (mainContent) {
+      mainContent.innerHTML = htmlContent;
+
+      // CSS 로드
+      if (!document.querySelector('link[href*="agency-one-to-one.css"]')) {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "../css/agency-one-to-one.css";
+        document.head.appendChild(link);
+      }
+
+      // JS 로드
+      const existingScript = document.querySelector(
+        'script[src*="agency-one-to-one.js"]'
+      );
+      if (!existingScript) {
+        const script = document.createElement("script");
+        script.src = "../js/components/agency-one-to-one.js";
+        script.defer = true;
+        script.onload = () =>
+          window.initAgencyOneToOne && window.initAgencyOneToOne();
+        document.head.appendChild(script);
+      } else {
+        window.initAgencyOneToOne && window.initAgencyOneToOne();
+      }
+    }
+  } catch (error) {
+    console.error("1:1 문의 로드 중 오류:", error);
+    alert("1:1 문의를 불러오는 중 오류가 발생했습니다.");
+  }
+}
+
+// 대행사 결제내역 로드 (페이지 유지, 본문만 교체)
+async function loadAgencyPaymentHistory() {
+  try {
+    const response = await fetch(
+      "../html/components/agency-payment-history.html"
+    );
+    if (!response.ok) {
+      throw new Error("결제내역 컴포넌트를 로드할 수 없습니다.");
+    }
+    const htmlContent = await response.text();
+    const mainContent = document.querySelector(".main-content");
+    if (mainContent) {
+      mainContent.innerHTML = htmlContent;
+
+      // CSS 로드
+      if (!document.querySelector('link[href*="agency-payment-history.css"]')) {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "../css/agency-payment-history.css";
+        document.head.appendChild(link);
+      }
+
+      // JS 로드
+      const existingScript = document.querySelector(
+        'script[src*="agency-payment-history.js"]'
+      );
+      if (!existingScript) {
+        const script = document.createElement("script");
+        script.src = "../js/components/agency-payment-history.js";
+        script.defer = true;
+        script.onload = () =>
+          window.initAgencyPaymentHistory && window.initAgencyPaymentHistory();
+        document.head.appendChild(script);
+      } else {
+        window.initAgencyPaymentHistory && window.initAgencyPaymentHistory();
+      }
+    }
+  } catch (error) {
+    console.error("결제내역 로드 중 오류:", error);
+    alert("결제내역을 불러오는 중 오류가 발생했습니다.");
+  }
+}
+
+// 대행사 나의 정보 로드 (페이지 유지, 본문만 교체)
+async function loadAgencyMyInfo() {
+  try {
+    const response = await fetch("../html/components/agency-my-info.html");
+    if (!response.ok) {
+      throw new Error("나의 정보 컴포넌트를 로드할 수 없습니다.");
+    }
+    const htmlContent = await response.text();
+    const mainContent = document.querySelector(".main-content");
+    if (mainContent) {
+      mainContent.innerHTML = htmlContent;
+
+      // CSS 로드
+      if (!document.querySelector('link[href*="agency-my-info.css"]')) {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "../css/agency-my-info.css";
+        document.head.appendChild(link);
+      }
+
+      // JS 로드
+      const existingScript = document.querySelector(
+        'script[src*="agency-my-info.js"]'
+      );
+      if (!existingScript) {
+        const script = document.createElement("script");
+        script.src = "../js/components/agency-my-info.js";
+        script.defer = true;
+        script.onload = () =>
+          window.initAgencyMyInfo && window.initAgencyMyInfo();
+        document.head.appendChild(script);
+      } else {
+        window.initAgencyMyInfo && window.initAgencyMyInfo();
+      }
+    }
+  } catch (error) {
+    console.error("나의 정보 로드 중 오류:", error);
+    alert("나의 정보를 불러오는 중 오류가 발생했습니다.");
+  }
+}
+
+// 파트너 캠페인 관리 로드 (페이지 유지, 본문만 교체)
+async function loadPartnerCampaignManagement() {
+  try {
+    const response = await fetch(
+      "../html/components/partner-campaign-management.html"
+    );
+    if (!response.ok) {
+      throw new Error("파트너 캠페인 관리 컴포넌트를 로드할 수 없습니다.");
+    }
+    const htmlContent = await response.text();
+    const mainContent = document.querySelector(".main-content");
+    if (mainContent) {
+      mainContent.innerHTML = htmlContent;
+
+      // CSS 로드
+      if (
+        !document.querySelector('link[href*="partner-campaign-management.css"]')
+      ) {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "../css/partner-campaign-management.css";
+        document.head.appendChild(link);
+      }
+
+      // JS 로드
+      const existingScript = document.querySelector(
+        'script[src*="partner-campaign-management.js"]'
+      );
+      if (!existingScript) {
+        const script = document.createElement("script");
+        script.src = "../js/components/partner-campaign-management.js";
+        script.defer = true;
+        script.onload = () =>
+          window.initPartnerCampaignManagement &&
+          window.initPartnerCampaignManagement();
+        document.head.appendChild(script);
+      } else {
+        window.initPartnerCampaignManagement &&
+          window.initPartnerCampaignManagement();
+      }
+    }
+  } catch (error) {
+    console.error("파트너 캠페인 관리 로드 중 오류:", error);
+    alert("파트너 캠페인 관리를 불러오는 중 오류가 발생했습니다.");
+  }
+}
+
 function loadPaymentHistoryCSS() {
   const existingLink = document.querySelector(
     'link[href*="payment-history.css"]'
@@ -637,11 +1029,9 @@ async function loadSupportBoard() {
 
     const htmlContent = await response.text();
 
-    const mainContentContainer = document.getElementById(
-      "main-content-container"
-    );
-    if (mainContentContainer) {
-      mainContentContainer.innerHTML = htmlContent;
+    const mainContent = document.querySelector(".main-content");
+    if (mainContent) {
+      mainContent.innerHTML = htmlContent;
 
       loadSupportBoardCSS();
       loadSupportBoardJS();
@@ -692,11 +1082,9 @@ async function loadPartnerSettlement() {
 
     const htmlContent = await response.text();
 
-    const mainContentContainer = document.getElementById(
-      "main-content-container"
-    );
-    if (mainContentContainer) {
-      mainContentContainer.innerHTML = htmlContent;
+    const mainContent = document.querySelector(".main-content");
+    if (mainContent) {
+      mainContent.innerHTML = htmlContent;
 
       loadPartnerSettlementCSS();
       loadPartnerSettlementJS();
@@ -747,11 +1135,9 @@ async function loadRevenueHistory() {
 
     const htmlContent = await response.text();
 
-    const mainContentContainer = document.getElementById(
-      "main-content-container"
-    );
-    if (mainContentContainer) {
-      mainContentContainer.innerHTML = htmlContent;
+    const mainContent = document.querySelector(".main-content");
+    if (mainContent) {
+      mainContent.innerHTML = htmlContent;
 
       loadRevenueHistoryCSS();
       loadRevenueHistoryJS();
@@ -789,6 +1175,351 @@ function loadRevenueHistoryJS() {
     script.src = "../js/components/revenue-history.js";
     script.defer = true;
     document.head.appendChild(script);
+  }
+}
+
+// 파트너 1:1 문의 컴포넌트 로드
+async function loadPartnerSupport() {
+  try {
+    const response = await fetch("../html/components/partner-support.html");
+    if (!response.ok) {
+      throw new Error("파트너 1:1 문의 컴포넌트를 로드할 수 없습니다.");
+    }
+
+    const htmlContent = await response.text();
+    const mainContent = document.querySelector(".main-content");
+    if (mainContent) {
+      mainContent.innerHTML = htmlContent;
+
+      // CSS 로드
+      if (!document.querySelector('link[href*="partner-support.css"]')) {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "../css/partner-support.css";
+        document.head.appendChild(link);
+      }
+
+      // JS 로드 및 초기화
+      const existingScript = document.querySelector(
+        'script[src*="partner-support.js"]'
+      );
+      if (!existingScript) {
+        const script = document.createElement("script");
+        script.src = "../js/components/partner-support.js";
+        script.defer = true;
+        script.onload = () => {
+          if (window.initPartnerSupport) {
+            window.initPartnerSupport();
+          }
+        };
+        document.head.appendChild(script);
+      } else {
+        if (window.initPartnerSupport) {
+          window.initPartnerSupport();
+        }
+      }
+    }
+  } catch (error) {
+    console.error("파트너 1:1 문의 로드 중 오류:", error);
+    alert("파트너 1:1 문의를 불러오는 중 오류가 발생했습니다.");
+  }
+}
+
+// 파트너 나의 정보 컴포넌트 로드
+async function loadPartnerMyInfo() {
+  try {
+    const response = await fetch("../html/components/partner-my-info.html");
+    if (!response.ok) {
+      throw new Error("파트너 나의 정보 컴포넌트를 로드할 수 없습니다.");
+    }
+
+    const htmlContent = await response.text();
+    const mainContent = document.querySelector(".main-content");
+    if (mainContent) {
+      mainContent.innerHTML = htmlContent;
+
+      // CSS 로드
+      if (!document.querySelector('link[href*="partner-my-info.css"]')) {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "../css/partner-my-info.css";
+        document.head.appendChild(link);
+      }
+
+      // JS 로드 및 초기화
+      const existingScript = document.querySelector(
+        'script[src*="partner-my-info.js"]'
+      );
+      if (!existingScript) {
+        const script = document.createElement("script");
+        script.src = "../js/components/partner-my-info.js";
+        script.defer = true;
+        script.onload = () => {
+          if (window.initPartnerMyInfo) {
+            window.initPartnerMyInfo();
+          }
+        };
+        document.head.appendChild(script);
+      } else {
+        if (window.initPartnerMyInfo) {
+          window.initPartnerMyInfo();
+        }
+      }
+    }
+  } catch (error) {
+    console.error("파트너 나의 정보 로드 중 오류:", error);
+    alert("파트너 나의 정보를 불러오는 중 오류가 발생했습니다.");
+  }
+}
+
+// 파트너 결제내역 컴포넌트 로드
+async function loadPartnerPaymentHistory() {
+  try {
+    const response = await fetch(
+      "../html/components/partner-payment-history.html"
+    );
+    if (!response.ok) {
+      throw new Error("파트너 결제내역 컴포넌트를 로드할 수 없습니다.");
+    }
+
+    const htmlContent = await response.text();
+    const mainContent = document.querySelector(".main-content");
+    if (mainContent) {
+      mainContent.innerHTML = htmlContent;
+
+      // CSS 로드
+      if (
+        !document.querySelector('link[href*="partner-payment-history.css"]')
+      ) {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "../css/partner-payment-history.css";
+        document.head.appendChild(link);
+      }
+
+      // JS 로드 및 초기화
+      const existingScript = document.querySelector(
+        'script[src*="partner-payment-history.js"]'
+      );
+      if (!existingScript) {
+        const script = document.createElement("script");
+        script.src = "../js/components/partner-payment-history.js";
+        script.defer = true;
+        script.onload = () => {
+          if (window.initPartnerPaymentHistory) {
+            window.initPartnerPaymentHistory();
+          }
+        };
+        document.head.appendChild(script);
+      } else {
+        if (window.initPartnerPaymentHistory) {
+          window.initPartnerPaymentHistory();
+        }
+      }
+    }
+  } catch (error) {
+    console.error("파트너 결제내역 로드 중 오류:", error);
+    alert("파트너 결제내역을 불러오는 중 오류가 발생했습니다.");
+  }
+}
+
+// 파트너 결제 정산(별개) 컴포넌트 로드
+async function loadPartnerPaymentSettlement() {
+  try {
+    const response = await fetch(
+      "../html/components/partner-payment-settlement.html"
+    );
+    if (!response.ok) {
+      throw new Error("파트너 결제 정산 컴포넌트를 로드할 수 없습니다.");
+    }
+
+    const htmlContent = await response.text();
+    const mainContent = document.querySelector(".main-content");
+    if (mainContent) {
+      mainContent.innerHTML = htmlContent;
+
+      // CSS 로드
+      if (
+        !document.querySelector('link[href*="partner-payment-settlement.css"]')
+      ) {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "../css/partner-payment-settlement.css";
+        document.head.appendChild(link);
+      }
+
+      // JS 로드 및 초기화
+      const existingScript = document.querySelector(
+        'script[src*="partner-payment-settlement.js"]'
+      );
+      if (!existingScript) {
+        const script = document.createElement("script");
+        script.src = "../js/components/partner-payment-settlement.js";
+        script.defer = true;
+        script.onload = () => {
+          if (window.initPartnerPaymentSettlement) {
+            window.initPartnerPaymentSettlement();
+          }
+        };
+        document.head.appendChild(script);
+      } else {
+        if (window.initPartnerPaymentSettlement) {
+          window.initPartnerPaymentSettlement();
+        }
+      }
+    }
+  } catch (error) {
+    console.error("파트너 결제 정산 로드 중 오류:", error);
+    alert("파트너 결제 정산을 불러오는 중 오류가 발생했습니다.");
+  }
+}
+
+// 파트너 클라이언트 관리 로드
+async function loadPartnerClientManagement() {
+  try {
+    const response = await fetch(
+      "../html/components/partner-client-management.html"
+    );
+    if (!response.ok) {
+      throw new Error("파트너 클라이언트 관리 컴포넌트를 로드할 수 없습니다.");
+    }
+
+    const htmlContent = await response.text();
+    const mainContent = document.querySelector(".main-content");
+    if (mainContent) {
+      mainContent.innerHTML = htmlContent;
+
+      // CSS 로드
+      if (
+        !document.querySelector('link[href*="partner-client-management.css"]')
+      ) {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "../css/partner-client-management.css";
+        document.head.appendChild(link);
+      }
+
+      // JS 로드 및 초기화
+      const existingScript = document.querySelector(
+        'script[src*="partner-client-management.js"]'
+      );
+      if (!existingScript) {
+        const script = document.createElement("script");
+        script.src = "../js/components/partner-client-management.js";
+        script.defer = true;
+        script.onload = () => {
+          if (window.initPartnerClientManagement) {
+            window.initPartnerClientManagement();
+          }
+        };
+        document.head.appendChild(script);
+      } else {
+        if (window.initPartnerClientManagement) {
+          window.initPartnerClientManagement();
+        }
+      }
+    }
+  } catch (error) {
+    console.error("파트너 클라이언트 관리 로드 중 오류:", error);
+    alert("파트너 클라이언트 관리를 불러오는 중 오류가 발생했습니다.");
+  }
+}
+
+// 파트너십 현황 로드
+async function loadPartnershipStatus() {
+  try {
+    const response = await fetch("../html/components/partnership-status.html");
+    if (!response.ok) {
+      throw new Error("파트너십 현황 컴포넌트를 로드할 수 없습니다.");
+    }
+
+    const htmlContent = await response.text();
+    const mainContent = document.querySelector(".main-content");
+    if (mainContent) {
+      mainContent.innerHTML = htmlContent;
+
+      // CSS 로드
+      if (!document.querySelector('link[href*="partnership-status.css"]')) {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "../css/partnership-status.css";
+        document.head.appendChild(link);
+      }
+
+      // JS 로드 및 초기화
+      const existingScript = document.querySelector(
+        'script[src*="partnership-status.js"]'
+      );
+      if (!existingScript) {
+        const script = document.createElement("script");
+        script.src = "../js/components/partnership-status.js";
+        script.defer = true;
+        script.onload = () => {
+          if (window.initPartnershipStatus) {
+            window.initPartnershipStatus();
+          }
+        };
+        document.head.appendChild(script);
+      } else {
+        if (window.initPartnershipStatus) {
+          window.initPartnershipStatus();
+        }
+      }
+    }
+  } catch (error) {
+    console.error("파트너십 현황 로드 중 오류:", error);
+    alert("파트너십 현황을 불러오는 중 오류가 발생했습니다.");
+  }
+}
+
+// 파트너 스케줄 관리 로드
+async function loadPartnerScheduleManagement() {
+  try {
+    const response = await fetch(
+      "../html/components/partner-schedule-management.html"
+    );
+    if (!response.ok) {
+      throw new Error("파트너 스케줄 관리 컴포넌트를 로드할 수 없습니다.");
+    }
+
+    const htmlContent = await response.text();
+    const mainContent = document.querySelector(".main-content");
+    if (mainContent) {
+      mainContent.innerHTML = htmlContent;
+
+      // CSS 로드
+      if (
+        !document.querySelector('link[href*="partner-schedule-management.css"]')
+      ) {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "../css/partner-schedule-management.css";
+        document.head.appendChild(link);
+      }
+
+      // JS 로드 및 초기화
+      const existingScript = document.querySelector(
+        'script[src*="partner-schedule-management.js"]'
+      );
+      if (!existingScript) {
+        const script = document.createElement("script");
+        script.src = "../js/components/partner-schedule-management.js";
+        script.defer = true;
+        script.onload = () => {
+          if (window.initPartnerScheduleManagement) {
+            window.initPartnerScheduleManagement();
+          }
+        };
+        document.head.appendChild(script);
+      } else {
+        if (window.initPartnerScheduleManagement) {
+          window.initPartnerScheduleManagement();
+        }
+      }
+    }
+  } catch (error) {
+    console.error("파트너 스케줄 관리 로드 중 오류:", error);
+    alert("파트너 스케줄 관리를 불러오는 중 오류가 발생했습니다.");
   }
 }
 
@@ -889,6 +1620,129 @@ function toggleRoleBasedMenus() {
   clientMenus.forEach((menu) => {
     menu.style.display = userRole === "client" ? "block" : "none";
   });
+}
+
+// 고객 1:1 문의 로더
+async function loadCustomerOneToOne() {
+  try {
+    const response = await fetch("../html/components/customer-one-to-one.html");
+    if (!response.ok) {
+      throw new Error("고객 1:1 문의 컴포넌트를 로드할 수 없습니다.");
+    }
+    const htmlContent = await response.text();
+    const mainContent = document.querySelector(".main-content");
+    if (mainContent) {
+      mainContent.innerHTML = htmlContent;
+      if (!document.querySelector('link[href*="customer-one-to-one.css"]')) {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "../css/customer-one-to-one.css";
+        document.head.appendChild(link);
+      }
+      const existingScript = document.querySelector(
+        'script[src*="customer-one-to-one.js"]'
+      );
+      if (!existingScript) {
+        const script = document.createElement("script");
+        script.src = "../js/components/customer-one-to-one.js";
+        script.defer = true;
+        script.onload = () =>
+          window.initCustomerOneToOne && window.initCustomerOneToOne();
+        document.head.appendChild(script);
+      } else {
+        window.initCustomerOneToOne && window.initCustomerOneToOne();
+      }
+      updatePageTitle(
+        "1:1 문의",
+        "궁금한 사항을 문의하고 빠른 답변을 받아보세요"
+      );
+    }
+  } catch (error) {
+    console.error("고객 1:1 문의 로드 중 오류:", error);
+    alert("고객 1:1 문의 화면을 불러오는 중 오류가 발생했습니다.");
+  }
+}
+
+// 고객 결제 내역 로더
+async function loadCustomerPaymentHistory() {
+  try {
+    const response = await fetch(
+      "../html/components/customer-payment-history.html"
+    );
+    if (!response.ok) {
+      throw new Error("고객 결제 내역 컴포넌트를 로드할 수 없습니다.");
+    }
+    const htmlContent = await response.text();
+    const mainContent = document.querySelector(".main-content");
+    if (mainContent) {
+      mainContent.innerHTML = htmlContent;
+      if (
+        !document.querySelector('link[href*="customer-payment-history.css"]')
+      ) {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "../css/customer-payment-history.css";
+        document.head.appendChild(link);
+      }
+      const existingScript = document.querySelector(
+        'script[src*="customer-payment-history.js"]'
+      );
+      if (!existingScript) {
+        const script = document.createElement("script");
+        script.src = "../js/components/customer-payment-history.js";
+        script.defer = true;
+        script.onload = () =>
+          window.initCustomerPaymentHistory &&
+          window.initCustomerPaymentHistory();
+        document.head.appendChild(script);
+      } else {
+        window.initCustomerPaymentHistory &&
+          window.initCustomerPaymentHistory();
+      }
+      updatePageTitle("결제 내역", "캠페인 결제 내역을 확인하고 관리하세요");
+    }
+  } catch (error) {
+    console.error("고객 결제 내역 로드 중 오류:", error);
+    alert("고객 결제 내역 화면을 불러오는 중 오류가 발생했습니다.");
+  }
+}
+
+// 고객 나의 정보 로더
+async function loadCustomerMyInfo() {
+  try {
+    const response = await fetch("../html/components/customer-my-info.html");
+    if (!response.ok) {
+      throw new Error("고객 나의 정보 컴포넌트를 로드할 수 없습니다.");
+    }
+    const htmlContent = await response.text();
+    const mainContent = document.querySelector(".main-content");
+    if (mainContent) {
+      mainContent.innerHTML = htmlContent;
+      if (!document.querySelector('link[href*="customer-my-info.css"]')) {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "../css/customer-my-info.css";
+        document.head.appendChild(link);
+      }
+      const existingScript = document.querySelector(
+        'script[src*="customer-my-info.js"]'
+      );
+      if (!existingScript) {
+        const script = document.createElement("script");
+        script.src = "../js/components/customer-my-info.js";
+        script.defer = true;
+        script.onload = () =>
+          window.initCustomerMyInfo && window.initCustomerMyInfo();
+        document.head.appendChild(script);
+      } else {
+        window.initCustomerMyInfo && window.initCustomerMyInfo();
+      }
+      updatePageTitle("나의 정보", "계정 정보를 확인하고 수정하세요");
+    }
+  } catch (error) {
+    console.error("고객 나의 정보 로드 중 오류:", error);
+    alert("고객 나의 정보 화면을 불러오는 중 오류가 발생했습니다.");
+  }
 }
 
 // 대시보드 초기화

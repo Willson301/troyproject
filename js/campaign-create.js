@@ -807,3 +807,33 @@ function payWithDeposit() {
   alert("예치금 결제가 선택되었습니다.");
   // 여기에 예치금 결제 로직 추가
 }
+
+// 대시보드로 돌아가기 함수
+function goBackToDashboard() {
+  // URL 파라미터를 통해 어디서 왔는지 확인
+  const urlParams = new URLSearchParams(window.location.search);
+  const from = urlParams.get("from");
+
+  console.log("From parameter:", from); // 디버깅용
+
+  if (from === "partner") {
+    // 파트너 대시보드에서 온 경우
+    console.log("Going to partner dashboard");
+    window.location.href = "partner-dashboard.html";
+  } else if (from === "agency") {
+    // 대행사 대시보드에서 온 경우
+    console.log("Going to agency dashboard");
+    window.location.href = "agency-dashboard.html";
+  } else {
+    // 파라미터가 없으면 history.back() 시도, 실패하면 기본 대시보드로
+    try {
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = "agency-dashboard.html";
+      }
+    } catch (e) {
+      window.location.href = "agency-dashboard.html";
+    }
+  }
+}

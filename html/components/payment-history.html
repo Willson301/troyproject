@@ -1,699 +1,193 @@
-<div class="main-content">
-  <!-- 헤더 섹션 -->
-  <div style="margin-bottom: 32px">
-    <h1
-      style="
-        color: #1e293b;
-        font-size: 32px;
-        font-weight: 700;
-        margin: 0 0 8px 0;
-      "
-    >
-      통합 결제내역
-    </h1>
-    <p style="color: #6b7280; font-size: 16px; margin: 0 0 16px 0">
-      모든 결제 및 정산 내역을 한 곳에서 관리하세요
-    </p>
-    <button
-      onclick="goBackToMain()"
-      style="
-        padding: 8px 16px;
-        background: #f8fafc;
-        border: 1px solid #255ffe;
-        border-radius: 6px;
-        color: #255ffe;
-        font-weight: 600;
-        cursor: pointer;
-      "
-    >
-      ← 메인으로 돌아가기
-    </button>
+<div class="header">
+  <h1 class="page-title">결제 내역 관리</h1>
+  <p class="page-subtitle">
+    모든 결제 내역을 한눈에 확인하고 엑셀로 다운로드하세요
+  </p>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card" data-status="all">
+    <div class="stat-number" id="total-count">156</div>
+    <div class="stat-label">전체</div>
+  </div>
+  <div class="stat-card" data-status="today">
+    <div class="stat-number" id="today-count" style="color: #10b981">12</div>
+    <div class="stat-label">오늘 결제</div>
+  </div>
+  <div class="stat-card" data-status="this-week">
+    <div class="stat-number" id="week-count" style="color: #3b82f6">48</div>
+    <div class="stat-label">이번주 결제</div>
+  </div>
+  <div class="stat-card" data-status="this-month">
+    <div class="stat-number" id="month-count" style="color: #8b5cf6">89</div>
+    <div class="stat-label">이번달 결제</div>
+  </div>
+</div>
+
+<div class="search-section">
+  <div class="search-controls">
+    <input
+      type="text"
+      class="search-input"
+      placeholder="고객명 또는 캠페인명 검색"
+      id="search-input"
+    />
+    <button class="search-btn" id="search-btn">검색</button>
+    <button class="reset-btn" id="reset-btn">초기화</button>
+    <button class="excel-download-btn" id="excel-btn">📄 엑셀 다운로드</button>
+  </div>
+  <div class="notice-box">
+    결제 내역을 엑셀 파일로 다운로드하여 관리할 수 있습니다.
+  </div>
+</div>
+
+<div class="payment-table-container">
+  <div class="table-header">
+    <h3>결제 내역 테이블</h3>
+    <div class="table-actions">
+      <select id="period-filter" class="filter-select">
+        <option value="all">전체 기간</option>
+        <option value="today">오늘</option>
+        <option value="this-week">이번주</option>
+        <option value="this-month">이번달</option>
+        <option value="last-month">지난달</option>
+      </select>
+      <select id="status-filter" class="filter-select">
+        <option value="all">모든 상태</option>
+        <option value="completed">결제완료</option>
+        <option value="pending">승인대기</option>
+        <option value="rejected">반려</option>
+      </select>
+    </div>
   </div>
 
-  <div
-    style="
-      background: white;
-      border-radius: 8px;
-      padding: 24px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-    "
-  >
-    <div style="margin-bottom: 24px">
-      <h2
-        style="
-          color: #374151;
-          font-size: 20px;
-          font-weight: 600;
-          margin: 0 0 8px 0;
-        "
-      >
-        💳 결제 승인 관리
-      </h2>
-      <p style="color: #9ca3af; font-size: 14px; margin: 0">
-        고객의 결제 요청을 검토하고 승인하여 캠페인을 활성화하세요
-      </p>
-    </div>
-
-    <div
-      style="
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 16px;
-        margin-bottom: 32px;
-      "
-    >
-      <div
-        style="
-          background: #f9fafb;
-          padding: 16px;
-          border-radius: 8px;
-          border: 1px solid #e5e7eb;
-        "
-      >
-        <div style="color: #6b7280; font-size: 12px; margin-bottom: 4px">
-          승인 대기
-        </div>
-        <div style="color: #f59e0b; font-size: 24px; font-weight: 600">5건</div>
-      </div>
-      <div
-        style="
-          background: #f9fafb;
-          padding: 16px;
-          border-radius: 8px;
-          border: 1px solid #e5e7eb;
-        "
-      >
-        <div style="color: #6b7280; font-size: 12px; margin-bottom: 4px">
-          오늘 승인
-        </div>
-        <div style="color: #16a34a; font-size: 24px; font-weight: 600">
-          12건
-        </div>
-      </div>
-      <div
-        style="
-          background: #f9fafb;
-          padding: 16px;
-          border-radius: 8px;
-          border: 1px solid #e5e7eb;
-        "
-      >
-        <div style="color: #6b7280; font-size: 12px; margin-bottom: 4px">
-          총 승인 금액
-        </div>
-        <div style="color: #374151; font-size: 24px; font-weight: 600">
-          ₩8.5M
-        </div>
-      </div>
-      <div
-        style="
-          background: #f9fafb;
-          padding: 16px;
-          border-radius: 8px;
-          border: 1px solid #e5e7eb;
-        "
-      >
-        <div style="color: #6b7280; font-size: 12px; margin-bottom: 4px">
-          반려
-        </div>
-        <div style="color: #dc2626; font-size: 24px; font-weight: 600">1건</div>
-      </div>
-    </div>
-
-    <div style="margin-bottom: 32px">
-      <h3
-        style="
-          margin: 0 0 20px 0;
-          color: #374151;
-          font-size: 18px;
-          font-weight: 600;
-        "
-      >
-        결제 승인 대기 목록
-      </h3>
-      <div style="display: flex; flex-direction: column; gap: 16px">
-        <div
-          style="
-            background: white;
-            border: 1px solid #e5e7eb;
-            border-radius: 8px;
-            padding: 20px;
-          "
-        >
-          <div
-            style="
-              display: flex;
-              justify-content: space-between;
-              align-items: flex-start;
-              margin-bottom: 16px;
-            "
-          >
-            <div>
-              <div
-                style="
-                  color: #374151;
-                  font-weight: 600;
-                  font-size: 16px;
-                  margin-bottom: 4px;
-                "
-              >
-                아이폰 15 프로 케이스 구매평 캠페인
-              </div>
-              <div style="color: #9ca3af; font-size: 12px; margin-bottom: 8px">
-                PAY-2024-0912 • 고객사: 테크노 브랜드
-              </div>
-              <div
-                style="
-                  display: inline-block;
-                  padding: 3px 8px;
-                  background: #fef3c7;
-                  color: #92400e;
-                  border-radius: 12px;
-                  font-size: 10px;
-                  font-weight: 500;
-                "
-              >
-                승인 대기
-              </div>
-            </div>
-            <div style="text-align: right">
-              <div style="color: #374151; font-weight: 600; font-size: 18px">
-                ₩1,200,000
-              </div>
-              <div style="color: #9ca3af; font-size: 11px">
-                신청일: 2024.09.12
-              </div>
-            </div>
-          </div>
-          <div
-            style="
-              background: #f9fafb;
-              padding: 12px;
-              border-radius: 6px;
-              margin-bottom: 16px;
-            "
-          >
-            <div
-              style="
-                display: grid;
-                grid-template-columns: repeat(4, 1fr);
-                gap: 16px;
-                font-size: 12px;
-              "
-            >
-              <div>
-                <div style="color: #6b7280; margin-bottom: 4px">
-                  캠페인 유형
-                </div>
-                <div style="color: #374151; font-weight: 500">제품형</div>
-              </div>
-              <div>
-                <div style="color: #6b7280; margin-bottom: 4px">
-                  구매평 목표
-                </div>
-                <div style="color: #374151; font-weight: 500">100건</div>
-              </div>
-              <div>
-                <div style="color: #6b7280; margin-bottom: 4px">예상 기간</div>
-                <div style="color: #374151; font-weight: 500">14일</div>
-              </div>
-              <div>
-                <div style="color: #6b7280; margin-bottom: 4px">결제 방법</div>
-                <div style="color: #374151; font-weight: 500">예치금</div>
-              </div>
-            </div>
-          </div>
-          <div
-            style="
-              display: flex;
-              justify-content: space-between;
-              align-items: center;
-            "
-          >
-            <div style="color: #9ca3af; font-size: 12px">
-              승인 후 캠페인이 즉시 활성화됩니다
-            </div>
-            <div style="display: flex; gap: 8px">
-              <button
-                onclick="openPayment('PAY-2024-0912')"
-                style="
-                  padding: 6px 12px;
-                  background: #f9fafb;
-                  border: 1px solid #d1d5db;
-                  border-radius: 4px;
-                  color: #6b7280;
-                  font-size: 11px;
-                  cursor: pointer;
-                "
-              >
-                상세 보기
-              </button>
-              <button
-                style="
-                  padding: 6px 12px;
-                  background: #8b5cf6;
-                  border: none;
-                  border-radius: 4px;
-                  color: white;
-                  font-size: 11px;
-                  cursor: pointer;
-                "
-              >
-                스케줄 설정
-              </button>
-              <button
-                onclick="rejectPayment('PAY-2024-0912')"
-                style="
-                  padding: 6px 12px;
-                  background: #dc2626;
-                  border: none;
-                  border-radius: 4px;
-                  color: white;
-                  font-size: 11px;
-                  cursor: pointer;
-                "
-              >
-                반려
-              </button>
-              <button
-                onclick="approvePayment('PAY-2024-0912')"
-                style="
-                  padding: 6px 12px;
-                  background: #16a34a;
-                  border: none;
-                  border-radius: 4px;
-                  color: white;
-                  font-size: 11px;
-                  cursor: pointer;
-                "
-              >
-                승인
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div
-          style="
-            background: white;
-            border: 1px solid #e5e7eb;
-            border-radius: 8px;
-            padding: 20px;
-          "
-        >
-          <div
-            style="
-              display: flex;
-              justify-content: space-between;
-              align-items: flex-start;
-              margin-bottom: 16px;
-            "
-          >
-            <div>
-              <div
-                style="
-                  color: #374151;
-                  font-weight: 600;
-                  font-size: 16px;
-                  margin-bottom: 4px;
-                "
-              >
-                블루투스 이어폰 구매평 캠페인
-              </div>
-              <div style="color: #9ca3af; font-size: 12px; margin-bottom: 8px">
-                PAY-2024-0911 • 고객사: 오디오 컴퍼니
-              </div>
-              <div
-                style="
-                  display: inline-block;
-                  padding: 3px 8px;
-                  background: #fef3c7;
-                  color: #92400e;
-                  border-radius: 12px;
-                  font-size: 10px;
-                  font-weight: 500;
-                "
-              >
-                승인 대기
-              </div>
-            </div>
-            <div style="text-align: right">
-              <div style="color: #374151; font-weight: 600; font-size: 18px">
-                ₩850,000
-              </div>
-              <div style="color: #9ca3af; font-size: 11px">
-                신청일: 2024.09.11
-              </div>
-            </div>
-          </div>
-          <div
-            style="
-              background: #f9fafb;
-              padding: 12px;
-              border-radius: 6px;
-              margin-bottom: 16px;
-            "
-          >
-            <div
-              style="
-                display: grid;
-                grid-template-columns: repeat(4, 1fr);
-                gap: 16px;
-                font-size: 12px;
-              "
-            >
-              <div>
-                <div style="color: #6b7280; margin-bottom: 4px">
-                  캠페인 유형
-                </div>
-                <div style="color: #374151; font-weight: 500">제품형</div>
-              </div>
-              <div>
-                <div style="color: #6b7280; margin-bottom: 4px">
-                  구매평 목표
-                </div>
-                <div style="color: #374151; font-weight: 500">80건</div>
-              </div>
-              <div>
-                <div style="color: #6b7280; margin-bottom: 4px">예상 기간</div>
-                <div style="color: #374151; font-weight: 500">10일</div>
-              </div>
-              <div>
-                <div style="color: #6b7280; margin-bottom: 4px">결제 방법</div>
-                <div style="color: #374151; font-weight: 500">예치금</div>
-              </div>
-            </div>
-          </div>
-          <div
-            style="
-              display: flex;
-              justify-content: space-between;
-              align-items: center;
-            "
-          >
-            <div style="color: #9ca3af; font-size: 12px">
-              승인 후 캠페인이 즉시 활성화됩니다
-            </div>
-            <div style="display: flex; gap: 8px">
-              <button
-                onclick="openPayment('PAY-2024-0911')"
-                style="
-                  padding: 6px 12px;
-                  background: #f9fafb;
-                  border: 1px solid #d1d5db;
-                  border-radius: 4px;
-                  color: #6b7280;
-                  font-size: 11px;
-                  cursor: pointer;
-                "
-              >
-                상세 보기
-              </button>
-              <button
-                style="
-                  padding: 6px 12px;
-                  background: #8b5cf6;
-                  border: none;
-                  border-radius: 4px;
-                  color: white;
-                  font-size: 11px;
-                  cursor: pointer;
-                "
-              >
-                스케줄 설정
-              </button>
-              <button
-                onclick="rejectPayment('PAY-2024-0911')"
-                style="
-                  padding: 6px 12px;
-                  background: #dc2626;
-                  border: none;
-                  border-radius: 4px;
-                  color: white;
-                  font-size: 11px;
-                  cursor: pointer;
-                "
-              >
-                반려
-              </button>
-              <button
-                onclick="approvePayment('PAY-2024-0911')"
-                style="
-                  padding: 6px 12px;
-                  background: #16a34a;
-                  border: none;
-                  border-radius: 4px;
-                  color: white;
-                  font-size: 11px;
-                  cursor: pointer;
-                "
-              >
-                승인
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 최근 처리된 결제 -->
-      <div style="margin-top: 48px; margin-bottom: 32px">
-        <h3
-          style="
-            margin: 0 0 16px 0;
-            color: #374151;
-            font-size: 18px;
-            font-weight: 600;
-          "
-        >
-          최근 처리된 결제
-        </h3>
-        <div style="display: flex; flex-direction: column; gap: 12px">
-          <!-- 승인완료 1 -->
-          <div
-            style="
-              background: white;
-              border: 1px solid #d1e7dd;
-              border-radius: 8px;
-              padding: 16px;
-            "
-          >
-            <div
-              style="
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-              "
-            >
-              <div style="display: flex; align-items: center; gap: 12px">
-                <div
-                  style="
-                    background: #dcfce7;
-                    width: 32px;
-                    height: 32px;
-                    border-radius: 6px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                  "
-                >
-                  <span style="color: #16a34a; font-size: 14px">✅</span>
-                </div>
-                <div>
-                  <div
-                    style="color: #374151; font-weight: 500; font-size: 14px"
-                  >
-                    스마트워치 밴드 리뷰 캠페인
-                  </div>
-                  <div style="color: #9ca3af; font-size: 11px">
-                    PAY-2024-0910 • 승인완료
-                  </div>
-                </div>
-              </div>
-              <div style="text-align: right">
-                <div style="color: #374151; font-weight: 500; font-size: 14px">
-                  ₩950,000
-                </div>
-                <div style="color: #9ca3af; font-size: 10px">2024.09.10</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 승인완료 2 -->
-          <div
-            style="
-              background: white;
-              border: 1px solid #d1e7dd;
-              border-radius: 8px;
-              padding: 16px;
-            "
-          >
-            <div
-              style="
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-              "
-            >
-              <div style="display: flex; align-items: center; gap: 12px">
-                <div
-                  style="
-                    background: #dcfce7;
-                    width: 32px;
-                    height: 32px;
-                    border-radius: 6px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                  "
-                >
-                  <span style="color: #16a34a; font-size: 14px">✅</span>
-                </div>
-                <div>
-                  <div
-                    style="color: #374151; font-weight: 500; font-size: 14px"
-                  >
-                    뷰티 제품 구매평 캠페인
-                  </div>
-                  <div style="color: #9ca3af; font-size: 11px">
-                    PAY-2024-0909 • 승인완료
-                  </div>
-                </div>
-              </div>
-              <div style="text-align: right">
-                <div style="color: #374151; font-weight: 500; font-size: 14px">
-                  ₩720,000
-                </div>
-                <div style="color: #9ca3af; font-size: 10px">2024.09.09</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 반려 1 -->
-          <div
-            style="
-              background: white;
-              border: 1px solid #fecaca;
-              border-radius: 8px;
-              padding: 16px;
-            "
-          >
-            <div
-              style="
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-              "
-            >
-              <div style="display: flex; align-items: center; gap: 12px">
-                <div
-                  style="
-                    background: #fecaca;
-                    width: 32px;
-                    height: 32px;
-                    border-radius: 6px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                  "
-                >
-                  <span style="color: #dc2626; font-size: 14px">❌</span>
-                </div>
-                <div>
-                  <div
-                    style="color: #374151; font-weight: 500; font-size: 14px"
-                  >
-                    게임 아이템 홍보 캠페인
-                  </div>
-                  <div style="color: #9ca3af; font-size: 11px">
-                    PAY-2024-0908 • 반려 (정책 위반)
-                  </div>
-                </div>
-              </div>
-              <div style="text-align: right">
-                <div style="color: #dc2626; font-weight: 500; font-size: 14px">
-                  ₩500,000
-                </div>
-                <div style="color: #9ca3af; font-size: 10px">2024.09.08</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 빠른 작업 -->
-      <div
-        style="
-          background: #f9fafb;
-          padding: 16px;
-          border-radius: 8px;
-          border: 1px solid #e5e7eb;
-        "
-      >
-        <h4
-          style="
-            margin: 0 0 12px 0;
-            color: #374151;
-            font-size: 14px;
-            font-weight: 600;
-          "
-        >
-          빠른 작업
-        </h4>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap">
-          <button
-            style="
-              padding: 8px 16px;
-              background: #16a34a;
-              border: none;
-              border-radius: 6px;
-              color: white;
-              font-size: 12px;
-              cursor: pointer;
-            "
-          >
-            ✅ 일괄 승인
-          </button>
-          <button
-            style="
-              padding: 8px 16px;
-              background: #f59e0b;
-              border: none;
-              border-radius: 6px;
-              color: white;
-              font-size: 12px;
-              cursor: pointer;
-            "
-          >
-            📋 승인 내역 다운로드
-          </button>
-          <button
-            style="
-              padding: 8px 16px;
-              background: #06b6d4;
-              border: none;
-              border-radius: 6px;
-              color: white;
-              font-size: 12px;
-              cursor: pointer;
-            "
-          >
-            📊 승인 통계
-          </button>
-          <button
-            style="
-              padding: 8px 16px;
-              background: #8b5cf6;
-              border: none;
-              border-radius: 6px;
-              color: white;
-              font-size: 12px;
-              cursor: pointer;
-            "
-          >
-            ⚙️ 승인 정책 설정
-          </button>
-        </div>
-      </div>
-    </div>
+  <div class="excel-table">
+    <table id="payment-table">
+      <thead>
+        <tr>
+          <th>번호</th>
+          <th>결제일시</th>
+          <th>고객명</th>
+          <th>캠페인명</th>
+          <th>결제금액</th>
+          <th>결제방법</th>
+          <th>상태</th>
+          <th>비고</th>
+        </tr>
+      </thead>
+      <tbody id="payment-tbody">
+        <tr>
+          <td>PAY-001</td>
+          <td>2025-09-23 14:30</td>
+          <td>테크노 브랜드</td>
+          <td>아이폰 15 프로 케이스 구매평 캠페인</td>
+          <td>₩1,200,000</td>
+          <td>예치금</td>
+          <td><span class="status-badge green">결제완료</span></td>
+          <td>100건 목표, 14일 예상</td>
+        </tr>
+        <tr>
+          <td>PAY-002</td>
+          <td>2025-09-23 11:15</td>
+          <td>오디오 컴퍼니</td>
+          <td>블루투스 이어폰 구매평 캠페인</td>
+          <td>₩850,000</td>
+          <td>예치금</td>
+          <td><span class="status-badge green">결제완료</span></td>
+          <td>80건 목표, 10일 예상</td>
+        </tr>
+        <tr>
+          <td>PAY-003</td>
+          <td>2025-09-23 09:45</td>
+          <td>비약매직</td>
+          <td>신상 스킨케어 체험단</td>
+          <td>₩675,000</td>
+          <td>신용카드</td>
+          <td><span class="status-badge green">결제완료</span></td>
+          <td>50건 목표, 7일 예상</td>
+        </tr>
+        <tr>
+          <td>PAY-004</td>
+          <td>2025-09-22 16:20</td>
+          <td>홈데코 스토리</td>
+          <td>가을 인테리어 리뷰 캠페인</td>
+          <td>₩1,450,000</td>
+          <td>예치금</td>
+          <td><span class="status-badge green">결제완료</span></td>
+          <td>120건 목표, 15일 예상</td>
+        </tr>
+        <tr>
+          <td>PAY-005</td>
+          <td>2025-09-22 13:10</td>
+          <td>피트니스 라이프</td>
+          <td>홈트레이닝 용품 체험단</td>
+          <td>₩920,000</td>
+          <td>신용카드</td>
+          <td><span class="status-badge orange">승인대기</span></td>
+          <td>75건 목표, 12일 예상</td>
+        </tr>
+        <tr>
+          <td>PAY-006</td>
+          <td>2025-09-21 15:30</td>
+          <td>유기농 기업</td>
+          <td>유기농 생수 체험단</td>
+          <td>₩530,000</td>
+          <td>예치금</td>
+          <td><span class="status-badge green">결제완료</span></td>
+          <td>40건 목표, 8일 예상</td>
+        </tr>
+        <tr>
+          <td>PAY-007</td>
+          <td>2025-09-21 11:45</td>
+          <td>브랜드 X</td>
+          <td>럭셔리 패션 리뷰</td>
+          <td>₩2,100,000</td>
+          <td>예치금</td>
+          <td><span class="status-badge green">결제완료</span></td>
+          <td>200건 목표, 20일 예상</td>
+        </tr>
+        <tr>
+          <td>PAY-008</td>
+          <td>2025-09-20 14:15</td>
+          <td>테크 이노베이션</td>
+          <td>스마트폰 액세서리 체험단</td>
+          <td>₩780,000</td>
+          <td>신용카드</td>
+          <td><span class="status-badge red">반려</span></td>
+          <td>정책 위반 - 금지 카테고리</td>
+        </tr>
+        <tr>
+          <td>PAY-009</td>
+          <td>2025-09-20 10:30</td>
+          <td>푸드테크</td>
+          <td>건강식품 체험단 모집</td>
+          <td>₩640,000</td>
+          <td>예치금</td>
+          <td><span class="status-badge green">결제완료</span></td>
+          <td>60건 목표, 10일 예상</td>
+        </tr>
+        <tr>
+          <td>PAY-010</td>
+          <td>2025-09-19 16:45</td>
+          <td>뉴트리션 컴퍼니</td>
+          <td>다이어트 보조제 체험단</td>
+          <td>₩890,000</td>
+          <td>예치금</td>
+          <td><span class="status-badge green">결제완료</span></td>
+          <td>90건 목표, 14일 예상</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
+</div>
+
+<div
+  class="pagination"
+  style="justify-content: center; gap: 8px; margin: 16px 0"
+>
+  <button class="page-btn" disabled>‹</button>
+  <button class="page-btn active">1</button>
+  <button class="page-btn">2</button>
+  <button class="page-btn">3</button>
+  <button class="page-btn">›</button>
 </div>

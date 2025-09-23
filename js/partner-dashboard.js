@@ -21,13 +21,6 @@ document.addEventListener("DOMContentLoaded", function () {
     window.location.href = "/";
   });
 
-  // 새 파트너십 등록 버튼
-  document
-    .querySelector(".new-campaign-btn")
-    .addEventListener("click", function () {
-      alert("새로운 파트너십 등록 기능은 준비 중입니다.");
-    });
-
   // 메뉴 아이템 클릭 이벤트
   document.querySelectorAll(".menu-item").forEach((item) => {
     item.addEventListener("click", function () {

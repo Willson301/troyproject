@@ -1,34 +1,45 @@
-<div class="main-content">
-  <!-- 헤더 섹션 -->
-  <div style="margin-bottom: 32px">
-    <h1
-      style="
-        color: #1e293b;
-        font-size: 32px;
-        font-weight: 700;
-        margin: 0 0 8px 0;
-      "
-    >
-      캠페인 승인/반려
-    </h1>
-    <p style="color: #6b7280; font-size: 16px; margin: 0 0 16px 0">
-      제출된 캠페인을 검토하고 승인 또는 반려 처리하세요
-    </p>
-    <button
-      onclick="goBackToMain()"
-      style="
-        padding: 8px 16px;
-        background: #f8fafc;
-        border: 1px solid #255ffe;
-        border-radius: 6px;
-        color: #255ffe;
-        font-weight: 600;
-        cursor: pointer;
-      "
-    >
-      ← 메인으로 돌아가기
-    </button>
+<div class="header">
+  <h1 class="page-title">캠페인 관리</h1>
+  <p class="page-subtitle">
+    제출된 캠페인을 검토하고 관리하세요
+  </p>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card" data-status="all">
+    <div class="stat-number" id="total-count">6</div>
+    <div class="stat-label">전체</div>
   </div>
+  <div class="stat-card" data-status="pending">
+    <div class="stat-number" id="pending-count" style="color: #f59e0b">3</div>
+    <div class="stat-label">승인대기</div>
+  </div>
+  <div class="stat-card" data-status="approved">
+    <div class="stat-number" id="approved-count" style="color: #10b981">2</div>
+    <div class="stat-label">승인완료</div>
+  </div>
+  <div class="stat-card" data-status="rejected">
+    <div class="stat-number" id="rejected-count" style="color: #ef4444">1</div>
+    <div class="stat-label">반려</div>
+  </div>
+</div>
+
+<div class="search-section">
+  <div class="search-controls">
+    <input
+      type="text"
+      class="search-input"
+      placeholder="캠페인명 또는 고객사명 검색"
+      id="search-input"
+    />
+    <button class="search-btn" id="search-btn">검색</button>
+    <button class="reset-btn" id="reset-btn">초기화</button>
+    <button class="excel-download-btn" id="excel-btn">📄 엑셀 다운로드</button>
+  </div>
+  <div class="notice-box">
+    캠페인 관리 내역을 엑셀 파일로 다운로드하여 관리할 수 있습니다.
+  </div>
+</div>
 
   <div
     style="
@@ -38,835 +49,140 @@
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
     "
   >
-    <div
-      style="
-        display: flex;
-        justify-content: between;
-        align-items: flex-start;
-        margin-bottom: 32px;
-      "
-    >
-      <div>
-        <h2
-          style="
-            margin: 0 0 8px 0;
-            color: #1e293b;
-            font-size: 24px;
-            font-weight: 700;
-          "
-        >
-          📝 캠페인 승인/반려
-        </h2>
-        <p style="margin: 0; color: #64748b; font-size: 14px">
-          제출된 캠페인을 검토하고 승인 또는 반려 처리하세요
-        </p>
+<div class="payment-table-container">
+  <div class="table-header">
+    <h3>캠페인 관리 테이블</h3>
+    <div class="table-actions">
+      <div class="company-type-buttons">
+        <button class="company-btn active" data-type="all">전체</button>
+        <button class="company-btn" data-type="customer">고객사</button>
+        <button class="company-btn" data-type="agency">대행사</button>
+        <button class="company-btn" data-type="partner">파트너사</button>
       </div>
-      <div style="display: flex; gap: 12px; align-items: center">
-        <select
-          style="
-            padding: 8px 12px;
-            border: 2px solid #e5e7eb;
-            border-radius: 6px;
-            font-size: 14px;
-          "
-        >
-          <option>전체 상태</option>
-          <option>승인 대기</option>
-          <option>승인 완료</option>
-          <option>반려</option>
-          <option>수정 요청</option>
-        </select>
-        <select
-          style="
-            padding: 8px 12px;
-            border: 2px solid #e5e7eb;
-            border-radius: 6px;
-            font-size: 14px;
-          "
-        >
-          <option>최근 1주일</option>
-          <option>최근 1개월</option>
-          <option>최근 3개월</option>
-          <option>전체 기간</option>
-        </select>
-        <button
-          style="
-            padding: 8px 16px;
-            background: #f8fafc;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            color: #64748b;
-            font-weight: 500;
-            cursor: pointer;
-          "
-        >
-          📊 승인 현황
-        </button>
-      </div>
-    </div>
-
-    <div
-      style="
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 20px;
-        margin-bottom: 32px;
-      "
-    >
-      <div
-        style="
-          background: white;
-          padding: 20px;
-          border-radius: 8px;
-          border: 1px solid #e5e7eb;
-          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-        "
-      >
-        <div
-          style="
-            color: #f59e0b;
-            font-size: 24px;
-            font-weight: 600;
-            margin-bottom: 8px;
-          "
-        >
-          8
-        </div>
-        <div style="color: #374151; font-weight: 500; margin-bottom: 4px">
-          승인 대기
-        </div>
-        <div style="color: #6b7280; font-size: 12px">평균 검토 1.5일</div>
-      </div>
-      <div
-        style="
-          background: white;
-          padding: 20px;
-          border-radius: 8px;
-          border: 1px solid #e5e7eb;
-          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-        "
-      >
-        <div
-          style="
-            color: #10b981;
-            font-size: 24px;
-            font-weight: 600;
-            margin-bottom: 8px;
-          "
-        >
-          42
-        </div>
-        <div style="color: #374151; font-weight: 500; margin-bottom: 4px">
-          이번 달 승인
-        </div>
-        <div style="color: #6b7280; font-size: 12px">승인율 89%</div>
-      </div>
-      <div
-        style="
-          background: white;
-          padding: 20px;
-          border-radius: 8px;
-          border: 1px solid #e5e7eb;
-          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-        "
-      >
-        <div
-          style="
-            color: #ef4444;
-            font-size: 24px;
-            font-weight: 600;
-            margin-bottom: 8px;
-          "
-        >
-          5
-        </div>
-        <div style="color: #374151; font-weight: 500; margin-bottom: 4px">
-          반려
-        </div>
-        <div style="color: #6b7280; font-size: 12px">주요 사유: 예산</div>
-      </div>
-      <div
-        style="
-          background: white;
-          padding: 20px;
-          border-radius: 8px;
-          border: 1px solid #e5e7eb;
-          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-        "
-      >
-        <div
-          style="
-            color: #3b82f6;
-            font-size: 24px;
-            font-weight: 600;
-            margin-bottom: 8px;
-          "
-        >
-          ₩ 85M
-        </div>
-        <div style="color: #374151; font-weight: 500; margin-bottom: 4px">
-          승인 예산
-        </div>
-        <div style="color: #6b7280; font-size: 12px">이번 달 총액</div>
-      </div>
-    </div>
-
-    <!-- 휴대폰 케이스 제품형 캠페인 카드 -->
-    <div
-      style="
-        background: white;
-        border-radius: 8px;
-        padding: 20px;
-        border: 1px solid #d1d5db;
-        position: relative;
-        margin-bottom: 16px;
-      "
-    >
-        <div style="position: absolute; top: 16px; right: 16px">
-          <span
-            style="
-              padding: 4px 8px;
-              background: #f3f4f6;
-              color: #6b7280;
-              border-radius: 12px;
-              font-size: 11px;
-              font-weight: 500;
-            "
-            >⏳ 승인 대기</span
-          >
-        </div>
-        <div
-          style="
-            display: flex;
-            justify-content: between;
-            align-items: flex-start;
-            margin-bottom: 16px;
-          "
-        >
-          <div style="display: flex; align-items: center; gap: 12px">
-            <div
-              style="
-                background: #f3f4f6;
-                width: 48px;
-                height: 48px;
-                border-radius: 8px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-              "
-            >
-              <span style="color: #6b7280; font-size: 20px">📦</span>
-            </div>
-            <div>
-              <div
-                style="
-                  color: #1e293b;
-                  font-weight: 700;
-                  font-size: 18px;
-                  margin-bottom: 4px;
-                "
-              >
-                휴대폰 케이스 제품형 캠페인
-              </div>
-              <div style="color: #64748b; font-size: 14px">
-                #CAMP-2024-157 • ABC마케팅
-              </div>
-              <div style="color: #64748b; font-size: 12px; margin-top: 4px">
-                제출일: 2024-09-11 • 예산: ₩ 3,500,000
-              </div>
-            </div>
-          </div>
-          <div style="text-align: right">
-            <div
-              style="
-                color: #1e293b;
-                font-weight: 700;
-                font-size: 18px;
-                margin-bottom: 4px;
-              "
-            >
-              대기 1일
-            </div>
-            <div style="color: #f59e0b; font-size: 12px; font-weight: 600">
-              고위험도
-            </div>
-          </div>
-        </div>
-        <div
-          style="
-            background: #f9fafb;
-            padding: 12px;
-            border-radius: 6px;
-            margin-bottom: 16px;
-            border-left: 3px solid #e5e7eb;
-          "
-        >
-          <div
-            style="
-              color: #374151;
-              font-size: 13px;
-              font-weight: 500;
-              margin-bottom: 6px;
-            "
-          >
-            📋 캠페인 개요
-          </div>
-          <div style="color: #6b7280; font-size: 12px; line-height: 1.4">
-            <strong>제품형 캠페인:</strong> 실유저가 제품을 구매하여 리뷰와
-            별점을 작성합니다.<br />
-            제품: 아이폰15 투명 케이스 • 목표: 50개 구매 리뷰 • 기간: 7일<br />
-            로켓배송 상품으로 제품 회수 후 돌려드립니다.
-          </div>
-        </div>
-        <div
-          style="display: flex; justify-content: between; align-items: center"
-        >
-          <div style="display: flex; gap: 8px; align-items: center">
-            <span
-              style="
-                padding: 3px 8px;
-                background: #f3f4f6;
-                color: #374151;
-                border-radius: 12px;
-                font-size: 11px;
-                font-weight: 500;
-              "
-              >📦 제품형</span
-            >
-            <span
-              style="
-                padding: 3px 8px;
-                background: #f3f4f6;
-                color: #6b7280;
-                border-radius: 12px;
-                font-size: 11px;
-              "
-              >휴대폰케이스</span
-            >
-            <span
-              style="
-                padding: 3px 8px;
-                background: #f3f4f6;
-                color: #6b7280;
-                border-radius: 12px;
-                font-size: 11px;
-              "
-              >로켓배송</span
-            >
-            <span style="color: #9ca3af; font-size: 11px"
-              >담당자: 김매니저</span
-            >
-          </div>
-          <div style="display: flex; gap: 8px">
-            <button
-              onclick="openDetail('#CAMP-2024-157')"
-              style="
-                padding: 6px 12px;
-                background: #f9fafb;
-                border: 1px solid #d1d5db;
-                border-radius: 4px;
-                color: #6b7280;
-                font-size: 11px;
-                cursor: pointer;
-              "
-            >
-              상세 보기
-            </button>
-            <button
-              onclick="openSchedule('#CAMP-2024-157')"
-              style="
-                padding: 6px 12px;
-                background: #e0f2fe;
-                border: 1px solid #0284c7;
-                border-radius: 4px;
-                color: #0284c7;
-                font-size: 11px;
-                cursor: pointer;
-              "
-            >
-              📅 스케줄 설정
-            </button>
-            <button
-              onclick="requestRevision('#CAMP-2024-157')"
-              style="
-                padding: 6px 12px;
-                background: #fef3c7;
-                border: 1px solid #d97706;
-                border-radius: 4px;
-                color: #92400e;
-                font-size: 11px;
-                cursor: pointer;
-              "
-            >
-              수정 요청
-            </button>
-            <button
-              onclick="rejectCampaign('#CAMP-2024-157')"
-              style="
-                padding: 6px 12px;
-                background: #fee2e2;
-                border: 1px solid #dc2626;
-                border-radius: 4px;
-                color: #dc2626;
-                font-size: 11px;
-                cursor: pointer;
-              "
-            >
-              반려
-            </button>
-            <button
-              onclick="approveCampaign('#CAMP-2024-157')"
-              style="
-                padding: 6px 12px;
-                background: #374151;
-                border: none;
-                border-radius: 4px;
-                color: white;
-                font-size: 11px;
-                cursor: pointer;
-              "
-            >
-              승인
-            </button>
-          </div>
-        </div>
-    </div>
-
-    <!-- 무선이어폰 유입형 캠페인 카드 -->
-    <div
-      style="
-        background: white;
-        border-radius: 8px;
-        padding: 20px;
-        border: 1px solid #d1d5db;
-        position: relative;
-        margin-bottom: 16px;
-      "
-    >
-        <div style="position: absolute; top: 16px; right: 16px">
-          <span
-            style="
-              padding: 4px 8px;
-              background: #f3f4f6;
-              color: #6b7280;
-              border-radius: 12px;
-              font-size: 11px;
-              font-weight: 500;
-            "
-            >⏳ 승인 대기</span
-          >
-        </div>
-        <div
-          style="
-            display: flex;
-            justify-content: between;
-            align-items: flex-start;
-            margin-bottom: 16px;
-          "
-        >
-          <div style="display: flex; align-items: center; gap: 12px">
-            <div
-              style="
-                background: #f3f4f6;
-                width: 48px;
-                height: 48px;
-                border-radius: 8px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-              "
-            >
-              <span style="color: #6b7280; font-size: 20px">🚚</span>
-            </div>
-            <div>
-              <div
-                style="
-                  color: #1e293b;
-                  font-weight: 700;
-                  font-size: 18px;
-                  margin-bottom: 4px;
-                "
-              >
-                무선이어폰 유입형 캠페인
-              </div>
-              <div style="color: #64748b; font-size: 14px">
-                #CAMP-2024-156 • 디지털에이전시
-              </div>
-              <div style="color: #64748b; font-size: 12px; margin-top: 4px">
-                제출일: 2024-09-10 • 예산: ₩ 2,800,000
-              </div>
-            </div>
-          </div>
-          <div style="text-align: right">
-            <div
-              style="
-                color: #1e293b;
-                font-weight: 700;
-                font-size: 18px;
-                margin-bottom: 4px;
-              "
-            >
-              대기 2일
-            </div>
-            <div style="color: #16a34a; font-size: 12px; font-weight: 600">
-              보통
-            </div>
-          </div>
-        </div>
-        <div
-          style="
-            background: #f9fafb;
-            padding: 12px;
-            border-radius: 6px;
-            margin-bottom: 16px;
-            border-left: 3px solid #e5e7eb;
-          "
-        >
-          <div
-            style="
-              color: #374151;
-              font-size: 13px;
-              font-weight: 500;
-              margin-bottom: 6px;
-            "
-          >
-            📋 캠페인 개요
-          </div>
-          <div style="color: #6b7280; font-size: 12px; line-height: 1.4">
-            <strong>유입형 캠페인:</strong> 상품상세페이지 유입 및 장바구니 담기
-            유도.<br />
-            제품: 무선이어폰 • 목표: 유입 1200건 • 기간: 10일
-          </div>
-        </div>
-        <div
-          style="display: flex; justify-content: between; align-items: center"
-        >
-          <div style="display: flex; gap: 8px; align-items: center">
-            <span
-              style="
-                padding: 3px 8px;
-                background: #f3f4f6;
-                color: #374151;
-                border-radius: 12px;
-                font-size: 11px;
-                font-weight: 500;
-              "
-              >🚚 유입형</span
-            >
-            <span
-              style="
-                padding: 3px 8px;
-                background: #f3f4f6;
-                color: #6b7280;
-                border-radius: 12px;
-                font-size: 11px;
-              "
-              >오디오</span
-            >
-            <span style="color: #9ca3af; font-size: 11px"
-              >담당자: 이매니저</span
-            >
-          </div>
-          <div style="display: flex; gap: 8px">
-            <button
-              onclick="openDetail('#CAMP-2024-156')"
-              style="
-                padding: 6px 12px;
-                background: #f9fafb;
-                border: 1px solid #d1d5db;
-                border-radius: 4px;
-                color: #6b7280;
-                font-size: 11px;
-                cursor: pointer;
-              "
-            >
-              상세 보기
-            </button>
-            <button
-              onclick="openSchedule('#CAMP-2024-156')"
-              style="
-                padding: 6px 12px;
-                background: #e0f2fe;
-                border: 1px solid #0284c7;
-                border-radius: 4px;
-                color: #0284c7;
-                font-size: 11px;
-                cursor: pointer;
-              "
-            >
-              📅 스케줄 설정
-            </button>
-            <button
-              onclick="requestRevision('#CAMP-2024-156')"
-              style="
-                padding: 6px 12px;
-                background: #fef3c7;
-                border: 1px solid #d97706;
-                border-radius: 4px;
-                color: #92400e;
-                font-size: 11px;
-                cursor: pointer;
-              "
-            >
-              수정 요청
-            </button>
-            <button
-              onclick="rejectCampaign('#CAMP-2024-156')"
-              style="
-                padding: 6px 12px;
-                background: #fee2e2;
-                border: 1px solid #dc2626;
-                border-radius: 4px;
-                color: #dc2626;
-                font-size: 11px;
-                cursor: pointer;
-              "
-            >
-              반려
-            </button>
-            <button
-              onclick="approveCampaign('#CAMP-2024-156')"
-              style="
-                padding: 6px 12px;
-                background: #374151;
-                border: none;
-                border-radius: 4px;
-                color: white;
-                font-size: 11px;
-                cursor: pointer;
-              "
-            >
-              승인
-            </button>
-          </div>
-        </div>
-    </div>
-
-    <!-- 보조배터리 제품형 캠페인 카드 -->
-    <div
-      style="
-        background: #f8f9fa;
-        border-radius: 8px;
-        padding: 20px;
-        border: 1px solid #dee2e6;
-        opacity: 0.9;
-        position: relative;
-        margin-bottom: 16px;
-      "
-    >
-          <div style="position: absolute; top: 16px; right: 16px">
-            <span
-              style="
-                padding: 4px 8px;
-                background: #d1e7dd;
-                color: #0f5132;
-                border-radius: 12px;
-                font-size: 11px;
-                font-weight: 500;
-              "
-              >✅ 승인 완료</span
-            >
-          </div>
-          <div
-            style="
-              display: flex;
-              justify-content: between;
-              align-items: flex-start;
-              margin-bottom: 16px;
-            "
-          >
-            <div style="display: flex; align-items: center; gap: 12px">
-              <div
-                style="
-                  background: #e9ecef;
-                  width: 48px;
-                  height: 48px;
-                  border-radius: 8px;
-                  display: flex;
-                  align-items: center;
-                  justify-content: center;
-                "
-              >
-                <span style="color: #6c757d; font-size: 20px">📦</span>
-              </div>
-              <div>
-                <div
-                  style="
-                    color: #1e293b;
-                    font-weight: 700;
-                    font-size: 18px;
-                    margin-bottom: 4px;
-                  "
-                >
-                  보조배터리 제품형 캠페인
-                </div>
-                <div style="color: #64748b; font-size: 14px">
-                  #CAMP-2024-155 • 패션플러스
-                </div>
-                <div style="color: #64748b; font-size: 12px; margin-top: 4px">
-                  승인일: 2024-09-09 • 예산: ₩ 4,200,000
-                </div>
-              </div>
-            </div>
-            <div style="text-align: right">
-              <div
-                style="
-                  color: #16a34a;
-                  font-weight: 700;
-                  font-size: 14px;
-                  margin-bottom: 4px;
-                "
-              >
-                승인 완료
-              </div>
-              <div style="color: #64748b; font-size: 12px">승인자: 관리자</div>
-            </div>
-          </div>
-          <div
-            style="display: flex; justify-content: between; align-items: center"
-          >
-            <div style="display: flex; gap: 8px; align-items: center">
-              <span
-                style="
-                  padding: 3px 8px;
-                  background: #e9ecef;
-                  color: #495057;
-                  border-radius: 12px;
-                  font-size: 11px;
-                  font-weight: 500;
-                "
-                >📦 제품형</span
-              >
-              <span
-                style="
-                  padding: 3px 8px;
-                  background: #e9ecef;
-                  color: #6c757d;
-                  border-radius: 12px;
-                  font-size: 11px;
-                "
-                >보조배터리</span
-              >
-              <span style="color: #adb5bd; font-size: 11px"
-                >진행 중 (45개 완료)</span
-              >
-            </div>
-            <div style="display: flex; gap: 8px">
-              <button
-                style="
-                  padding: 6px 12px;
-                  background: #f8f9fa;
-                  border: 1px solid #dee2e6;
-                  border-radius: 4px;
-                  color: #6c757d;
-                  font-size: 11px;
-                  cursor: pointer;
-                "
-              >
-                진행 현황
-              </button>
-              <button
-                style="
-                  padding: 6px 12px;
-                  background: #d1ecf1;
-                  border: 1px solid #0284c7;
-                  border-radius: 4px;
-                  color: #0284c7;
-                  font-size: 11px;
-                  cursor: pointer;
-                "
-              >
-                📅 스케줄 조회
-              </button>
-              <button
-                style="
-                  padding: 6px 12px;
-                  background: #495057;
-                  border: none;
-                  border-radius: 4px;
-                  color: white;
-                  font-size: 11px;
-                  cursor: pointer;
-                "
-              >
-                상세 보기
-              </button>
-            </div>
-          </div>
-        </div>
-    </div>
-
-    <!-- 페이지네이션 -->
-    <div
-      style="
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 8px;
-        margin-top: 32px;
-      "
-    >
-        <button
-          style="
-            padding: 8px 12px;
-            background: #f8fafc;
-            border: 1px solid #cbd5e1;
-            border-radius: 4px;
-            color: #64748b;
-            cursor: pointer;
-          "
-        >
-          이전
-        </button>
-        <button
-          style="
-            padding: 8px 12px;
-            background: linear-gradient(135deg, #255ffe 0%, #1d4ed8 100%);
-            border: none;
-            border-radius: 4px;
-            color: white;
-            font-weight: 600;
-          "
-        >
-          1
-        </button>
-        <button
-          style="
-            padding: 8px 12px;
-            background: #f8fafc;
-            border: 1px solid #cbd5e1;
-            border-radius: 4px;
-            color: #64748b;
-            cursor: pointer;
-          "
-        >
-          2
-        </button>
-        <button
-          style="
-            padding: 8px 12px;
-            background: #f8fafc;
-            border: 1px solid #cbd5e1;
-            border-radius: 4px;
-            color: #64748b;
-            cursor: pointer;
-          "
-        >
-          3
-        </button>
-        <button
-          style="
-            padding: 8px 12px;
-            background: #f8fafc;
-            border: 1px solid #cbd5e1;
-            border-radius: 4px;
-            color: #64748b;
-            cursor: pointer;
-          "
-        >
-          다음
-        </button>
-      </div>
+      <select id="period-filter" class="filter-select">
+        <option value="all">전체 기간</option>
+        <option value="today">오늘</option>
+        <option value="this-week">이번주</option>
+        <option value="this-month">이번달</option>
+        <option value="last-month">지난달</option>
+      </select>
+      <select id="status-filter" class="filter-select">
+        <option value="all">모든 상태</option>
+        <option value="pending">승인대기</option>
+        <option value="approved">승인완료</option>
+        <option value="rejected">반려</option>
+      </select>
     </div>
   </div>
+
+  <div class="excel-table">
+    <table id="campaign-table">
+      <thead>
+        <tr>
+          <th>번호</th>
+          <th>제출일시</th>
+          <th>캠페인명</th>
+          <th>고객사</th>
+          <th>예산</th>
+          <th>유형</th>
+          <th>상태</th>
+          <th>비고</th>
+        </tr>
+      </thead>
+      <tbody id="campaign-tbody">
+        <tr data-company-type="agency">
+          <td>CAMP-157</td>
+          <td>2025-09-23 14:30</td>
+          <td>휴대폰 케이스 제품형 캠페인</td>
+          <td>ABC마케팅 (대행사)</td>
+          <td>₩3,500,000</td>
+          <td>제품형</td>
+          <td><span class="status-badge orange">승인대기</span></td>
+          <td>
+            <button class="action-btn" onclick="openDetail('CAMP-157')">상세보기</button>
+            <button class="action-btn" onclick="openSchedule('CAMP-157')">스케줄설정</button>
+            <button class="action-btn" onclick="requestRevision('CAMP-157')">수정요청</button>
+            <button class="action-btn danger" onclick="rejectCampaign('CAMP-157')">반려</button>
+          </td>
+        </tr>
+        <tr data-company-type="agency">
+          <td>CAMP-156</td>
+          <td>2025-09-22 16:20</td>
+          <td>무선이어폰 유입형 캠페인</td>
+          <td>디지털에이전시 (대행사)</td>
+          <td>₩2,800,000</td>
+          <td>유입형</td>
+          <td><span class="status-badge orange">승인대기</span></td>
+          <td>
+            <button class="action-btn" onclick="openDetail('CAMP-156')">상세보기</button>
+            <button class="action-btn" onclick="openSchedule('CAMP-156')">스케줄설정</button>
+            <button class="action-btn" onclick="requestRevision('CAMP-156')">수정요청</button>
+            <button class="action-btn danger" onclick="rejectCampaign('CAMP-156')">반려</button>
+          </td>
+        </tr>
+        <tr data-company-type="customer">
+          <td>CAMP-155</td>
+          <td>2025-09-21 15:30</td>
+          <td>보조배터리 제품형 캠페인</td>
+          <td>패션플러스 (고객사)</td>
+          <td>₩4,200,000</td>
+          <td>제품형</td>
+          <td><span class="status-badge green">승인완료</span></td>
+          <td>
+            <button class="action-btn" onclick="openDetail('CAMP-155')">상세보기</button>
+            <button class="action-btn" onclick="openSchedule('CAMP-155')">스케줄설정</button>
+            <button class="action-btn" onclick="requestRevision('CAMP-155')">수정요청</button>
+            <button class="action-btn danger" onclick="rejectCampaign('CAMP-155')">반려</button>
+          </td>
+        </tr>
+        <tr data-company-type="partner">
+          <td>CAMP-154</td>
+          <td>2025-09-20 11:45</td>
+          <td>건강식품 체험단 캠페인</td>
+          <td>헬스파트너 (파트너사)</td>
+          <td>₩1,800,000</td>
+          <td>체험형</td>
+          <td><span class="status-badge green">승인완료</span></td>
+          <td>
+            <button class="action-btn" onclick="openDetail('CAMP-154')">상세보기</button>
+            <button class="action-btn" onclick="openSchedule('CAMP-154')">스케줄설정</button>
+            <button class="action-btn" onclick="requestRevision('CAMP-154')">수정요청</button>
+            <button class="action-btn danger" onclick="rejectCampaign('CAMP-154')">반려</button>
+          </td>
+        </tr>
+        <tr data-company-type="customer">
+          <td>CAMP-153</td>
+          <td>2025-09-19 16:20</td>
+          <td>스마트워치 리뷰 캠페인</td>
+          <td>테크노베이션 (고객사)</td>
+          <td>₩2,500,000</td>
+          <td>리뷰형</td>
+          <td><span class="status-badge red">반려</span></td>
+          <td>
+            <button class="action-btn" onclick="openDetail('CAMP-153')">상세보기</button>
+            <button class="action-btn" onclick="openSchedule('CAMP-153')">스케줄설정</button>
+            <button class="action-btn" onclick="requestRevision('CAMP-153')">수정요청</button>
+            <button class="action-btn danger" onclick="rejectCampaign('CAMP-153')">반려</button>
+          </td>
+        </tr>
+        <tr data-company-type="partner">
+          <td>CAMP-152</td>
+          <td>2025-09-18 13:15</td>
+          <td>뷰티 제품 인플루언서 캠페인</td>
+          <td>뷰티파트너스 (파트너사)</td>
+          <td>₩3,200,000</td>
+          <td>인플루언서</td>
+          <td><span class="status-badge orange">승인대기</span></td>
+          <td>
+            <button class="action-btn" onclick="openDetail('CAMP-152')">상세보기</button>
+            <button class="action-btn" onclick="openSchedule('CAMP-152')">스케줄설정</button>
+            <button class="action-btn" onclick="requestRevision('CAMP-152')">수정요청</button>
+            <button class="action-btn danger" onclick="rejectCampaign('CAMP-152')">반려</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
 </div>

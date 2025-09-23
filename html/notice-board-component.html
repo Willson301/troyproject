@@ -42,6 +42,19 @@
       <button class="search-btn" onclick="applyFilters()">검색</button>
       <button class="reset-btn" onclick="resetFilters()">초기화</button>
     </div>
+
+    <!-- 관리자 전용 버튼 (role이 admin일 때만 표시) -->
+    <div id="adminControls" class="admin-controls" style="display: none">
+      <button class="btn btn-primary" onclick="showAddNoticeModal()">
+        공지사항 등록
+      </button>
+      <button class="btn btn-secondary" onclick="showEditNoticeModal()">
+        수정
+      </button>
+      <button class="btn btn-danger" onclick="showDeleteNoticeModal()">
+        삭제
+      </button>
+    </div>
   </div>
 
   <!-- 공지사항 목록 -->
@@ -223,15 +236,5 @@
       <button class="page-btn">›</button>
     </div>
     <div class="pagination-info">총 8개의 공지사항 (1-8 / 8)</div>
-  </div>
-
-  <!-- 관리자 전용 버튼 (role이 admin일 때만 표시) -->
-  <div id="adminControls" class="admin-controls" style="display: none">
-    <button class="btn btn-primary" onclick="showAddNoticeModal()">
-      공지사항 등록
-    </button>
-    <button class="btn btn-secondary" onclick="showNoticeManagement()">
-      공지사항 관리
-    </button>
   </div>
 </div>

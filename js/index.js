@@ -1,23 +1,32 @@
 // 로그인 버튼 클릭 시
-document.querySelector(".btn").addEventListener("click", function () {
-  const userId = document.getElementById("bizId").value;
+document.querySelector(".btn").addEventListener("click", async function () {
+  const username = document.getElementById("bizId").value;
   const password = document.getElementById("password").value;
 
-  if (!userId || !password) {
+  if (!username || !password) {
     alert("아이디와 비밀번호를 입력해주세요.");
     return;
   }
 
-  // 각 유형별 로그인 처리
-  if (userId === "admin" && password === "1234") {
-    window.location.replace("admin-dashboard.html");
-  } else if (userId === "agency" && password === "1234") {
-    window.location.replace("agency-dashboard.html");
-  } else if (userId === "customer" && password === "1234") {
-    window.location.replace("customer-dashboard.html");
-  } else if (userId === "partner" && password === "1234") {
-    window.location.replace("partner-dashboard.html");
-  } else {
-    alert("아이디 또는 비밀번호가 올바르지 않습니다.");
+  try {
+    const result = await window.authAPI.login(username, password);
+    if (!result.success) {
+      alert("로그인 실패: " + (result.error || "오류"));
+      return;
+    }
+    const userType = result.data.user.userType;
+    if (userType === "admin") {
+      window.location.replace("admin-dashboard.html");
+    } else if (userType === "advertiser") {
+      window.location.replace("customer-dashboard.html");
+    } else if (userType === "agency") {
+      window.location.replace("agency-dashboard.html");
+    } else if (userType === "partner") {
+      window.location.replace("partner-dashboard.html");
+    } else {
+      window.location.replace("customer-dashboard.html");
+    }
+  } catch (e) {
+    alert("로그인 중 오류: " + e.message);
   }
 });

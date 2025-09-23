@@ -1,0 +1,119 @@
+<div class="header">
+  <h1 class="page-title">대행사 대시보드</h1>
+  <p class="page-subtitle">
+    캠페인 현황을 한눈에 확인하고 효율적으로 관리하세요
+  </p>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card" data-status="all">
+    <div class="stat-number" id="total-count">0</div>
+    <div class="stat-label">전체</div>
+  </div>
+  <div class="stat-card" data-status="scheduled">
+    <div class="stat-number" id="scheduled-count">0</div>
+    <div class="stat-label">예정</div>
+  </div>
+  <div class="stat-card" data-status="progress">
+    <div class="stat-number" id="progress-count">0</div>
+    <div class="stat-label">진행중</div>
+  </div>
+  <div class="stat-card" data-status="completed">
+    <div class="stat-number" id="completed-count">0</div>
+    <div class="stat-label">완료</div>
+  </div>
+</div>
+
+<div class="search-section">
+  <div class="search-controls">
+    <input
+      type="text"
+      class="search-input"
+      placeholder="캠페인 제목검색"
+      id="search-input"
+    />
+    <button class="search-btn" id="search-btn">검색</button>
+    <button class="reset-btn" id="reset-btn">초기화</button>
+    <button class="bulk-campaign-btn" id="bulk-btn">캠페인 대량등록</button>
+  </div>
+  <div class="notice-box">
+    대행사 계정으로 관리 중인 캠페인입니다. 클라이언트 요청에 따라 수정이
+    가능합니다.
+  </div>
+</div>
+
+<div class="campaign-list">
+  <div class="campaign-header">
+    <div>이미지</div>
+    <div>캠페인 정보</div>
+    <div>상태</div>
+    <div>현황</div>
+    <div>제출/선정</div>
+    <div>액션</div>
+  </div>
+
+  <div class="campaign-item" data-status="progress">
+    <div class="campaign-image">이미지</div>
+    <div class="campaign-info">
+      <h3>[대행사] 쿠팡 구매평 캠페인</h3>
+      <div class="campaign-id">AG202406149371330A9310</div>
+      <div class="campaign-tags">
+        <span class="tag pick">대행사 추천</span>
+        <span class="tag feature">고수익</span>
+      </div>
+    </div>
+    <div class="campaign-status">
+      <span class="status-badge blue">구매평</span>
+    </div>
+    <div class="campaign-status">150/200</div>
+    <div class="campaign-status">2025-8-03~ 2025-08-21</div>
+    <div class="campaign-actions">
+      <button class="action-btn">수정</button>
+      <button class="delete-btn">삭제</button>
+    </div>
+  </div>
+
+  <div class="campaign-item" data-status="progress">
+    <div class="campaign-image">이미지</div>
+    <div class="campaign-info">
+      <h3>[대행사] 인스타그램 체험단</h3>
+      <div class="campaign-id">AG202402281155995A7017</div>
+    </div>
+    <div class="campaign-status">
+      <span class="status-badge orange">진행중</span>
+    </div>
+    <div class="campaign-status">45/50</div>
+    <div class="campaign-status">2025-08-17</div>
+    <div class="campaign-actions">
+      <button class="action-btn">수정</button>
+      <button class="delete-btn">삭제</button>
+    </div>
+  </div>
+
+  <div class="campaign-item" data-status="completed">
+    <div class="campaign-image">이미지</div>
+    <div class="campaign-info">
+      <h3>[대행사] 네이버 블로그 리뷰</h3>
+      <div class="campaign-id">AG2024022811552153A7024</div>
+    </div>
+    <div class="campaign-status">
+      <span class="status-badge orange">제공형</span>
+    </div>
+    <div class="campaign-status">30/30</div>
+    <div class="campaign-status">2025-08-11</div>
+    <div class="campaign-actions">
+      <button class="action-btn">리뷰확인</button>
+      <button class="action-btn">결과보기</button>
+    </div>
+  </div>
+</div>
+
+<div
+  class="pagination"
+  style="justify-content: center; gap: 8px; margin: 16px 0"
+>
+  <button class="page-btn" disabled>‹</button>
+  <button class="page-btn active">1</button>
+  <button class="page-btn">2</button>
+  <button class="page-btn">›</button>
+</div>
