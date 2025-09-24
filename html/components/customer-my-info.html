@@ -36,13 +36,13 @@
           font-weight: 700;
         "
       >
-        고객기본정보
+        광고주기본정보
       </h1>
       <p
         class="section-description"
         style="font-size: 14px; margin-bottom: 24px; color: #64748b"
       >
-        가입 당시 입력하신 고객님의 사업체정보입니다.
+        가입 당시 입력하신 광고주님의 사업체정보입니다.
       </p>
 
       <div
@@ -117,64 +117,8 @@
             "
             >123-45-67890</span
           >
-          <button
-            class="btn btn-secondary"
-            style="
-              font-size: 12px;
-              padding: 6px 12px;
-              background: white;
-              color: #255ffe;
-              border: 2px solid #255ffe;
-              border-radius: 4px;
-              cursor: pointer;
-            "
-          >
-            변경하기
-          </button>
         </div>
 
-        <div
-          class="info-item"
-          style="display: flex; align-items: center; gap: 12px"
-        >
-          <span
-            class="info-label"
-            style="
-              font-size: 13px;
-              font-weight: 600;
-              color: #374151;
-              min-width: 120px;
-            "
-            >홈페이지</span
-          >
-          <span
-            class="info-value"
-            style="
-              font-size: 14px;
-              padding: 8px 12px;
-              background: #f8fafc;
-              border: 2px solid #e2e8f0;
-              border-radius: 6px;
-              flex: 1;
-              color: #9ca3af;
-            "
-            >미등록</span
-          >
-          <button
-            class="btn btn-secondary"
-            style="
-              font-size: 12px;
-              padding: 6px 12px;
-              background: white;
-              color: #255ffe;
-              border: 2px solid #255ffe;
-              border-radius: 4px;
-              cursor: pointer;
-            "
-          >
-            변경하기
-          </button>
-        </div>
 
         <div
           class="info-item"
@@ -202,6 +146,144 @@
             "
             >CU20250101001</span
           >
+        </div>
+
+        <div
+          class="info-item"
+          style="display: flex; align-items: center; gap: 12px"
+        >
+          <span
+            class="info-label"
+            style="
+              font-size: 13px;
+              font-weight: 600;
+              color: #374151;
+              min-width: 120px;
+            "
+            >은행명</span
+          >
+          <input
+            type="text"
+            class="info-input"
+            style="
+              font-size: 14px;
+              padding: 8px 12px;
+              background: #f8fafc;
+              border: 2px solid #e2e8f0;
+              border-radius: 6px;
+              flex: 1;
+              box-sizing: border-box;
+            "
+            id="bankName"
+            placeholder="은행명을 입력하세요 (예: 국민은행)"
+            readonly
+          />
+        </div>
+
+        <div
+          class="info-item"
+          style="display: flex; align-items: center; gap: 12px"
+        >
+          <span
+            class="info-label"
+            style="
+              font-size: 13px;
+              font-weight: 600;
+              color: #374151;
+              min-width: 120px;
+            "
+            >예금주</span
+          >
+          <input
+            type="text"
+            class="info-input"
+            style="
+              font-size: 14px;
+              padding: 8px 12px;
+              background: #f8fafc;
+              border: 2px solid #e2e8f0;
+              border-radius: 6px;
+              flex: 1;
+              box-sizing: border-box;
+            "
+            id="accountHolder"
+            placeholder="예금주명을 입력하세요"
+            readonly
+          />
+        </div>
+
+        <div
+          class="info-item"
+          style="display: flex; align-items: center; gap: 12px"
+        >
+          <span
+            class="info-label"
+            style="
+              font-size: 13px;
+              font-weight: 600;
+              color: #374151;
+              min-width: 120px;
+            "
+            >계좌번호</span
+          >
+          <input
+            type="text"
+            class="info-input"
+            style="
+              font-size: 14px;
+              padding: 8px 12px;
+              background: #f8fafc;
+              border: 2px solid #e2e8f0;
+              border-radius: 6px;
+              flex: 1;
+              box-sizing: border-box;
+            "
+            id="accountNumber"
+            placeholder="계좌번호를 입력하세요 (숫자만)"
+            maxlength="20"
+            readonly
+          />
+        </div>
+
+        <div
+          class="info-item"
+          style="display: flex; align-items: center; gap: 12px; margin-top: 12px;"
+        >
+          <button
+            class="btn btn-secondary"
+            style="
+              font-size: 14px;
+              padding: 10px 20px;
+              background: white;
+              color: #255ffe;
+              border: 2px solid #255ffe;
+              border-radius: 6px;
+              cursor: pointer;
+              width: 100%;
+            "
+            id="bankEditBtn"
+            onclick="toggleBankEdit()"
+          >
+            변경하기
+          </button>
+          <button
+            class="btn btn-primary"
+            style="
+              font-size: 14px;
+              padding: 10px 20px;
+              background: #255ffe;
+              color: white;
+              border: none;
+              border-radius: 6px;
+              cursor: pointer;
+              width: 100%;
+              display: none;
+            "
+            id="bankSaveBtn"
+            onclick="saveBankInfo()"
+          >
+            저장하기
+          </button>
         </div>
       </div>
 
@@ -303,7 +385,9 @@
               border-radius: 8px;
               box-sizing: border-box;
             "
+            id="contactName"
             placeholder="담당자 성함을 입력해주세요"
+            readonly
           />
         </div>
         <div class="form-group">
@@ -330,7 +414,9 @@
               border-radius: 8px;
               box-sizing: border-box;
             "
+            id="contactEmail"
             placeholder="담당자 이메일을 입력해주세요"
+            readonly
           />
         </div>
         <div class="form-group">
@@ -357,7 +443,9 @@
               border-radius: 8px;
               box-sizing: border-box;
             "
+            id="contactPhone"
             placeholder="담당자 연락처를 입력해주세요"
+            readonly
           />
         </div>
       </div>
@@ -374,11 +462,19 @@
           gap: 12px;
         "
       >
-        <div class="notification-toggle">
-          <input type="checkbox" id="doNotDisturb" class="checkbox-input" />
-          <label for="doNotDisturb" class="checkbox-label"
-            ><span class="checkmark">✓</span></label
-          >
+        <div class="notification-toggle" style="position: relative;">
+          <input
+            type="checkbox"
+            id="doNotDisturb"
+            style="
+              width: 20px;
+              height: 20px;
+              cursor: pointer;
+              accent-color: #255ffe;
+              margin: 0;
+            "
+            checked
+          />
         </div>
         <div>
           <span
@@ -394,11 +490,29 @@
           <span
             class="notification-text"
             style="font-size: 12px; color: #64748b"
-            >밤 10시부터 아침 8시까지 알림을 안받을래요</span
+            >오후 6시부터 아침 9시까지 알림을 안받을래요</span
           >
         </div>
       </div>
 
+      <button
+        class="save-btn"
+        style="
+          width: 100%;
+          font-size: 16px;
+          padding: 16px;
+          background: white;
+          color: #255ffe;
+          border: 2px solid #255ffe;
+          border-radius: 12px;
+          cursor: pointer;
+          font-weight: 600;
+        "
+        id="contactEditBtn"
+        onclick="toggleContactEdit()"
+      >
+        변경하기
+      </button>
       <button
         class="save-btn"
         style="
@@ -411,9 +525,12 @@
           border-radius: 12px;
           cursor: pointer;
           font-weight: 600;
+          display: none;
         "
+        id="contactSaveBtn"
+        onclick="saveContactInfo()"
       >
-        위 내용으로 정보를 수정합니다
+        저장하기
       </button>
     </div>
   </div>
@@ -437,7 +554,7 @@
         font-weight: 700;
       "
     >
-      고객 세금계산서 발급정보
+      광고주 세금계산서 발급정보
     </h2>
     <p
       class="tax-description"
@@ -478,6 +595,7 @@
           "
           id="companyName"
           placeholder="상호/법인명을 입력하세요"
+          readonly
         />
       </div>
       <div
@@ -508,6 +626,7 @@
           "
           id="businessNumber"
           placeholder="사업자등록번호를 입력하세요"
+          readonly
         />
       </div>
       <div
@@ -538,6 +657,7 @@
           "
           id="ceoName"
           placeholder="대표자 성명을 입력하세요"
+          readonly
         />
       </div>
       <div
@@ -568,6 +688,7 @@
           "
           id="businessAddress"
           placeholder="사업장 소재지를 입력하세요"
+          readonly
         />
       </div>
       <div
@@ -598,6 +719,7 @@
           "
           id="businessType"
           placeholder="업태를 입력하세요"
+          readonly
         />
       </div>
       <div
@@ -628,6 +750,7 @@
           "
           id="businessCategory"
           placeholder="종목을 입력하세요"
+          readonly
         />
       </div>
       <div
@@ -658,6 +781,7 @@
           "
           id="taxEmail"
           placeholder="이메일 주소를 입력하세요"
+          readonly
         />
       </div>
     </div>
@@ -670,12 +794,30 @@
         style="
           font-size: 16px;
           padding: 16px 24px;
+          background: white;
+          color: #255ffe;
+          border: 2px solid #255ffe;
+          border-radius: 12px;
+          cursor: pointer;
+          font-weight: 600;
+        "
+        id="taxEditBtn"
+        onclick="toggleTaxEdit()"
+      >
+        변경하기
+      </button>
+      <button
+        class="save-btn"
+        style="
+          font-size: 16px;
+          padding: 16px 24px;
           background: linear-gradient(135deg, #255ffe 0%, #1d4ed8 100%);
           color: white;
           border: none;
           border-radius: 12px;
           cursor: pointer;
           font-weight: 600;
+          display: none;
         "
         id="taxSaveBtn"
         onclick="saveTaxInfo()"

@@ -1,8 +1,14 @@
 const express = require("express");
 const path = require("path");
+const cors = require("cors");
 
 const app = express();
 const PORT = process.env.PORT || 8080;
+
+// 미들웨어
+app.use(cors());
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 // 정적 파일 서빙
 app.use(express.static(path.join(__dirname)));
@@ -13,6 +19,11 @@ app.use("/image", express.static(path.join(__dirname, "image")));
 
 // 메인 페이지
 app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "html", "index.html"));
+});
+
+// index.html 직접 접근
+app.get("/index.html", (req, res) => {
   res.sendFile(path.join(__dirname, "html", "index.html"));
 });
 
@@ -113,9 +124,14 @@ app.get("/partner-register.html", (req, res) => {
   res.sendFile(path.join(__dirname, "html", "partner-register.html"));
 });
 
-// 결제 내역
+// 결제 내역 (레거시 경로 호환: customer-payment-history.html로 전달)
 app.get("/payment-history.html", (req, res) => {
   res.sendFile(path.join(__dirname, "html", "payment-history.html"));
+});
+
+// 고객용 결제 내역
+app.get("/customer-payment-history.html", (req, res) => {
+  res.sendFile(path.join(__dirname, "html", "customer-payment-history.html"));
 });
 
 // 회원가입
@@ -152,6 +168,7 @@ app.get("/troy-simple-campaign.html", (req, res) => {
 app.get("/clean-chatbot-ui.html", (req, res) => {
   res.sendFile(path.join(__dirname, "html", "clean-chatbot-ui.html"));
 });
+
 
 // 서버 시작
 app.listen(PORT, () => {

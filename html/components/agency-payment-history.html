@@ -14,11 +14,15 @@
   </div>
   <div class="stat-card">
     <div class="stat-number" id="empty-stat-1">0건</div>
-    <div class="stat-label">체험단</div>
+    <div class="stat-label">인스타그램쳇럼단</div>
   </div>
   <div class="stat-card">
     <div class="stat-number" id="empty-stat-2">0건</div>
-    <div class="stat-label">콘텐츠제작</div>
+    <div class="stat-label">네이버블로그리뷰</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number" id="empty-stat-3">0건</div>
+    <div class="stat-label">대량캠페인등록</div>
   </div>
 </div>
 
@@ -34,8 +38,9 @@
       <option value="all">전체 서비스</option>
       <option value="review">쿠팡구매평</option>
       <option value="photo">포토구매평</option>
-      <option value="experience">체험단</option>
-      <option value="content">콘텐츠제작</option>
+      <option value="experience">인스타그램쳇럼단</option>
+      <option value="content">네이버블로그리뷰</option>
+      <option value="bulk">대량캠페인등록</option>
     </select>
     <select class="search-input" id="statusFilter" style="min-width: 120px">
       <option value="all">전체 상태</option>
@@ -207,6 +212,34 @@
   align-items: center;
   font-size: 14px;
   transition: background-color 0.2s ease;
+}
+
+.campaign-row * {
+  font-size: 14px !important;
+}
+
+.campaign-date .time {
+  font-size: 12px !important;
+}
+
+.campaign-id {
+  font-size: 12px !important;
+}
+
+.client-contact {
+  font-size: 12px !important;
+}
+
+.service-badge {
+  font-size: 11px !important;
+}
+
+.payment-method {
+  font-size: 12px !important;
+}
+
+.status-badge {
+  font-size: 11px !important;
 }
 
 .campaign-row.clickable {

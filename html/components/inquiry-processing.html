@@ -1,0 +1,240 @@
+<div class="header">
+  <h1 class="page-title">1:1 문의 처리</h1>
+  <p class="page-subtitle">
+    고객의 긴급 문의와 1:1 문의를 신속하게 처리하고 관리하세요
+  </p>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card" data-status="all">
+    <div class="stat-number" id="total-count">89</div>
+    <div class="stat-label">전체</div>
+  </div>
+  <div class="stat-card" data-status="urgent">
+    <div class="stat-number" id="urgent-count" style="color: #ef4444">8</div>
+    <div class="stat-label">긴급</div>
+  </div>
+  <div class="stat-card" data-status="pending">
+    <div class="stat-number" id="pending-count" style="color: #f59e0b">23</div>
+    <div class="stat-label">처리대기</div>
+  </div>
+  <div class="stat-card" data-status="completed">
+    <div class="stat-number" id="completed-count" style="color: #10b981">58</div>
+    <div class="stat-label">처리완료</div>
+  </div>
+</div>
+
+<div class="search-section">
+  <div class="search-controls">
+    <input
+      type="text"
+      class="search-input"
+      placeholder="고객명, 문의내용 또는 문의번호 검색"
+      id="search-input"
+    />
+    <button class="search-btn" id="search-btn">검색</button>
+    <button class="reset-btn" id="reset-btn">초기화</button>
+    <button class="excel-download-btn" id="excel-btn">📄 엑셀 다운로드</button>
+  </div>
+  <div class="notice-box">
+    긴급 문의는 우선적으로 처리해주세요. 문의 내역을 엑셀로 다운로드하여 관리할 수 있습니다.
+  </div>
+</div>
+
+<div class="inquiry-table-container">
+  <div class="table-header">
+    <h3>1:1 문의 처리 테이블</h3>
+    <div class="table-actions">
+      <select id="priority-filter" class="filter-select">
+        <option value="all">모든 우선순위</option>
+        <option value="urgent">긴급</option>
+        <option value="high">높음</option>
+        <option value="normal">보통</option>
+        <option value="low">낮음</option>
+      </select>
+      <select id="status-filter" class="filter-select">
+        <option value="all">모든 상태</option>
+        <option value="pending">처리대기</option>
+        <option value="in-progress">처리중</option>
+        <option value="completed">처리완료</option>
+        <option value="closed">종료</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="excel-table">
+    <table id="inquiry-table">
+      <thead>
+        <tr>
+          <th>문의번호</th>
+          <th>접수일시</th>
+          <th>고객명</th>
+          <th>문의유형</th>
+          <th>우선순위</th>
+          <th>문의내용</th>
+          <th>상태</th>
+          <th>담당자</th>
+          <th>처리</th>
+        </tr>
+      </thead>
+      <tbody id="inquiry-tbody">
+        <tr>
+          <td>INQ-001</td>
+          <td>2025-09-24 09:30</td>
+          <td>테크노 브랜드</td>
+          <td>캠페인 문의</td>
+          <td><span class="priority-badge urgent">긴급</span></td>
+          <td>캠페인 진행 상황 확인 요청</td>
+          <td><span class="status-badge orange">처리대기</span></td>
+          <td>-</td>
+          <td>
+            <div class="action-buttons">
+              <button class="action-btn view" onclick="viewInquiry('INQ-001')">보기</button>
+              <button class="action-btn assign" onclick="assignInquiry('INQ-001')">배정</button>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>INQ-002</td>
+          <td>2025-09-24 08:45</td>
+          <td>오디오 컴퍼니</td>
+          <td>결제 문의</td>
+          <td><span class="priority-badge urgent">긴급</span></td>
+          <td>결제 승인 지연 관련</td>
+          <td><span class="status-badge blue">처리중</span></td>
+          <td>김관리</td>
+          <td>
+            <div class="action-buttons">
+              <button class="action-btn view" onclick="viewInquiry('INQ-002')">보기</button>
+              <button class="action-btn complete" onclick="completeInquiry('INQ-002')">완료</button>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>INQ-003</td>
+          <td>2025-09-24 07:20</td>
+          <td>비약매직</td>
+          <td>계정 문의</td>
+          <td><span class="priority-badge high">높음</span></td>
+          <td>로그인 오류 해결 요청</td>
+          <td><span class="status-badge orange">처리대기</span></td>
+          <td>-</td>
+          <td>
+            <div class="action-buttons">
+              <button class="action-btn view" onclick="viewInquiry('INQ-003')">보기</button>
+              <button class="action-btn assign" onclick="assignInquiry('INQ-003')">배정</button>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>INQ-004</td>
+          <td>2025-09-23 16:15</td>
+          <td>홈데코 스토리</td>
+          <td>일반 문의</td>
+          <td><span class="priority-badge normal">보통</span></td>
+          <td>서비스 이용 방법 안내</td>
+          <td><span class="status-badge green">처리완료</span></td>
+          <td>박상담</td>
+          <td>
+            <div class="action-buttons">
+              <button class="action-btn view" onclick="viewInquiry('INQ-004')">보기</button>
+              <button class="action-btn close" onclick="closeInquiry('INQ-004')">종료</button>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>INQ-005</td>
+          <td>2025-09-23 14:30</td>
+          <td>피트니스 라이프</td>
+          <td>취소 요청</td>
+          <td><span class="priority-badge urgent">긴급</span></td>
+          <td>캠페인 취소 및 환불 요청</td>
+          <td><span class="status-badge blue">처리중</span></td>
+          <td>이매니저</td>
+          <td>
+            <div class="action-buttons">
+              <button class="action-btn view" onclick="viewInquiry('INQ-005')">보기</button>
+              <button class="action-btn complete" onclick="completeInquiry('INQ-005')">완료</button>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>INQ-006</td>
+          <td>2025-09-23 12:45</td>
+          <td>유기농 기업</td>
+          <td>기술 지원</td>
+          <td><span class="priority-badge high">높음</span></td>
+          <td>API 연동 관련 문의</td>
+          <td><span class="status-badge green">처리완료</span></td>
+          <td>최개발</td>
+          <td>
+            <div class="action-buttons">
+              <button class="action-btn view" onclick="viewInquiry('INQ-006')">보기</button>
+              <button class="action-btn close" onclick="closeInquiry('INQ-006')">종료</button>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>INQ-007</td>
+          <td>2025-09-23 11:20</td>
+          <td>브랜드 X</td>
+          <td>정산 문의</td>
+          <td><span class="priority-badge normal">보통</span></td>
+          <td>정산 내역 확인 요청</td>
+          <td><span class="status-badge green">처리완료</span></td>
+          <td>정회계</td>
+          <td>
+            <div class="action-buttons">
+              <button class="action-btn view" onclick="viewInquiry('INQ-007')">보기</button>
+              <button class="action-btn close" onclick="closeInquiry('INQ-007')">종료</button>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>INQ-008</td>
+          <td>2025-09-23 10:15</td>
+          <td>테크 이노베이션</td>
+          <td>계정 문의</td>
+          <td><span class="priority-badge urgent">긴급</span></td>
+          <td>계정 해킹 의심 신고</td>
+          <td><span class="status-badge gray">종료</span></td>
+          <td>보보안</td>
+          <td>
+            <div class="action-buttons">
+              <button class="action-btn view" onclick="viewInquiry('INQ-008')">보기</button>
+              <button class="action-btn reopen" onclick="reopenInquiry('INQ-008')">재개</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div
+  class="pagination"
+  style="justify-content: center; gap: 8px; margin: 16px 0"
+>
+  <button class="page-btn" disabled>‹</button>
+  <button class="page-btn active">1</button>
+  <button class="page-btn">2</button>
+  <button class="page-btn">3</button>
+  <button class="page-btn">›</button>
+</div>
+
+<!-- 문의 상세 모달 -->
+<div id="inquiry-modal" class="modal" style="display: none;">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>문의 상세 정보</h2>
+      <span class="close" onclick="closeModal()">&times;</span>
+    </div>
+    <div class="modal-body" id="modal-body">
+      <!-- 동적으로 내용이 채워집니다 -->
+    </div>
+    <div class="modal-footer">
+      <button class="modal-btn cancel" onclick="closeModal()">닫기</button>
+      <button class="modal-btn primary" id="modal-action-btn">처리</button>
+    </div>
+  </div>
+</div>

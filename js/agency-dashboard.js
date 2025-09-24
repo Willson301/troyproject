@@ -821,6 +821,11 @@ function showBulkCampaignModal() {
 
 // 이벤트 리스너
 document.addEventListener("DOMContentLoaded", function () {
+  // 기본값으로 대행사 캠페인 현황 대시보드 로드
+  if (typeof loadAgencyCampaign === 'function') {
+    loadAgencyCampaign();
+  }
+
   // 통계 초기화
   updateStatistics();
 

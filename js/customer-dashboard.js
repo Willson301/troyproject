@@ -242,6 +242,160 @@ function createTestCampaign() {
   console.log("테스트 캠페인 데이터 생성됨:", testCampaign);
 }
 
+// 캠페인 등록 모달 열기
+function openCampaignModal() {
+  const modal = document.getElementById('campaignModal');
+  const modalBody = document.getElementById('campaignModalBody');
+
+  // campaign-create.html의 body 내용 로드
+  fetch('../html/campaign-create.html')
+    .then(response => response.text())
+    .then(html => {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(html, 'text/html');
+      const bodyContent = doc.body.innerHTML;
+      modalBody.innerHTML = bodyContent;
+
+      // CSS 파일 로드
+      if (!document.querySelector('link[href*="campaign-create.css"]')) {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = '../css/campaign-create.css';
+        document.head.appendChild(link);
+      }
+
+      // JS 기능들을 직접 정의하고 실행
+      setTimeout(() => {
+        initializeCampaignCreateFunctions();
+        modal.style.display = 'block';
+      }, 100);
+    })
+    .catch(error => {
+      console.error('캠페인 등록 모달 로드 중 오류:', error);
+      alert('캠페인 등록 화면을 불러오는 중 오류가 발생했습니다.');
+    });
+}
+
+// 캠페인 등록 모달 닫기
+function closeCampaignModal() {
+  const modal = document.getElementById('campaignModal');
+  modal.style.display = 'none';
+}
+
+// 모달 외부 클릭 방지 (X 버튼으로만 닫을 수 있음)
+window.onclick = function(event) {
+  const modal = document.getElementById('campaignModal');
+  // 외부 클릭해도 모달이 닫히지 않도록 주석 처리
+  // if (event.target === modal) {
+  //   modal.style.display = 'none';
+  // }
+}
+
+// 캠페인 생성 모달용 JavaScript 함수들
+function initializeCampaignCreateFunctions() {
+  // 전역 변수들
+  window.selectedCampaignType = "";
+  window.selectedPlatform = "";
+  window.selectedMission = "";
+
+  // 플랫폼 선택
+  window.selectPlatform = function(card, platform) {
+    document.querySelectorAll('.platform-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    window.selectedPlatform = platform;
+  };
+
+  // 캠페인 타입 선택
+  window.selectCampaignType = function(card, type) {
+    document.querySelectorAll('.campaign-type-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    window.selectedCampaignType = type;
+  };
+
+  // 미션 선택
+  window.selectMission = function(card, mission) {
+    document.querySelectorAll('.campaign-type-grid .campaign-type-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    window.selectedMission = mission;
+
+    // 모든 안내문 숨김
+    document.querySelectorAll('.rocket-review-notice, .rocket-premium-photo-notice, .fake-purchase-notice').forEach(notice => {
+      notice.style.display = 'none';
+    });
+
+    // 선택된 미션에 따라 안내문 표시
+    switch(mission) {
+      case 'rocket-review':
+        const rocketNotice = document.getElementById('rocketReviewNotice');
+        if (rocketNotice) rocketNotice.style.display = 'block';
+        break;
+      case 'rocket-premium-photo':
+        const premiumNotice = document.getElementById('rocketPremiumPhotoNotice');
+        if (premiumNotice) premiumNotice.style.display = 'block';
+        break;
+      case 'fake-purchase':
+        const fakeNotice = document.getElementById('fakePurchaseNotice');
+        if (fakeNotice) fakeNotice.style.display = 'block';
+        break;
+    }
+  };
+
+  // 수량 조정
+  window.adjustQuantity = function(inputId, amount) {
+    const input = document.getElementById(inputId);
+    if (input) {
+      const currentValue = parseInt(input.value) || 0;
+      const newValue = Math.max(50, currentValue + amount);
+      input.value = newValue;
+    }
+  };
+
+  // 제품 가격 조정
+  window.adjustProductPrice = function(amount) {
+    const input = document.getElementById('productPrice');
+    if (input) {
+      const currentValue = parseInt(input.value.replace(/,/g, '')) || 0;
+      const newValue = Math.max(0, currentValue + amount);
+      input.value = newValue.toLocaleString();
+    }
+  };
+
+  // 이미지 업로드 처리
+  const imageInput = document.getElementById('imageInput');
+  const imageUpload = document.getElementById('imageUpload');
+
+  if (imageInput) {
+    imageInput.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          imageUpload.innerHTML = `<img src="${e.target.result}" style="max-width: 100%; max-height: 200px; object-fit: contain;">`;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+  }
+
+  // 폼 제출 처리
+  const campaignForm = document.getElementById('campaignForm');
+  if (campaignForm) {
+    campaignForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('캠페인이 등록되었습니다!');
+      closeCampaignModal();
+    });
+  }
+
+  // 대시보드로 돌아가기 버튼 숨김 처리
+  const backBtn = document.querySelector('.back-btn');
+  if (backBtn) {
+    backBtn.style.display = 'none';
+  }
+
+  console.log('캠페인 생성 함수들이 초기화되었습니다.');
+}
+
 // 이벤트 리스너
 document.addEventListener("DOMContentLoaded", function () {
   console.log("DOM 로드 완료");
@@ -251,10 +405,10 @@ document.addEventListener("DOMContentLoaded", function () {
     console.log("테스트 캠페인 생성 시작");
     createTestCampaign();
 
-    // 저장된 캠페인 로드
-    console.log("캠페인 로드 시작");
-    loadCampaigns();
-    console.log("캠페인 로드 완료");
+    // 기본값으로 캠페인 현황 대시보드 로드
+    console.log("캠페인 현황 대시보드 로드 시작");
+    loadCustomerCampaign();
+    console.log("캠페인 현황 대시보드 로드 완료");
   } catch (error) {
     console.error("에러 발생:", error);
   }

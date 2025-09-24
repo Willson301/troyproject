@@ -31,15 +31,10 @@
           <div class="user-role">고객</div>
         </div>
 
-        <div class="mini-deposit">
-          <div class="mini-deposit-amount">32</div>
-          <div class="mini-deposit-label">예치금잔액</div>
-          <button class="mini-deposit-btn">충전</button>
-        </div>
 
         <button
           class="new-campaign-btn"
-          onclick="window.location.href='campaign-create.html'"
+          onclick="openCampaignModal()"
         >
           새로운 캠페인 등록
         </button>
@@ -77,10 +72,20 @@
 
       <!-- 메인 콘텐츠 -->
       <div class="main-content">
-  
+
         </div>
 
-       
+        <!-- 캠페인 등록 모달 -->
+        <div id="campaignModal" class="campaign-modal" style="display: none;">
+          <div class="campaign-modal-content">
+            <div class="campaign-modal-header">
+              <span class="campaign-modal-close" onclick="closeCampaignModal()">&times;</span>
+            </div>
+            <div class="campaign-modal-body" id="campaignModalBody">
+              <!-- 여기에 campaign-create.html 내용이 들어감 -->
+            </div>
+          </div>
+        </div>
 
     <!-- 공통 대시보드 스크립트 -->
     <script src="../js/dashboard-common.js"></script>

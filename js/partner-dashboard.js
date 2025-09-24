@@ -16,6 +16,10 @@ function showServiceInfo() {
 
 // 이벤트 리스너
 document.addEventListener("DOMContentLoaded", function () {
+  // 기본값으로 파트너 캠페인 현황 대시보드 로드
+  if (typeof loadPartnerCampaignManagement === 'function') {
+    loadPartnerCampaignManagement();
+  }
   // 로그아웃 기능
   document.querySelector(".logout").addEventListener("click", function () {
     window.location.href = "/";

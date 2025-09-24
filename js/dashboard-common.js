@@ -962,13 +962,13 @@ async function loadPartnerCampaignManagement() {
     if (mainContent) {
       mainContent.innerHTML = htmlContent;
 
-      // CSS 로드
+      // CSS 로드 (customer-campaign.css 사용)
       if (
-        !document.querySelector('link[href*="partner-campaign-management.css"]')
+        !document.querySelector('link[href*="customer-campaign.css"]')
       ) {
         const link = document.createElement("link");
         link.rel = "stylesheet";
-        link.href = "../css/partner-campaign-management.css";
+        link.href = "../css/customer-campaign.css";
         document.head.appendChild(link);
       }
 
@@ -1755,7 +1755,56 @@ function initDashboard() {
   console.log("현재 사용자 역할:", userRole);
 }
 
+// 대행사 캠페인 관리 로드 함수 추가
+async function loadAgencyCampaign() {
+  try {
+    const response = await fetch("../html/components/agency-campaign.html");
+    if (!response.ok) {
+      throw new Error("대행사 캠페인 컴포넌트를 로드할 수 없습니다.");
+    }
+
+    const htmlContent = await response.text();
+    const mainContent = document.querySelector(".main-content");
+    if (mainContent) {
+      mainContent.innerHTML = htmlContent;
+
+      // CSS 로드 (customer-campaign.css 사용)
+      if (!document.querySelector('link[href*="customer-campaign.css"]')) {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "../css/customer-campaign.css";
+        document.head.appendChild(link);
+      }
+
+      // JS 로드
+      if (!document.querySelector('script[src*="agency-campaign.js"]')) {
+        const script = document.createElement("script");
+        script.src = "../js/components/agency-campaign.js";
+        script.defer = true;
+        document.head.appendChild(script);
+      }
+
+      updatePageTitle("대행사 대시보드", "캠페인 현황을 확인하고 결과를 분석하세요");
+    }
+  } catch (error) {
+    console.error("대행사 캠페인 로드 중 오류:", error);
+    alert("대행사 캠페인을 불러오는 중 오류가 발생했습니다.");
+  }
+}
+
 // DOM 로드 완료 시 초기화
 document.addEventListener("DOMContentLoaded", function () {
   initDashboard();
+
+  // 역할별 기본 캠페인 관리 화면 로드
+  const userRole = getCurrentUserRole();
+  console.log("사용자 역할:", userRole);
+
+  if (userRole === 'customer') {
+    loadCustomerCampaign();
+  } else if (userRole === 'agency') {
+    loadAgencyCampaign();
+  } else if (userRole === 'partner') {
+    loadPartnerCampaignManagement();
+  }
 });
