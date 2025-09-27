@@ -1,0 +1,95 @@
+<div class="header">
+  <h1 class="page-title">스케줄 관리</h1>
+  <p class="page-subtitle">캠페인 일정을 체계적으로 관리하고 계획하세요</p>
+</div>
+
+<!-- 검색 섹션 -->
+<div class="search-section">
+  <div class="search-controls">
+    <input
+      type="text"
+      class="search-input"
+      placeholder="캠페인명, 클라이언트명 검색..."
+      id="searchInput"
+    />
+    <button class="search-btn" onclick="applyFilters()">검색</button>
+    <button class="reset-btn" onclick="resetFilters()">초기화</button>
+    <button class="bulk-campaign-btn" onclick="openAddScheduleModal()">
+      새 일정 추가
+    </button>
+  </div>
+  <div class="notice-box">
+    스케줄 관리 시스템을 통해 캠페인 일정을 효율적으로 관리하고 계획하세요.
+  </div>
+</div>
+
+<!-- 캘린더 뷰 -->
+<div id="calendarView" class="view-content active">
+  <div class="campaign-list">
+    <div class="search-section" style="margin-bottom: 0; border-bottom: none">
+      <div style="text-align: center; margin-bottom: 20px">
+        <h2
+          style="
+            margin: 0 0 16px 0;
+            color: #1e293b;
+            font-size: 24px;
+            font-weight: 700;
+          "
+        >
+          클라이언트 캠페인 일정 관리
+        </h2>
+      </div>
+
+      <div
+        class="search-controls"
+        style="justify-content: space-between; align-items: center"
+      >
+        <div style="display: flex; gap: 8px">
+          <button
+            class="search-btn"
+            onclick="switchView('calendar')"
+            id="calendarBtn"
+          >
+            📅 캘린더
+          </button>
+          <button class="reset-btn" onclick="switchView('table')" id="tableBtn">
+            📋 테이블
+          </button>
+          <button
+            class="bulk-campaign-btn"
+            onclick="switchView('timeline')"
+            id="timelineBtn"
+          >
+            ⏰ 타임라인
+          </button>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 12px">
+          <button class="search-btn" onclick="changeMonth(-1)">‹ 이전</button>
+          <h2
+            style="margin: 0; color: #1e293b; font-size: 20px"
+            id="currentMonth"
+          >
+            2025년 9월
+          </h2>
+          <button class="search-btn" onclick="changeMonth(1)">다음 ›</button>
+        </div>
+      </div>
+    </div>
+    <div class="calendar-grid" id="calendarGrid" style="padding: 20px"></div>
+  </div>
+</div>
+
+<!-- 테이블 뷰 -->
+<div id="tableView" class="view-content">
+  <div style="text-align: center; padding: 40px; color: #64748b">
+    새 일정을 추가해주세요
+  </div>
+</div>
+
+<!-- 타임라인 뷰 -->
+<div id="timelineView" class="view-content">
+  <div style="text-align: center; padding: 40px; color: #64748b">
+    새 일정을 추가해주세요
+  </div>
+</div>

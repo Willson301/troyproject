@@ -1,0 +1,182 @@
+<div class="main-content">
+  <div class="header">
+    <h1 class="page-title">스케줄 관리</h1>
+    <p class="page-subtitle">캠페인 완료 처리 및 정산 마감 관리</p>
+  </div>
+
+  <!-- 통계 카드 -->
+  <!-- <div class="stats-grid">
+    <div class="stat-card" data-status="all">
+      <div class="stat-number" id="total-count">45</div>
+      <div class="stat-label">전체 일정</div>
+    </div>
+    <div class="stat-card" data-status="customer">
+      <div class="stat-number" id="customer-count">28</div>
+      <div class="stat-label">고객사 일정</div>
+    </div>
+    <div class="stat-card" data-status="partner">
+      <div class="stat-number" id="partner-count">12</div>
+      <div class="stat-label">파트너사 일정</div>
+    </div>
+    <div class="stat-card" data-status="agency">
+      <div class="stat-number" id="agency-count">5</div>
+      <div class="stat-label">대행사 일정</div>
+    </div>
+  </div> -->
+
+  <!-- 필터 섹션 -->
+  <div class="filter-section">
+    <div class="filter-buttons">
+      <button
+        id="customer-filter"
+        class="filter-btn active"
+        onclick="showSchedule('customer')"
+      >
+        고객사
+      </button>
+      <button
+        id="partner-filter"
+        class="filter-btn"
+        onclick="showSchedule('partner')"
+      >
+        파트너사
+      </button>
+      <button
+        id="agency-filter"
+        class="filter-btn"
+        onclick="showSchedule('agency')"
+      >
+        대행사
+      </button>
+    </div>
+  </div>
+
+  <!-- 캘린더 영역 -->
+  <div class="calendar-section">
+    <div class="calendar-header">
+      <h3 id="calendar-title" class="calendar-title">고객사 스케줄</h3>
+      <div class="calendar-controls">
+        <button class="nav-btn" onclick="previousMonth()">← 이전</button>
+        <span class="month-year">2024년 9월</span>
+        <button class="nav-btn" onclick="nextMonth()">다음 →</button>
+      </div>
+    </div>
+
+    <!-- 캘린더 헤더 -->
+    <div class="calendar-weekdays">
+      <div class="weekday sunday">일</div>
+      <div class="weekday">월</div>
+      <div class="weekday">화</div>
+      <div class="weekday">수</div>
+      <div class="weekday">목</div>
+      <div class="weekday">금</div>
+      <div class="weekday saturday">토</div>
+    </div>
+
+    <!-- 캘린더 바디 (예시 데이터) -->
+    <div id="calendar-body" class="calendar-body">
+      <div class="calendar-day">
+        <div class="day-number sunday">1</div>
+        <div class="event customer-event">ABC 마케팅 미팅</div>
+      </div>
+      <div class="calendar-day">
+        <div class="day-number">2</div>
+      </div>
+      <div class="calendar-day">
+        <div class="day-number">3</div>
+        <div class="event customer-event">디지털플러스 검토</div>
+      </div>
+      <div class="calendar-day">
+        <div class="day-number">4</div>
+      </div>
+      <div class="calendar-day">
+        <div class="day-number">5</div>
+        <div class="event customer-event">스마트솔루션 론칭</div>
+      </div>
+      <div class="calendar-day">
+        <div class="day-number">6</div>
+      </div>
+      <div class="calendar-day">
+        <div class="day-number saturday">7</div>
+      </div>
+      <div class="calendar-day">
+        <div class="day-number sunday">8</div>
+      </div>
+      <div class="calendar-day">
+        <div class="day-number">9</div>
+        <div class="event customer-event">이노베이션 승인</div>
+      </div>
+      <div class="calendar-day">
+        <div class="day-number">10</div>
+      </div>
+      <div class="calendar-day today">
+        <div class="day-number">11</div>
+        <div class="event today-event">오늘</div>
+      </div>
+      <div class="calendar-day">
+        <div class="day-number">12</div>
+      </div>
+      <div class="calendar-day">
+        <div class="day-number">13</div>
+        <div class="event customer-event">글로벌테크 재검토</div>
+      </div>
+      <div class="calendar-day">
+        <div class="day-number saturday">14</div>
+      </div>
+      <div class="calendar-day">
+        <div class="day-number sunday">15</div>
+        <div class="event customer-event">퓨처마케팅 캠페인</div>
+      </div>
+      <div class="calendar-day">
+        <div class="day-number">16</div>
+      </div>
+      <div class="calendar-day">
+        <div class="day-number">17</div>
+      </div>
+      <div class="calendar-day">
+        <div class="day-number">18</div>
+      </div>
+      <div class="calendar-day">
+        <div class="day-number">19</div>
+      </div>
+      <div class="calendar-day">
+        <div class="day-number">20</div>
+      </div>
+      <div class="calendar-day">
+        <div class="day-number saturday">21</div>
+      </div>
+      <div class="calendar-day">
+        <div class="day-number sunday">22</div>
+      </div>
+      <div class="calendar-day">
+        <div class="day-number">23</div>
+      </div>
+      <div class="calendar-day">
+        <div class="day-number">24</div>
+      </div>
+      <div class="calendar-day">
+        <div class="day-number">25</div>
+      </div>
+      <div class="calendar-day">
+        <div class="day-number">26</div>
+      </div>
+      <div class="calendar-day">
+        <div class="day-number">27</div>
+      </div>
+      <div class="calendar-day">
+        <div class="day-number saturday">28</div>
+      </div>
+      <div class="calendar-day">
+        <div class="day-number sunday">29</div>
+      </div>
+      <div class="calendar-day">
+        <div class="day-number">30</div>
+      </div>
+      <div class="calendar-day empty"></div>
+      <div class="calendar-day empty"></div>
+      <div class="calendar-day empty"></div>
+      <div class="calendar-day empty"></div>
+      <div class="calendar-day empty"></div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Troy 로그인 테스트</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-box { border: 1px solid #ccc; padding: 15px; margin: 10px 0; }
+        button { padding: 10px 15px; margin: 5px; cursor: pointer; }
+        .success { background-color: #d4edda; border-color: #c3e6cb; }
+        .error { background-color: #f8d7da; border-color: #f5c6cb; }
+    </style>
+</head>
+<body>
+    <h1>Troy 로그인 시스템 테스트</h1>
+
+    <div class="test-box">
+        <h3>로그인 테스트</h3>
+        <p>아이디: <input type="text" id="testId" value="customer" placeholder="아이디"></p>
+        <p>비밀번호: <input type="password" id="testPw" value="1234" placeholder="비밀번호"></p>
+        <button onclick="testLogin()">로그인 테스트</button>
+        <div id="result"></div>
+    </div>
+
+    <div class="test-box">
+        <h3>빠른 테스트</h3>
+        <button onclick="quickTest('admin', '1234')">관리자 로그인</button>
+        <button onclick="quickTest('agency', '1234')">대행사 로그인</button>
+        <button onclick="quickTest('customer', '1234')">고객사 로그인</button>
+        <button onclick="quickTest('partner', '1234')">파트너사 로그인</button>
+    </div>
+
+    <script>
+        function testLogin() {
+            const id = document.getElementById('testId').value.trim();
+            const pw = document.getElementById('testPw').value.trim();
+
+            console.log('Testing login:', id, pw);
+
+            let result = '';
+            let className = '';
+
+            if (id === "admin" && pw === "1234") {
+                result = '✅ 관리자 로그인 성공 → admin-dashboard.html';
+                className = 'success';
+                setTimeout(() => window.location.href = '/html/admin-dashboard.html', 1000);
+            } else if (id === "agency" && pw === "1234") {
+                result = '✅ 대행사 로그인 성공 → agency-dashboard.html';
+                className = 'success';
+                setTimeout(() => window.location.href = '/html/agency-dashboard.html', 1000);
+            } else if (id === "customer" && pw === "1234") {
+                result = '✅ 고객사 로그인 성공 → customer-dashboard.html';
+                className = 'success';
+                setTimeout(() => window.location.href = '/html/customer-dashboard.html', 1000);
+            } else if (id === "partner" && pw === "1234") {
+                result = '✅ 파트너사 로그인 성공 → partner-dashboard.html';
+                className = 'success';
+                setTimeout(() => window.location.href = '/html/partner-dashboard.html', 1000);
+            } else {
+                result = '❌ 로그인 실패: 아이디 또는 비밀번호가 올바르지 않습니다.';
+                className = 'error';
+            }
+
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = result;
+            resultDiv.className = className;
+        }
+
+        function quickTest(id, pw) {
+            document.getElementById('testId').value = id;
+            document.getElementById('testPw').value = pw;
+            testLogin();
+        }
+
+        // Enter 키 지원
+        document.getElementById('testPw').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                testLogin();
+            }
+        });
+    </script>
+</body>
+</html>

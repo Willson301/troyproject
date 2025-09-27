@@ -1,0 +1,188 @@
+<div class="header">
+  <h1 class="page-title">캠페인 관리</h1>
+  <p class="page-subtitle">
+    제출된 캠페인을 검토하고 관리하세요
+  </p>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card" data-status="all">
+    <div class="stat-number" id="total-count">6</div>
+    <div class="stat-label">전체</div>
+  </div>
+  <div class="stat-card" data-status="pending">
+    <div class="stat-number" id="pending-count" style="color: #f59e0b">3</div>
+    <div class="stat-label">승인대기</div>
+  </div>
+  <div class="stat-card" data-status="approved">
+    <div class="stat-number" id="approved-count" style="color: #10b981">2</div>
+    <div class="stat-label">승인완료</div>
+  </div>
+  <div class="stat-card" data-status="rejected">
+    <div class="stat-number" id="rejected-count" style="color: #ef4444">1</div>
+    <div class="stat-label">반려</div>
+  </div>
+</div>
+
+<div class="search-section">
+  <div class="search-controls">
+    <input
+      type="text"
+      class="search-input"
+      placeholder="캠페인명 또는 고객사명 검색"
+      id="search-input"
+    />
+    <button class="search-btn" id="search-btn">검색</button>
+    <button class="reset-btn" id="reset-btn">초기화</button>
+    <button class="excel-download-btn" id="excel-btn">📄 엑셀 다운로드</button>
+  </div>
+  <div class="notice-box">
+    캠페인 관리 내역을 엑셀 파일로 다운로드하여 관리할 수 있습니다.
+  </div>
+</div>
+
+  <div
+    style="
+      background: white;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    "
+  >
+<div class="payment-table-container">
+  <div class="table-header">
+    <h3>캠페인 관리 테이블</h3>
+    <div class="table-actions">
+      <div class="company-type-buttons">
+        <button class="company-btn active" data-type="all">전체</button>
+        <button class="company-btn" data-type="customer">고객사</button>
+        <button class="company-btn" data-type="agency">대행사</button>
+        <button class="company-btn" data-type="partner">파트너사</button>
+      </div>
+      <select id="period-filter" class="filter-select">
+        <option value="all">전체 기간</option>
+        <option value="today">오늘</option>
+        <option value="this-week">이번주</option>
+        <option value="this-month">이번달</option>
+        <option value="last-month">지난달</option>
+      </select>
+      <select id="status-filter" class="filter-select">
+        <option value="all">모든 상태</option>
+        <option value="pending">승인대기</option>
+        <option value="approved">승인완료</option>
+        <option value="rejected">반려</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="excel-table">
+    <table id="campaign-table">
+      <thead>
+        <tr>
+          <th>번호</th>
+          <th>제출일시</th>
+          <th>캠페인명</th>
+          <th>고객사</th>
+          <th>예산</th>
+          <th>유형</th>
+          <th>상태</th>
+          <th>비고</th>
+        </tr>
+      </thead>
+      <tbody id="campaign-tbody">
+        <tr data-company-type="agency">
+          <td>CAMP-157</td>
+          <td>2025-09-23 14:30</td>
+          <td>휴대폰 케이스 제품형 캠페인</td>
+          <td>ABC마케팅 (대행사)</td>
+          <td>₩3,500,000</td>
+          <td>제품형</td>
+          <td><span class="status-badge orange">승인대기</span></td>
+          <td>
+            <button class="action-btn" onclick="openDetail('CAMP-157')">상세보기</button>
+            <button class="action-btn" onclick="openSchedule('CAMP-157')">스케줄설정</button>
+            <button class="action-btn" onclick="requestRevision('CAMP-157')">수정요청</button>
+            <button class="action-btn danger" onclick="rejectCampaign('CAMP-157')">반려</button>
+          </td>
+        </tr>
+        <tr data-company-type="agency">
+          <td>CAMP-156</td>
+          <td>2025-09-22 16:20</td>
+          <td>무선이어폰 유입형 캠페인</td>
+          <td>디지털에이전시 (대행사)</td>
+          <td>₩2,800,000</td>
+          <td>유입형</td>
+          <td><span class="status-badge orange">승인대기</span></td>
+          <td>
+            <button class="action-btn" onclick="openDetail('CAMP-156')">상세보기</button>
+            <button class="action-btn" onclick="openSchedule('CAMP-156')">스케줄설정</button>
+            <button class="action-btn" onclick="requestRevision('CAMP-156')">수정요청</button>
+            <button class="action-btn danger" onclick="rejectCampaign('CAMP-156')">반려</button>
+          </td>
+        </tr>
+        <tr data-company-type="customer">
+          <td>CAMP-155</td>
+          <td>2025-09-21 15:30</td>
+          <td>보조배터리 제품형 캠페인</td>
+          <td>패션플러스 (고객사)</td>
+          <td>₩4,200,000</td>
+          <td>제품형</td>
+          <td><span class="status-badge green">승인완료</span></td>
+          <td>
+            <button class="action-btn" onclick="openDetail('CAMP-155')">상세보기</button>
+            <button class="action-btn" onclick="openSchedule('CAMP-155')">스케줄설정</button>
+            <button class="action-btn" onclick="requestRevision('CAMP-155')">수정요청</button>
+            <button class="action-btn danger" onclick="rejectCampaign('CAMP-155')">반려</button>
+          </td>
+        </tr>
+        <tr data-company-type="partner">
+          <td>CAMP-154</td>
+          <td>2025-09-20 11:45</td>
+          <td>건강식품 체험단 캠페인</td>
+          <td>헬스파트너 (파트너사)</td>
+          <td>₩1,800,000</td>
+          <td>체험형</td>
+          <td><span class="status-badge green">승인완료</span></td>
+          <td>
+            <button class="action-btn" onclick="openDetail('CAMP-154')">상세보기</button>
+            <button class="action-btn" onclick="openSchedule('CAMP-154')">스케줄설정</button>
+            <button class="action-btn" onclick="requestRevision('CAMP-154')">수정요청</button>
+            <button class="action-btn danger" onclick="rejectCampaign('CAMP-154')">반려</button>
+          </td>
+        </tr>
+        <tr data-company-type="customer">
+          <td>CAMP-153</td>
+          <td>2025-09-19 16:20</td>
+          <td>스마트워치 리뷰 캠페인</td>
+          <td>테크노베이션 (고객사)</td>
+          <td>₩2,500,000</td>
+          <td>리뷰형</td>
+          <td><span class="status-badge red">반려</span></td>
+          <td>
+            <button class="action-btn" onclick="openDetail('CAMP-153')">상세보기</button>
+            <button class="action-btn" onclick="openSchedule('CAMP-153')">스케줄설정</button>
+            <button class="action-btn" onclick="requestRevision('CAMP-153')">수정요청</button>
+            <button class="action-btn danger" onclick="rejectCampaign('CAMP-153')">반려</button>
+          </td>
+        </tr>
+        <tr data-company-type="partner">
+          <td>CAMP-152</td>
+          <td>2025-09-18 13:15</td>
+          <td>뷰티 제품 인플루언서 캠페인</td>
+          <td>뷰티파트너스 (파트너사)</td>
+          <td>₩3,200,000</td>
+          <td>인플루언서</td>
+          <td><span class="status-badge orange">승인대기</span></td>
+          <td>
+            <button class="action-btn" onclick="openDetail('CAMP-152')">상세보기</button>
+            <button class="action-btn" onclick="openSchedule('CAMP-152')">스케줄설정</button>
+            <button class="action-btn" onclick="requestRevision('CAMP-152')">수정요청</button>
+            <button class="action-btn danger" onclick="rejectCampaign('CAMP-152')">반려</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</div>

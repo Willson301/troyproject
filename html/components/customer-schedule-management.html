@@ -1,0 +1,147 @@
+<div class="header">
+  <h1 class="page-title">스케줄 관리</h1>
+  <p class="page-subtitle">내 캠페인 일정을 한눈에 확인하고 관리하세요</p>
+</div>
+
+<!-- 검색 섹션 -->
+<div class="search-section">
+  <div class="search-controls">
+    <input
+      type="text"
+      class="search-input"
+      placeholder="캠페인명 검색..."
+      id="searchInput"
+    />
+    <button class="custom-btn btn-2" onclick="applyFilters()">검색</button>
+    <button class="custom-btn btn-reset" onclick="resetFilters()">초기화</button>
+  </div>
+  <div class="notice-box">
+    등록된 캠페인의 스케줄을 확인하고 일정을 관리하세요.
+  </div>
+</div>
+
+<!-- 캘린더 뷰 -->
+<div id="calendarView" class="view-content active">
+  <div class="campaign-list">
+    <div class="search-section" style="margin-bottom: 0; border-bottom: none">
+      <div style="text-align: center; margin-bottom: 20px">
+        <h2
+          style="
+            margin: 0 0 16px 0;
+            color: #1e293b;
+            font-size: 24px;
+            font-weight: 700;
+          "
+        >
+          내 캠페인 일정
+        </h2>
+      </div>
+
+      <div
+        class="search-controls"
+        style="justify-content: space-between; align-items: center"
+      >
+        <div style="display: flex; gap: 8px">
+          <button
+            class="custom-btn btn-2"
+            onclick="switchView('calendar')"
+            id="calendarBtn"
+          >
+            📅 캘린더
+          </button>
+          <button class="custom-btn btn-reset" onclick="switchView('table')" id="tableBtn">
+            📋 목록
+          </button>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 12px">
+          <button class="custom-btn btn-2" onclick="changeMonth(-1)">‹ 이전</button>
+          <h2
+            style="margin: 0; color: #1e293b; font-size: 20px"
+            id="currentMonth"
+          >
+            2025년 9월
+          </h2>
+          <button class="custom-btn btn-2" onclick="changeMonth(1)">다음 ›</button>
+        </div>
+      </div>
+    </div>
+    <div class="calendar-grid" id="calendarGrid" style="padding: 20px">
+      <!-- 캘린더 그리드가 여기에 동적으로 생성됩니다 -->
+    </div>
+  </div>
+</div>
+
+<!-- 테이블 뷰 -->
+<div id="tableView" class="view-content">
+  <div class="campaign-list">
+    <div class="campaign-header">
+      <div>캠페인명</div>
+      <div>유형</div>
+      <div>상태</div>
+      <div>시작일</div>
+      <div>종료일</div>
+      <div>진행률</div>
+    </div>
+
+    <div class="campaign-item">
+      <div class="campaign-info">
+        <h3>[고객] 쿠팡 구매평 캠페인</h3>
+      </div>
+      <div class="campaign-status">
+        <span class="status-badge blue">구매평</span>
+      </div>
+      <div class="campaign-status">
+        <span class="status-badge green">진행중</span>
+      </div>
+      <div class="campaign-status">2025-08-03</div>
+      <div class="campaign-status">2025-08-21</div>
+      <div class="campaign-status">
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 90%"></div>
+        </div>
+        <span>180/200</span>
+      </div>
+    </div>
+
+    <div class="campaign-item">
+      <div class="campaign-info">
+        <h3>[고객] 인스타그램 체험단</h3>
+      </div>
+      <div class="campaign-status">
+        <span class="status-badge orange">체험단</span>
+      </div>
+      <div class="campaign-status">
+        <span class="status-badge green">진행중</span>
+      </div>
+      <div class="campaign-status">2025-08-10</div>
+      <div class="campaign-status">2025-08-25</div>
+      <div class="campaign-status">
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 96%"></div>
+        </div>
+        <span>48/50</span>
+      </div>
+    </div>
+
+    <div class="campaign-item">
+      <div class="campaign-info">
+        <h3>[고객] 네이버 블로그 리뷰</h3>
+      </div>
+      <div class="campaign-status">
+        <span class="status-badge purple">블로그</span>
+      </div>
+      <div class="campaign-status">
+        <span class="status-badge gray">완료</span>
+      </div>
+      <div class="campaign-status">2025-07-15</div>
+      <div class="campaign-status">2025-08-11</div>
+      <div class="campaign-status">
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 100%"></div>
+        </div>
+        <span>30/30</span>
+      </div>
+    </div>
+  </div>
+</div>

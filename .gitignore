@@ -1,0 +1,11 @@
+node_modules/
+.claude.json
+.claude.json.backup
+.env
+*.env
+.bun/
+.cache/
+.crossnote/
+.cursor/
+AppData/
+OneDrive/

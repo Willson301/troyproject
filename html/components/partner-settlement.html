@@ -1,0 +1,244 @@
+<div class="header">
+  <h1 class="page-title">파트너사 정산 관리</h1>
+  <p class="page-subtitle">
+    파트너사별 고객 구매평 건수에 따른 정산을 관리하고 월별 기준으로 정산하세요
+  </p>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card" data-status="all">
+    <div class="stat-number" id="total-partners">4</div>
+    <div class="stat-label">총 파트너</div>
+  </div>
+  <div class="stat-card" data-status="pending">
+    <div class="stat-number" id="pending-amount" style="color: #f59e0b">₩96,600</div>
+    <div class="stat-label">지급대기</div>
+  </div>
+  <div class="stat-card" data-status="completed">
+    <div class="stat-number" id="completed-amount" style="color: #10b981">₩157,500</div>
+    <div class="stat-label">지급완료</div>
+  </div>
+  <div class="stat-card" data-status="reviews">
+    <div class="stat-number" id="total-reviews" style="color: #3b82f6">847</div>
+    <div class="stat-label">총 구매평</div>
+  </div>
+</div>
+
+<div class="search-section">
+  <div class="search-controls">
+    <select id="month-filter" class="filter-select">
+      <option value="2025-09">2025년 9월</option>
+      <option value="2025-08">2025년 8월</option>
+      <option value="2025-07">2025년 7월</option>
+    </select>
+    <input
+      type="text"
+      class="search-input"
+      placeholder="파트너명 또는 고객명 검색"
+      id="search-input"
+    />
+    <button class="search-btn" id="search-btn">검색</button>
+    <button class="reset-btn" id="reset-btn">초기화</button>
+    <button class="excel-download-btn" id="excel-btn">📄 엑셀 다운로드</button>
+  </div>
+  <div class="notice-box">
+    매월 1일 기준으로 전월 구매평 건수를 집계하여 정산합니다. 건당 300원씩 지급됩니다.
+  </div>
+  <div class="info-box">
+    초대코드로 가입한 회원의 서비스 이용건수를 기반해서 정산되며, 매월 1일 캠페인 완료를 기준으로 하여 지급되기에 진행중인 캠페인의 정산은 다음달로 이월됩니다.
+  </div>
+</div>
+
+<div class="settlement-table-container">
+  <div class="table-header">
+    <h3>파트너별 고객 정산 테이블</h3>
+    <div class="table-actions">
+      <select id="partner-filter" class="filter-select">
+        <option value="all">모든 파트너</option>
+        <option value="creative">크리에이티브 파트너</option>
+        <option value="media">미디어 플러스</option>
+        <option value="content">콘텐츠 메이커</option>
+        <option value="influencer">인플루언서 네트워크</option>
+      </select>
+      <select id="status-filter" class="filter-select">
+        <option value="all">모든 상태</option>
+        <option value="pending">지급대기</option>
+        <option value="completed">지급완료</option>
+        <option value="processing">처리중</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="excel-table">
+    <table id="settlement-table">
+      <thead>
+        <tr>
+          <th>파트너사</th>
+          <th>고객명</th>
+          <th>초대코드</th>
+          <th>가입일</th>
+          <th>구매평 건수</th>
+          <th>정산금액</th>
+          <th>정산월</th>
+          <th>상태</th>
+          <th>처리</th>
+        </tr>
+      </thead>
+      <tbody id="settlement-tbody">
+        <tr>
+          <td>크리에이티브 파트너</td>
+          <td>테크노 브랜드</td>
+          <td>CREAT2024</td>
+          <td>2025-08-15</td>
+          <td class="review-count">45</td>
+          <td class="amount">₩13,500</td>
+          <td>2025-09</td>
+          <td><span class="status-badge green">지급완료</span></td>
+          <td>
+            <div class="action-buttons">
+              <button class="action-btn view" onclick="viewCustomerDetail('CREAT2024', '테크노 브랜드')">보기</button>
+              <button class="action-btn completed" disabled>완료</button>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>크리에이티브 파트너</td>
+          <td>오디오 컴퍼니</td>
+          <td>CREAT2024</td>
+          <td>2025-08-20</td>
+          <td class="review-count">38</td>
+          <td class="amount">₩11,400</td>
+          <td>2025-09</td>
+          <td><span class="status-badge green">지급완료</span></td>
+          <td>
+            <div class="action-buttons">
+              <button class="action-btn view" onclick="viewCustomerDetail('CREAT2024', '오디오 컴퍼니')">보기</button>
+              <button class="action-btn completed" disabled>완료</button>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>미디어 플러스</td>
+          <td>홈데코 스토리</td>
+          <td>MEDIA2024</td>
+          <td>2025-08-10</td>
+          <td class="review-count">52</td>
+          <td class="amount">₩15,600</td>
+          <td>2025-09</td>
+          <td><span class="status-badge orange">지급대기</span></td>
+          <td>
+            <div class="action-buttons">
+              <button class="action-btn view" onclick="viewCustomerDetail('MEDIA2024', '홈데코 스토리')">보기</button>
+              <button class="action-btn approve" onclick="approveSettlement('MEDIA2024', '홈데코 스토리')">승인</button>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>미디어 플러스</td>
+          <td>피트니스 라이프</td>
+          <td>MEDIA2024</td>
+          <td>2025-08-25</td>
+          <td class="review-count">67</td>
+          <td class="amount">₩20,100</td>
+          <td>2025-09</td>
+          <td><span class="status-badge orange">지급대기</span></td>
+          <td>
+            <div class="action-buttons">
+              <button class="action-btn view" onclick="viewCustomerDetail('MEDIA2024', '피트니스 라이프')">보기</button>
+              <button class="action-btn approve" onclick="approveSettlement('MEDIA2024', '피트니스 라이프')">승인</button>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>콘텐츠 메이커</td>
+          <td>브랜드 X</td>
+          <td>CONTE2024</td>
+          <td>2025-07-30</td>
+          <td class="review-count">73</td>
+          <td class="amount">₩21,900</td>
+          <td>2025-09</td>
+          <td><span class="status-badge green">지급완료</span></td>
+          <td>
+            <div class="action-buttons">
+              <button class="action-btn view" onclick="viewCustomerDetail('CONTE2024', '브랜드 X')">보기</button>
+              <button class="action-btn completed" disabled>완료</button>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>콘텐츠 메이커</td>
+          <td>테크 이노베이션</td>
+          <td>CONTE2024</td>
+          <td>2025-08-05</td>
+          <td class="review-count">41</td>
+          <td class="amount">₩12,300</td>
+          <td>2025-09</td>
+          <td><span class="status-badge green">지급완료</span></td>
+          <td>
+            <div class="action-buttons">
+              <button class="action-btn view" onclick="viewCustomerDetail('CONTE2024', '테크 이노베이션')">보기</button>
+              <button class="action-btn completed" disabled>완료</button>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>인플루언서 네트워크</td>
+          <td>뉴트리션 컴퍼니</td>
+          <td>INFLU2024</td>
+          <td>2025-08-12</td>
+          <td class="review-count">89</td>
+          <td class="amount">₩26,700</td>
+          <td>2025-09</td>
+          <td><span class="status-badge blue">처리중</span></td>
+          <td>
+            <div class="action-buttons">
+              <button class="action-btn view" onclick="viewCustomerDetail('INFLU2024', '뉴트리션 컴퍼니')">보기</button>
+              <button class="action-btn process" onclick="processSettlement('INFLU2024', '뉴트리션 컴퍼니')">처리</button>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>인플루언서 네트워크</td>
+          <td>푸드테크</td>
+          <td>INFLU2024</td>
+          <td>2025-08-18</td>
+          <td class="review-count">35</td>
+          <td class="amount">₩10,500</td>
+          <td>2025-09</td>
+          <td><span class="status-badge orange">지급대기</span></td>
+          <td>
+            <div class="action-buttons">
+              <button class="action-btn view" onclick="viewCustomerDetail('INFLU2024', '푸드테크')">보기</button>
+              <button class="action-btn approve" onclick="approveSettlement('INFLU2024', '푸드테크')">승인</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="pagination" style="justify-content: center; gap: 8px; margin: 16px 0">
+  <button class="page-btn" disabled>‹</button>
+  <button class="page-btn active">1</button>
+  <button class="page-btn">2</button>
+  <button class="page-btn">3</button>
+  <button class="page-btn">›</button>
+</div>
+
+<!-- 고객 상세 모달 -->
+<div id="customer-modal" class="modal" style="display: none;">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>고객 정산 상세 정보</h2>
+      <span class="close" onclick="closeModal()">&times;</span>
+    </div>
+    <div class="modal-body" id="modal-body">
+      <!-- 동적으로 내용이 채워집니다 -->
+    </div>
+    <div class="modal-footer">
+      <button class="modal-btn cancel" onclick="closeModal()">닫기</button>
+      <button class="modal-btn primary" id="modal-action-btn">처리</button>
+    </div>
+  </div>
+</div>

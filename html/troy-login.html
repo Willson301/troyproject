@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Troy 로그인</title>
+    <link rel="stylesheet" href="/css/troy-login.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <div class="logo">
+                <h1>Troy</h1>
+                <p>플랫폼에 로그인하세요</p>
+            </div>
+
+            <form class="form">
+                <div class="input-group">
+                    <label for="bizId">아이디</label>
+                    <input type="text" id="bizId" name="bizId" placeholder="아이디를 입력하세요" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">비밀번호</label>
+                    <input type="password" id="password" name="password" placeholder="비밀번호를 입력하세요" required>
+                </div>
+
+                <button type="submit" class="btn">로그인</button>
+            </form>
+
+            <div class="login-info">
+                <h3>테스트 계정</h3>
+                <p><strong>관리자:</strong> admin / 1234</p>
+                <p><strong>대행사:</strong> agency / 1234</p>
+                <p><strong>고객사:</strong> customer / 1234</p>
+                <p><strong>파트너사:</strong> partner / 1234</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/troy-login.js"></script>
+</body>
+</html>

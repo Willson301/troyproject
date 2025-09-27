@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>파트너 대시보드 - TROY</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/./partner-dashboard.css" />
+    <!-- 공통 대시보드 스타일 -->
+    <link rel="stylesheet" href="../css/notice-board-component.css" />
+    <link rel="stylesheet" href="../css/service-info-component.css" />
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <!-- 사이드바 -->
+      <div class="sidebar">
+        <div class="logo-section">
+          <div class="logo" onclick="goToHome()" style="cursor: pointer">
+            TROY
+          </div>
+          <div class="company-name">트로이 인터내셔널</div>
+        </div>
+
+        <div class="user-info">
+          <div class="user-name">파트너님</div>
+          <div class="user-role">파트너</div>
+        </div>
+
+
+        <button
+          class="new-campaign-btn"
+          onclick="window.location.href='campaign-create.html?from=partner'"
+        >
+          새로운 파트너십 등록
+        </button>
+
+        <div class="menu-section">
+          <div class="menu-item" onclick="loadNoticeBoard()">공지사항</div>
+          <div class="menu-item" onclick="loadServiceInfo()">서비스 소개</div>
+        </div>
+
+        <div class="menu-section">
+          <div class="menu-title">파트너 관리</div>
+          <div class="menu-item" onclick="loadPartnerCampaignManagement()">
+            캠페인 관리
+          </div>
+          <div class="menu-item" onclick="loadPartnerClientManagement()">
+            클라이언트 관리
+          </div>
+          <div class="menu-item" onclick="loadPartnershipStatus()">
+            파트너십 현황
+          </div>
+          <div class="menu-item" onclick="loadPartnerScheduleManagement()">
+            스케줄 관리
+          </div>
+        </div>
+
+        <div class="menu-section">
+          <div class="menu-title">고객지원</div>
+          <div class="menu-item" onclick="loadPartnerSupport()">1:1 문의</div>
+        </div>
+
+        <div class="menu-section">
+          <div class="menu-title">계정관리</div>
+          <div class="menu-item" onclick="loadPartnerPaymentHistory()">
+            결제내역
+          </div>
+          <div class="menu-item" onclick="loadPartnerPaymentSettlement()">
+            정산
+          </div>
+          <div class="menu-item" onclick="loadPartnerMyInfo()">나의 정보</div>
+        </div>
+
+        <div
+          class="logout"
+          onclick="window.location.href='/'"
+          style="cursor: pointer"
+        >
+          로그아웃
+        </div>
+      </div>
+
+      <!-- 메인 콘텐츠 -->
+      <div class="main-content" id="main-content-container">
+        <!-- 동적으로 로드될 콘텐츠 -->
+      </div>
+    </div>
+
+    <!-- 채팅 상담 버튼
+    <div class="chat-button">
+      <div class="chat-icon">💬</div>
+      <div class="chat-text">채팅 상담</div>
+    </div> -->
+
+    <!-- 공통 대시보드 스크립트 -->
+    <script src="../js/dashboard-common.js"></script>
+    <script src="../js/./partner-dashboard.js"></script>
+  </body>
+</html>

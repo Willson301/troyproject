@@ -1,0 +1,566 @@
+<div class="header" style="margin-bottom: 32px">
+  <h1 class="page-title" style="font-size: 28px; margin-bottom: 8px">
+    파트너 정산
+  </h1>
+  <p class="page-subtitle" style="font-size: 16px; color: #64748b">
+    내가 초대한 고객들의 구매평 건수에 따른 정산 내역을 확인하세요
+  </p>
+</div>
+
+<div
+  style="
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-bottom: 32px;
+  "
+>
+  <div
+    style="
+      background: white;
+      border: 2px solid #255ffe;
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    "
+  >
+    <div
+      id="september-total"
+      style="
+        font-size: 24px;
+        font-weight: 700;
+        color: #10b981;
+        margin-bottom: 8px;
+      "
+    >
+      ₩49,200
+    </div>
+    <div
+      style="
+        font-size: 14px;
+        color: #64748b;
+        font-weight: 500;
+      "
+    >
+      이번 달 정산 예정
+    </div>
+  </div>
+  <div
+    style="
+      background: white;
+      border: 2px solid #255ffe;
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    "
+  >
+    <div
+      id="august-total"
+      style="
+        font-size: 24px;
+        font-weight: 700;
+        color: #3b82f6;
+        margin-bottom: 8px;
+      "
+    >
+      ₩71,400
+    </div>
+    <div
+      style="
+        font-size: 14px;
+        color: #64748b;
+        font-weight: 500;
+      "
+    >
+      누적 정산
+    </div>
+  </div>
+  <div
+    style="
+      background: white;
+      border: 2px solid #255ffe;
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    "
+  >
+    <div
+      style="
+        font-size: 24px;
+        font-weight: 700;
+        color: #f59e0b;
+        margin-bottom: 8px;
+      "
+    >
+      7명
+    </div>
+    <div
+      style="
+        font-size: 14px;
+        color: #64748b;
+        font-weight: 500;
+      "
+    >
+      초대한 고객 수
+    </div>
+  </div>
+  <div
+    style="
+      background: white;
+      border: 2px solid #255ffe;
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    "
+  >
+    <div
+      style="
+        font-size: 24px;
+        font-weight: 700;
+        color: #8b5cf6;
+        margin-bottom: 8px;
+      "
+    >
+      ₩300
+    </div>
+    <div
+      style="
+        font-size: 14px;
+        color: #64748b;
+        font-weight: 500;
+      "
+    >
+      건당 수수료
+    </div>
+  </div>
+</div>
+
+<div
+  style="
+    background: white;
+    border: 2px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 32px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  "
+>
+  <div style="display: flex; gap: 16px; align-items: center; margin-bottom: 16px">
+    <select
+      id="month-filter"
+      style="
+        padding: 12px 16px;
+        border: 2px solid #e5e7eb;
+        border-radius: 8px;
+        font-size: 14px;
+        min-width: 150px;
+      "
+    >
+      <option value="2025-09">2025년 9월</option>
+      <option value="2025-08">2025년 8월</option>
+      <option value="2025-07">2025년 7월</option>
+    </select>
+    <input
+      type="text"
+      placeholder="고객명 검색"
+      id="search-input"
+      style="
+        padding: 12px 16px;
+        border: 2px solid #e5e7eb;
+        border-radius: 8px;
+        font-size: 14px;
+        flex: 1;
+      "
+    />
+    <button
+      id="search-btn"
+      style="
+        padding: 12px 24px;
+        background: #255ffe;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+      "
+    >
+      검색
+    </button>
+    <button
+      id="reset-btn"
+      style="
+        padding: 12px 24px;
+        background: #f3f4f6;
+        color: #374151;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+      "
+    >
+      초기화
+    </button>
+    <button
+      id="excel-btn"
+      style="
+        padding: 12px 24px;
+        background: #10b981;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+      "
+    >
+      📄 엑셀 다운로드
+    </button>
+  </div>
+  <div
+    style="
+      background: #e0f2fe;
+      border: 1px solid #0284c7;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+      color: #0c4a6e;
+      font-size: 14px;
+      font-weight: 500;
+    "
+  >
+    매월 1일 기준으로 전월 구매평 건수를 집계하여 정산합니다. 건당 300원씩 지급됩니다.
+  </div>
+  <div
+    style="
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      border-radius: 8px;
+      padding: 16px;
+      color: #92400e;
+      font-size: 14px;
+      font-weight: 500;
+    "
+  >
+    초대코드로 가입한 회원의 서비스 이용건수를 기반해서 정산되며, 매월 1일 캠페인 완료를 기준으로 하여 지급되기에 진행중인 캠페인의 정산은 다음달로 이월됩니다.
+  </div>
+</div>
+
+<div
+  style="
+    background: white;
+    border: 2px solid #255ffe;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  "
+>
+  <h2
+    style="
+      font-size: 20px;
+      margin-bottom: 24px;
+      color: #255ffe;
+      font-weight: 700;
+    "
+  >
+    정산 내역
+  </h2>
+
+  <div style="display: flex; flex-direction: column; gap: 16px">
+    <div
+      style="
+        display: grid;
+        grid-template-columns: 100px 150px 100px 100px 80px 120px 100px;
+        gap: 16px;
+        padding: 16px;
+        background: #f8fafc;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 14px;
+        color: #374151;
+      "
+    >
+      <div>정산 월</div>
+      <div>고객명</div>
+      <div>가입일</div>
+      <div>구매평 건수</div>
+      <div>건당 단가</div>
+      <div>정산 금액</div>
+      <div>상태</div>
+    </div>
+
+    <div data-settlement-row data-month="2025년 9월"
+      style="
+        display: grid;
+        grid-template-columns: 100px 150px 100px 100px 80px 120px 100px;
+        gap: 16px;
+        padding: 16px;
+        border-bottom: 1px solid #e5e7eb;
+        align-items: center;
+        font-size: 14px;
+      "
+    >
+      <div><strong style="color: #255ffe">2025년 9월</strong></div>
+      <div>㈜테크컴퍼니</div>
+      <div style="color: #64748b">2025-08-15</div>
+      <div data-count="67"><strong style="color: #3b82f6">67건</strong></div>
+      <div>₩300</div>
+      <div data-amount><strong style="color: #10b981">₩20,100</strong></div>
+      <div>
+        <span
+          style="
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+          "
+        >
+          정산 예정
+        </span>
+      </div>
+    </div>
+
+    <div data-settlement-row data-month="2025년 9월"
+      style="
+        display: grid;
+        grid-template-columns: 100px 150px 100px 100px 80px 120px 100px;
+        gap: 16px;
+        padding: 16px;
+        border-bottom: 1px solid #e5e7eb;
+        align-items: center;
+        font-size: 14px;
+      "
+    >
+      <div><strong style="color: #255ffe">2025년 9월</strong></div>
+      <div>뷰티 브랜드</div>
+      <div style="color: #64748b">2025-08-20</div>
+      <div data-count="45"><strong style="color: #3b82f6">45건</strong></div>
+      <div>₩300</div>
+      <div data-amount><strong style="color: #10b981">₩13,500</strong></div>
+      <div>
+        <span
+          style="
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+          "
+        >
+          정산 예정
+        </span>
+      </div>
+    </div>
+
+    <div data-settlement-row data-month="2025년 9월"
+      style="
+        display: grid;
+        grid-template-columns: 100px 150px 100px 100px 80px 120px 100px;
+        gap: 16px;
+        padding: 16px;
+        border-bottom: 1px solid #e5e7eb;
+        align-items: center;
+        font-size: 14px;
+      "
+    >
+      <div><strong style="color: #255ffe">2025년 9월</strong></div>
+      <div>홈데코 스토어</div>
+      <div style="color: #64748b">2025-08-10</div>
+      <div data-count="52"><strong style="color: #3b82f6">52건</strong></div>
+      <div>₩300</div>
+      <div data-amount><strong style="color: #10b981">₩15,600</strong></div>
+      <div>
+        <span
+          style="
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+          "
+        >
+          정산 예정
+        </span>
+      </div>
+    </div>
+
+    <div data-settlement-row data-month="2025년 8월"
+      style="
+        display: grid;
+        grid-template-columns: 100px 150px 100px 100px 80px 120px 100px;
+        gap: 16px;
+        padding: 16px;
+        border-bottom: 1px solid #e5e7eb;
+        align-items: center;
+        font-size: 14px;
+      "
+    >
+      <div><strong style="color: #255ffe">2025년 8월</strong></div>
+      <div>피트니스 라이프</div>
+      <div style="color: #64748b">2025-07-25</div>
+      <div data-count="73"><strong style="color: #3b82f6">73건</strong></div>
+      <div>₩300</div>
+      <div data-amount><strong style="color: #3b82f6">₩21,900</strong></div>
+      <div>
+        <span
+          style="
+            background: #d1fae5;
+            color: #065f46;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+          "
+        >
+          정산 완료
+        </span>
+      </div>
+    </div>
+
+    <div data-settlement-row data-month="2025년 8월"
+      style="
+        display: grid;
+        grid-template-columns: 100px 150px 100px 100px 80px 120px 100px;
+        gap: 16px;
+        padding: 16px;
+        border-bottom: 1px solid #e5e7eb;
+        align-items: center;
+        font-size: 14px;
+      "
+    >
+      <div><strong style="color: #255ffe">2025년 8월</strong></div>
+      <div>브랜드 X</div>
+      <div style="color: #64748b">2025-07-30</div>
+      <div data-count="41"><strong style="color: #3b82f6">41건</strong></div>
+      <div>₩300</div>
+      <div data-amount><strong style="color: #3b82f6">₩12,300</strong></div>
+      <div>
+        <span
+          style="
+            background: #d1fae5;
+            color: #065f46;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+          "
+        >
+          정산 완료
+        </span>
+      </div>
+    </div>
+
+    <div data-settlement-row data-month="2025년 8월"
+      style="
+        display: grid;
+        grid-template-columns: 100px 150px 100px 100px 80px 120px 100px;
+        gap: 16px;
+        padding: 16px;
+        border-bottom: 1px solid #e5e7eb;
+        align-items: center;
+        font-size: 14px;
+      "
+    >
+      <div><strong style="color: #255ffe">2025년 8월</strong></div>
+      <div>테크 이노베이션</div>
+      <div style="color: #64748b">2025-07-05</div>
+      <div data-count="89"><strong style="color: #3b82f6">89건</strong></div>
+      <div>₩300</div>
+      <div data-amount><strong style="color: #3b82f6">₩26,700</strong></div>
+      <div>
+        <span
+          style="
+            background: #d1fae5;
+            color: #065f46;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+          "
+        >
+          정산 완료
+        </span>
+      </div>
+    </div>
+
+    <div data-settlement-row data-month="2025년 8월"
+      style="
+        display: grid;
+        grid-template-columns: 100px 150px 100px 100px 80px 120px 100px;
+        gap: 16px;
+        padding: 16px;
+        align-items: center;
+        font-size: 14px;
+      "
+    >
+      <div><strong style="color: #255ffe">2025년 8월</strong></div>
+      <div>뉴트리션 컴퍼니</div>
+      <div style="color: #64748b">2025-07-18</div>
+      <div data-count="35"><strong style="color: #3b82f6">35건</strong></div>
+      <div>₩300</div>
+      <div data-amount><strong style="color: #3b82f6">₩10,500</strong></div>
+      <div>
+        <span
+          style="
+            background: #d1fae5;
+            color: #065f46;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+          "
+        >
+          정산 완료
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// 정산 금액 자동 계산 및 업데이트 함수
+function calculateAndUpdateSettlement() {
+  const rows = document.querySelectorAll('[data-settlement-row]');
+  let pendingTotal = 0;  // 정산 예정
+  let completedTotal = 0;  // 누적 정산 (완료)
+  const unitPrice = 300;
+
+  rows.forEach(row => {
+    const countElement = row.querySelector('[data-count]');
+    const countValue = countElement.getAttribute('data-count');
+    const count = parseInt(countValue);
+    const amount = count * unitPrice;
+
+    // 정산 금액 업데이트
+    const amountCell = row.querySelector('[data-amount]');
+
+    // 정산 상태 확인
+    const statusElement = row.querySelector('.status-badge, span[style*="background"]');
+    const statusText = statusElement ? statusElement.textContent.trim() : '';
+
+    if (statusText === '정산 예정') {
+      amountCell.innerHTML = `<strong style="color: #10b981">₩${amount.toLocaleString()}</strong>`;
+      pendingTotal += amount;
+    } else if (statusText === '정산 완료') {
+      amountCell.innerHTML = `<strong style="color: #3b82f6">₩${amount.toLocaleString()}</strong>`;
+      completedTotal += amount;
+    }
+  });
+
+  // 상단 카드 업데이트
+  document.getElementById('september-total').textContent = `₩${pendingTotal.toLocaleString()}`;
+  document.getElementById('august-total').textContent = `₩${completedTotal.toLocaleString()}`;
+
+  console.log('정산 예정 총액:', pendingTotal);
+  console.log('누적 정산 총액:', completedTotal);
+}
+
+// 페이지 로드 시 자동 계산 및 업데이트
+document.addEventListener('DOMContentLoaded', calculateAndUpdateSettlement);
+</script>
